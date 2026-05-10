@@ -100,17 +100,15 @@ When "Min 1 from each category" is enabled, the algorithm:
 
 ---
 
-## 9. Color Pulsation Animation ✨ NEW
+## 9. Color Pulsation Animation
 
 The password field features a **0.3-second neon glow animation** after each generation, with colors indicating password strength:
 
-| Strength | Entropy | Color | Visual Effect |
-|----------|---------|-------|---------------|
+| Strength | Entropy | Color | Effect |
+|----------|---------|-------|--------|
 | Weak | < 40 bits | 🔴 Red | Warning pulse |
 | Medium | 40–79 bits | 🟠 Orange | Caution pulse |
 | Strong | 80+ bits | 🟢 Green | Security pulse |
-
-This provides **instant visual feedback** about password quality without needing to read the rating text.
 
 **Technical implementation:** The animation changes the entry field's border color through 5 steps (60ms each) using `after()` calls, then restores the original border.
 
@@ -141,8 +139,6 @@ Settings are applied instantly without restart. Theme switching is safe and does
 | **Fallback** | Silent on non-Windows systems |
 | **Toggle** | Via Settings panel (Sound ON/OFF) |
 
-Sound provides satisfying tactile feedback for all UI actions: generate, copy, save, open, settings, etc.
-
 ---
 
 ## 12. Building from Source
@@ -151,11 +147,3 @@ Sound provides satisfying tactile feedback for all UI actions: generate, copy, s
 
 ```bash
 pip install customtkinter qrcode[pil] pillow fpdf
-
-PyInstaller Command (v3.9)
-
-pyinstaller --noconfirm --onefile --windowed --clean --icon="icon.ico" --add-data "icon.ico;." --add-data "Computer Mouse Click.mp3;." --add-data "DejaVuSans.ttf;." --collect-all qrcode --collect-all customtkinter --hidden-import="PIL._tkinter_finder" --name "SecurePassPro" Secure_Pass_Pro.pyw
-
-Running from Source
-
-python Secure_Pass_Pro.pyw
