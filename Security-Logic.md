@@ -1,95 +1,88 @@
-📑 Technical Documentation: Entropy Engine v3.9
-📑 Техническая документация: Entropy Engine v3.9
-📑 Технічна документація: Entropy Engine v3.9
+# Technical Documentation: SecurePassPro v3.9
 
----
+## 1. Entropy Engine
 
-## 1. Complexity Model | Математическая модель | Математична модель
+The application uses Shannon's formula for measuring information entropy ($H$):
 
-**🇺🇸 English**
-To objectively assess reliability, we use Shannon's formula for measuring information entropy ($H$):
 $$H = L \cdot \log_2(N)$$
-Parameters:
-$L$: Actual password length.
-$N$: Alphabet size (character set size).
 
-**🇷🇺 Русский**
-Для объективной оценки надежности мы используем формулу Шеннона для измерения информационной энтропии ($H$):
-$$H = L \cdot \log_2(N)$$
-Параметры расчета:
-$L$: Фактическая длина пароля.
-$N$: Мощность используемого алфавита (размер набора символов).
+**Parameters:**
+- $L$: Actual password length (4-64 characters)
+- $N$: Alphabet size (character set after exclusions)
 
-**🇺🇦 Українська**
-Для об'єктивної оцінки надійності ми використовуємо формулу Шеннона для вимірювання інформаційної ентропії ($H$):
-$$H = L \cdot \log_2(N)$$
-Параметри розрахунку:
-$L$: Фактична довжина пароля.
-$N$: Потужність використовуваного алфавіту (розмір набору символів).
+## 2. Visual Security Scale
+
+The app interprets bit complexity into a 5‑star rating system:
+
+| Entropy | Stars | Color | Assessment |
+|---------|-------|-------|-------------|
+| $H < 40$ | ★☆☆☆☆ | 🔴 Red | Weak — seconds to crack |
+| $40 \le H < 60$ | ★★★☆☆ | 🟠 Orange | Medium — days to crack |
+| $60 \le H < 80$ | ★★★★☆ | 🟡 Gold | Medium — years to crack |
+| $H \ge 80$ | ★★★★★ | 🟢 Green | Strong — centuries to crack |
+
+## 3. Brute-Force Estimation
+
+The algorithm estimates brute-force time based on **100 billion hashes/second** (modern GPU cluster).
+
+**Time categories:**
+- ⚡ Seconds — Critical risk
+- 📅 Days — High risk  
+- 📆 Years — Moderate risk
+- 🏛️ Centuries — Secure
+
+## 4. Cryptographic Core
+
+**Primary source of randomness:** `secrets` library (Python's CSPRNG)
+
+**Key properties:**
+- ✅ Based on OS entropy (hardware noise, interrupt timings)
+- ✅ Cryptographically secure — unpredictable even with partial state
+- ✅ `random` module **NOT** used anywhere
+- ✅ `secrets.choice()` for each character selection
+
+**Exclusion filters:**
+- Ambiguous characters: `il1Lo0O`
+- Non-obvious characters: `{}[]()/\\'"\`~,;:.<>`
+
+## 5. Min-1-Per-Category Rule
+
+When "Min 1 from each category" is enabled, the algorithm:
+
+1. Takes **at least one character** from each selected set (Uppercase, Lowercase, Digits, Symbols)
+2. Fills remaining length with random characters from the full pool
+3. Shuffles the result to eliminate positional biases
+
+## 6. Security Audit Guide
+
+**To verify application security:**
+
+1. **Source Code Review** — Check imports for `secrets` library
+2. **Network Verification** — Ensure application has **Offline** status
+3. **Build Verification** — Run via `python Secure_Pass_Pro.pyw` directly
+4. **Integrity Checks** — Corrupted files trigger `err_integrity` warnings
+
+## 7. Supported File Formats
+
+| Extension | Purpose |
+|-----------|---------|
+| `.txt` | Plain text export |
+| `.log` | Journal/archive |
+| `.key` | Password storage format |
+| `.pdf` | Secure document export |
+
+**Integrity:** All saved files undergo SHA-256 hash verification on read.
+
+## 8. Version History
+
+**v3.9 (Current)**
+- Corner radius customization (0-25px)
+- Persistent settings (language, theme, sound, radius)
+- 5‑star entropy visualization
+- PDF export with UTF-8 (DejaVu Sans)
+- SHA-256 integrity verification
+- 60‑second clipboard auto-clear
 
 ---
 
-## 2. Visual Feedback | Критерии безопасности | Критерії безпеки
-
-**🇺🇸 English**
-The app instantly interprets bit complexity into color indication:
-* 🔴 Weak ($H < 45$ bits): Low resistance to automated brute-force.
-* 🟠 Medium ($45 \le H < 60$ bits): Vulnerable to specialized GPU clusters.
-* 🟢 Strong ($H \ge 60$ bits): Cryptographic standard for long-term protection.
-
-**🇷🇺 Русский**
-Приложение мгновенно интерпретирует битовую сложность в цветовую индикацию:
-* 🔴 Слабый ($H < 45$ бит): Низкая устойчивость к автоматизированному перебору.
-* 🟠 Средний ($45 \le H < 60$ бит): Уязвим для специализированных GPU-кластеров.
-* 🟢 Надежный ($H \ge 60$ бит): Криптографический стандарт долгосрочной защиты.
-
-**🇺🇦 Українська**
-Програма миттєво інтерпретує бітову складність у кольорову індикацію:
-* 🔴 Слабкий ($H < 45$ біт): Низька стійкість до автоматизованого перебору.
-* 🟠 Середній ($45 \le H < 60$ біт): Уразливий для спеціалізованих GPU-кластерів.
-* 🟢 Надійний ($H \ge 60$ біт): Криптографічний стандарт довгострокового захисту.
-
----
-
-## 3. Threat Modeling | Моделирование угроз | Моделювання загроз
-
-**🇺🇸 English**
-The algorithm predicts Brute-force time based on a performance of 100 billion hashes per second. This allows users to assess risks visually.
-
-**🇷🇺 Русский**
-Алгоритм прогнозирует время, необходимое для полного перебора (Brute-force), исходя из производительности в 100 млрд хэшей в секунду. Это позволяет наглядно оценить риск.
-
-**🇺🇦 Українська**
-Алгоритм прогнозує час, необхідний для повного перебору (Brute-force), виходячи з продуктивності у 100 млрд хешів на секунду. Це дозволяє наочно оцінити ризик.
-
----
-
-## 4. Security Core | Архитектура безопасности | Архітектура безпеки
-
-**🇺🇸 English**
-Core: `secrets` library (CSPRNG). Generation is based on OS entropy noise, making prediction mathematically impossible. We do not use the `random` module.
-
-**🇷🇺 Русский**
-Ядро: Библиотека `secrets` (CSPRNG). Генерация основана на системном энтропийном шуме ОС, что делает предсказание невозможным. Мы не используем модуль `random`.
-
-**🇺🇦 Українська**
-Ядро: Бібліотека `secrets` (CSPRNG). Генерація базується на системному ентропійному шумі ОС, що робить передбачення неможливим. Ми не використовуємо модуль `random`.
-
----
-
-## 5. Open Trust | Руководство по аудиту | Посібник з аудиту
-
-**🇺🇸 English**
-1. **Code Analysis:** Check imports for the `secrets` library.
-2. **Network:** Ensure the app is **Offline** via Windows Resource Monitor.
-3. **Source Build:** Run via Python directly to exclude EXE modifications.
-
-**🇷🇺 Русский**
-1. **Анализ кода:** Проверьте импорты в репозитории на наличие библиотеки `secrets`.
-2. **Сетевой контроль:** Убедитесь через монитор ресурсов, что приложение имеет статус **Offline**.
-3. **Сборка:** Запускайте код напрямую через Python, чтобы исключить модификации в `.exe`.
-
-**🇺🇦 Українська**
-1. **Аналіз коду:** Перевірте імпорти в репозиторії на наявність бібліотеки `secrets`.
-2. **Мережевий контроль:** Переконайтеся через монітор ресурсів, що програма має статус **Offline**.
-3. **Збірка:** Запускайте код напряму через Python, щоб виключити модифікації в `.exe`.
+*Documentation version: 3.9 | Last updated: 2026-05-10*
