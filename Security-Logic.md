@@ -112,24 +112,13 @@ The password field features a **0.3-second neon glow animation** after each gene
 
 **Technical implementation:** The animation changes the entry field's border color through 5 steps (60ms each) using `after()` calls, then restores the original border.
 
----
-
-## 10. Settings & Customization
-
-| Setting | Options | Persistence |
-|---------|---------|-------------|
-| Language | RU / EN / UA | ✅ Saved in `config.txt` |
-| Theme | System / Light / Dark | ✅ Saved in `config.txt` |
-| Sound | ON / OFF | ✅ Saved in `config.txt` |
-| Corner Radius | 0-25 pixels | ✅ Saved in `config.txt` |
-
 **Settings file location:** `%USERPROFILE%\.securepasspro\config.txt`
 
 Settings are applied instantly without restart. Theme switching is safe and does not freeze the UI.
 
 ---
 
-## 11. Sound Engine
+## 10. Sound Engine
 
 | Aspect | Details |
 |--------|---------|
@@ -141,9 +130,15 @@ Settings are applied instantly without restart. Theme switching is safe and does
 
 ---
 
-## 12. Building from Source
+## 11. Building from Source
 
 ### Prerequisites
 
 ```bash
 pip install customtkinter qrcode[pil] pillow fpdf
+
+PyInstaller Command (v3.9)
+pyinstaller --noconfirm --onefile --windowed --clean --icon="icon.ico" --add-data "icon.ico;." --add-data "Computer Mouse Click.mp3;." --add-data "DejaVuSans.ttf;." --collect-all qrcode --collect-all customtkinter --hidden-import="PIL._tkinter_finder" --name "SecurePassPro" Secure_Pass_Pro.pyw
+
+Running from Source
+python Secure_Pass_Pro.pyw
