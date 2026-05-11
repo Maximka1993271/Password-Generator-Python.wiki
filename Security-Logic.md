@@ -1,144 +1,89 @@
-# Technical Documentation: SecurePassPro v3.9
+# 🛡️ Secure Pass Pro v4.0 — Документация
 
-## 1. Entropy Engine
+<div align="center">
 
-The application uses Shannon's formula for measuring information entropy ($H$):
+![Version](https://img.shields.io/badge/version-4.0-blue)
+![Python](https://img.shields.io/badge/python-3.9+-green)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-orange)
 
-$$H = L \cdot \log_2(N)$$
+**Криптографически стойкий генератор паролей с современным интерфейсом**
 
-**Parameters:**
-- $L$: Actual password length (4-64 characters)
-- $N$: Alphabet size (character set after exclusions)
-
----
-
-## 2. Visual Security Scale
-
-The app interprets bit complexity into a 5‑star rating system:
-
-| Entropy | Stars | Color | Assessment |
-|---------|-------|-------|-------------|
-| $H < 40$ | ★☆☆☆☆ | 🔴 Red | Weak — seconds to crack |
-| $40 \le H < 60$ | ★★★☆☆ | 🟠 Orange | Medium — days to crack |
-| $60 \le H < 80$ | ★★★★☆ | 🟡 Gold | Medium — years to crack |
-| $H \ge 80$ | ★★★★★ | 🟢 Green | Strong — centuries to crack |
+</div>
 
 ---
 
-## 3. Brute-Force Estimation
+## 📌 Оглавление
 
-The algorithm estimates brute-force time based on **100 billion hashes/second** (modern GPU cluster).
-
-**Time categories:**
-- ⚡ Seconds — Critical risk
-- 📅 Days — High risk  
-- 📆 Years — Moderate risk
-- 🏛️ Centuries — Secure
-
----
-
-## 4. Cryptographic Core
-
-**Primary source of randomness:** `secrets` library (Python's CSPRNG)
-
-**Key properties:**
-- ✅ Based on OS entropy (hardware noise, interrupt timings)
-- ✅ Cryptographically secure — unpredictable even with partial state
-- ✅ `random` module **NOT** used anywhere
-- ✅ `secrets.choice()` for each character selection
-
-**Exclusion filters:**
-- Ambiguous characters: `il1Lo0O`
-- Non-obvious characters: `{}[]()/\\'"\`~,;:.<>`
+1. [О программе](#о-программе)
+2. [Ключевые возможности v4.0](#ключевые-возможности-v40)
+3. [Установка и запуск](#установка-и-запуск)
+4. [Интерфейс и управление](#интерфейс-и-управление)
+5. [Настройки](#настройки)
+6. [Функции безопасности](#функции-безопасности)
+7. [Работа с файлами](#работа-с-файлами)
+8. [QR-код и история](#qr-код-и-история)
+9. [Горячие клавиши](#горячие-клавиши)
+10. [Технические требования](#технические-требования)
+11. [Устранение неполадок](#устранение-неполадок)
+12. [Часто задаваемые вопросы](#часто-задаваемые-вопросы)
+13. [Changelog](#changelog)
 
 ---
 
-## 5. Min-1-Per-Category Rule
+## 📖 О программе
 
-When "Min 1 from each category" is enabled, the algorithm:
+**Secure Pass Pro v4.0** — это профессиональный криптографически стойкий генератор паролей с современным интерфейсом на Python и CustomTkinter.
 
-1. Takes **at least one character** from each selected set (Uppercase, Lowercase, Digits, Symbols)
-2. Fills remaining length with random characters from the full pool
-3. Shuffles the result to eliminate positional biases
-
----
-
-## 6. Security Audit Guide
-
-**To verify application security:**
-
-1. **Source Code Review** — Check imports for `secrets` library
-2. **Network Verification** — Ensure application has **Offline** status
-3. **Build Verification** — Run via `python Secure_Pass_Pro.pyw` directly
-4. **Integrity Checks** — Corrupted files trigger `err_integrity` warnings
+Программа предназначена для:
+- Создания надёжных паролей любой сложности
+- Безопасного хранения и экспорта паролей
+- Проверки криптостойкости существующих паролей
+- Быстрой передачи паролей через QR-коды
 
 ---
 
-## 7. Supported File Formats
+## ✨ Ключевые возможности v4.0
 
-| Extension | Purpose |
-|-----------|---------|
-| `.txt` | Plain text export |
-| `.log` | Journal/archive |
-| `.key` | Password storage format |
-| `.pdf` | Secure document export |
-
-**Integrity:** All saved files undergo SHA-256 hash verification on read.
-
----
-
-## 8. Version History
-
-**v3.9 (Current)**
-- Corner radius customization (0-25px)
-- Persistent settings (language, theme, sound, radius)
-- 5‑star entropy visualization
-- PDF export with UTF-8 (DejaVu Sans)
-- SHA-256 integrity verification
-- 60‑second clipboard auto-clear
-- **Color-coded password field pulsation** (Red/Orange/Green)
+| Функция | Описание |
+|---------|----------|
+| 🔒 **Мастер-пароль** | Защита доступа к программе с SHA-256 хешированием и 5 попытками |
+| ✅ **Контроль целостности** | Автоматические SHA-256 контрольные суммы (.sha256) для файлов |
+| 🔄 **Защита от повторов** | Исключение одинаковых символов подряд (aaa, 111) |
+| 👁️ **Кнопка-глазок** | Мгновенное показать/скрыть пароль с синхронизацией |
+| ⌨️ **Горячие клавиши** | F5, Ctrl+C, Ctrl+S, Ctrl+O, Esc |
+| 🌍 **Мультиязычность** | Русский, English, Українська |
+| 🎨 **Темы оформления** | Системная, Тёмная, Светлая |
+| 📐 **Регулировка скругления** | Настройка углов элементов от 0 до 25 пикселей |
+| 🔊 **Звуковые эффекты** | Механический клик мыши (можно отключить) |
+| 📁 **Экспорт файлов** | .txt, .key, .log, .pdf с поддержкой кириллицы |
+| 📱 **QR-код** | Быстрая передача пароля на мобильные устройства |
+| 📜 **История** | Сохранение последних 50 паролей |
 
 ---
 
-## 9. Color Pulsation Animation
+## 🚀 Установка и запуск
 
-The password field features a **0.3-second neon glow animation** after each generation, with colors indicating password strength:
+### Windows (рекомендуется)
 
-| Strength | Entropy | Color | Effect |
-|----------|---------|-------|--------|
-| Weak | < 40 bits | 🔴 Red | Warning pulse |
-| Medium | 40–79 bits | 🟠 Orange | Caution pulse |
-| Strong | 80+ bits | 🟢 Green | Security pulse |
+1. Скачайте `SecurePassPro.exe` из [раздела Releases](https://github.com/Maximka1993271/Password-Generator-Python/releases)
+2. Запустите файл — установка не требуется
+3. При первом запуске можно установить мастер-пароль
 
-**Technical implementation:** The animation changes the entry field's border color through 5 steps (60ms each) using `after()` calls, then restores the original border.
-
-**Settings file location:** `%USERPROFILE%\.securepasspro\config.txt`
-
-Settings are applied instantly without restart. Theme switching is safe and does not freeze the UI.
-
----
-
-## 10. Sound Engine
-
-| Aspect | Details |
-|--------|---------|
-| **Technology** | Windows Multimedia API (winmm) |
-| **Sound file** | `Computer Mouse Click.mp3` (embedded in EXE) |
-| **Sound type** | Mechanical mouse click (replaced standard Beep) |
-| **Fallback** | Silent on non-Windows systems |
-| **Toggle** | Via Settings panel (Sound ON/OFF) |
-
----
-
-## 11. Building from Source
-
-### Prerequisites
+### Linux / macOS (из исходного кода)
 
 ```bash
+# Клонирование репозитория
+git clone https://github.com/Maximka1993271/Password-Generator-Python.git
+cd Password-Generator-Python
+
+# Создание виртуального окружения (рекомендуется)
+python3 -m venv venv
+source venv/bin/activate  # Linux/macOS
+# venv\Scripts\activate   # Windows
+
+# Установка зависимостей
 pip install customtkinter qrcode[pil] pillow fpdf
 
-PyInstaller Command (v3.9)
-pyinstaller --noconfirm --onefile --windowed --clean --icon="icon.ico" --add-data "icon.ico;." --add-data "Computer Mouse Click.mp3;." --add-data "DejaVuSans.ttf;." --collect-all qrcode --collect-all customtkinter --hidden-import="PIL._tkinter_finder" --name "SecurePassPro" Secure_Pass_Pro.pyw
-
-Running from Source
-python Secure_Pass_Pro.pyw
+# Запуск
+python3 Secure_Pass_Pro.pyw
