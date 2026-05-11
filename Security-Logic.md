@@ -1,4 +1,4 @@
-# 🔐 Security Logic — Secure Pass Pro v4.0
+# Security Logic — Secure Pass Pro v4.0
 
 <div align="center">
 
