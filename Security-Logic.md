@@ -81,23 +81,26 @@ MIT License — свободное использование, модифика�
 ```bash
 git clone https://github.com/Maximka1993271/Password-Generator-Python.git
 cd Password-Generator-Python
+```
 
-2. Создание виртуального окружения (рекомендуется)
+### 2. Создание виртуального окружения (рекомендуется)
 
+```bash
 python3 -m venv venv
 source venv/bin/activate  # Linux/macOS
+```
 
----
+### 3. Установка зависимостей
 
-3. Установка зависимостей
-
+```bash
 pip install customtkinter qrcode[pil] pillow fpdf argon2-cffi
+```
 
----
+### 4. Запуск программы
 
-4. Запуск программы
-
+```bash
 python3 Secure_Pass_Pro.pyw
+```
 
 ---
 
@@ -388,6 +391,7 @@ sudo apt install ffmpeg
 
 ```bash
 pip install customtkinter qrcode[pil] pillow fpdf argon2-cffi pyinstaller
+```
 
 ---
 
@@ -558,6 +562,9 @@ qrcode + зависимости
 
 ### Вопрос: Программа не запускается на Linux/macOS
 
+
+Это находится **ближе к концу файла**, после таблицы с горячими клавишами и перед последним разделом "Как добавить Wiki на GitHub".
+
 **Ответ:** Убедитесь, что установлены зависимости:
 
 ```bash
@@ -567,6 +574,14 @@ pip install customtkinter qrcode[pil] pillow fpdf argon2-cffi
 
 Вопрос: Как добавить новый язык?
 Ответ: Отредактируйте файл localization/lang.py и добавьте новый словарь. Затем создайте Pull Request на GitHub.
+
+
+---
+
+## 📍 Где искать в файле:
+
+Откройте файл `GitHub Wiki .txt` и найдите текст:
+
 
 ---
 
