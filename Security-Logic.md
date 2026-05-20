@@ -2,6 +2,10 @@
 
 **Secure Pass Pro** — профессиональный генератор и менеджер паролей с открытым исходным кодом. Поддерживает Windows, macOS и Linux.
 
+**Лицензия:** MIT (Бесплатно)
+**Автор:** Максим Мельников
+**GitHub:** https://github.com/Maximka1993271/Password-Generator-Python
+
 ---
 
 ## 📋 Оглавление
@@ -29,7 +33,7 @@
 
 1. Скачайте `SecurePassPro.exe` из раздела [Releases](https://github.com/Maximka1993271/Password-Generator-Python/releases)
 2. Запустите файл — установка не требуется
-3. При первом запуске можно установить мастер-пароль (опционально)
+3. При первом запуске мастер-пароль не требуется (можно установить позже)
 
 ---
 
@@ -80,8 +84,8 @@
 | 🛡️ **Rate Limiting** | Защита от брутфорса |
 | 📝 **Система логирования** | Ротация логов, фильтрация sensitive данных |
 | 🧹 **Очистка памяти** | Обнуление паролей через ctypes.memset |
-| 🔑 **Secure Clipboard** | Защита буфера обмена |
-| 🌈 **RGB анимация** | Динамическая подсветка окна |
+| 🔑 **Secure Clipboard** | Защита буфера обмена (5-кратная перезапись) |
+| 🌈 **RGB анимация** | Динамическая подсветка всего окна |
 | 📄 **PDF экспорт** | Поддержка кириллицы |
 | 📱 **QR-код** | Быстрая передача пароля |
 | 🌐 **Мультиязычность** | RU/EN/UA |
@@ -186,4 +190,285 @@
 | **Удаление с подтверждением** | Защита от случайного удаления |
 | **SQLCipher** | Полное шифрование всей БД (опционально) |
 
-### Формат хранения
+---
+
+## 🎛️ Генерация паролей
+
+### Параметры генерации (8 опций)
+
+| Параметр | Описание |
+|----------|----------|
+| ✅ Заглавные буквы | A-Z |
+| ✅ Строчные буквы | a-z |
+| ✅ Цифры | 0-9 |
+| ✅ Специальные символы | `!@#$%^&*()_+-=[]{}|;:,.<>?/~` |
+| ✅ Исключение похожих | i, l, 1, I, O, 0 |
+| ✅ Исключение неоднозначных | `{}[]()/\\'\"`~,;:.<>` |
+| ✅ Минимум 1 из каждой | Гарантирует все выбранные типы |
+| ✅ Защита от повторов | Без одинаковых символов подряд |
+
+### Длина пароля
+
+- **Диапазон:** 4-64 символа
+- **Управление:** Ползунок с шагом 1
+
+---
+
+## 📊 Оценка стойкости
+
+### Метрики
+
+| Показатель | Описание |
+|------------|----------|
+| **Энтропия** | Расчёт в битах по формуле Шеннона |
+| **Количество вариантов** | Полный перебор всех возможных комбинаций |
+| **Время взлома** | Оценка времени перебора (секунды/дни/годы/столетия) |
+| **Визуальный рейтинг** | 5 звёзд с цветовой индикацией |
+
+### Цветовая индикация
+
+| Цвет | Уровень | Энтропия | Время взлома |
+|------|---------|----------|--------------|
+| 🔴 Красный | Слабый | < 40 бит | Секунды |
+| 🟠 Оранжевый | Средний | 40-60 бит | Дни |
+| 🟡 Жёлтый | Средний | 60-80 бит | Годы |
+| 🟢 Зелёный | Надёжный | > 80 бит | Столетия |
+
+---
+
+## 📁 Работа с файлами
+
+### Форматы экспорта
+
+| Формат | Расширение | Описание |
+|--------|------------|----------|
+| Текстовый файл | `.txt` | Обычный текстовый файл |
+| Файл пароля | `.key` | Специальный формат |
+| Лог-файл | `.log` | Формат логов |
+| PDF документ | `.pdf` | С поддержкой кириллицы (шрифт DejaVuSans) |
+
+---
+
+## 🌐 Кроссплатформенность
+
+| Платформа | Звук | Шрифты | Интерфейс |
+|-----------|------|--------|-----------|
+| **Windows 10/11** | MCI (winmm.dll) | Segoe UI | CustomTkinter |
+| **macOS** | afplay | SF Pro Display | CustomTkinter |
+| **Linux** | mpg123 / ffplay | DejaVu Sans | CustomTkinter |
+
+---
+
+## 🏗️ Модульная архитектура
+
+Secure Pass Pro/
+├── Secure_Pass_Pro.pyw # Главный файл запуска
+├── core/ # Генерация паролей
+│ └── generator.py # Генератор и оценка стойкости
+├── gui/ # Пользовательский интерфейс
+│ ├── main_window.py # Главное окно
+│ ├── dialogs.py # Диалоговые окна
+│ ├── widgets.py # Кастомные виджеты
+│ └── mixins/ # 10 миксинов функциональности
+├── security/ # Модули безопасности
+│ ├── master.py # Мастер-пароль (Argon2id)
+│ ├── encryption.py # Шифрование (AES-256-GCM, DPAPI)
+│ ├── clipboard.py # Безопасный буфер обмена
+│ ├── antidebug.py # Анти-отладка
+│ └── panic.py # Аварийная очистка
+├── storage/ # Хранение данных
+│ ├── database.py # База паролей (SQLCipher)
+│ └── config.py # Управление настройками
+├── localization/ # Локализация
+│ └── lang.py # Словари (RU, EN, UA)
+└── utils/ # Вспомогательные модули
+├── paths.py # Централизованные пути
+├── logger.py # Логирование с фильтрацией
+├── secure_memory.py # Безопасная память
+├── secure_file_ops.py # Атомарные операции
+├── updater.py # Автообновление
+└── integrity_check.py # Проверка целостности
+
+---
+
+## 🔧 Установка и запуск
+
+### Windows (рекомендуется)
+
+1. Скачайте `SecurePassPro.exe` из раздела [Releases](https://github.com/Maximka1993271/Password-Generator-Python/releases)
+2. Запустите файл — установка не требуется
+3. При первом запуске мастер-пароль не требуется (можно установить позже)
+
+### macOS и Linux (из исходного кода)
+
+```bash
+# Клонирование репозитория
+git clone https://github.com/Maximka1993271/Password-Generator-Python.git
+cd Password-Generator-Python
+
+# Установка зависимостей
+pip install customtkinter qrcode[pil] pillow fpdf argon2-cffi cryptography requests
+
+# Опционально: установка SQLCipher для полного шифрования БД
+pip install sqlcipher3
+
+---
+
+# Запуск программы
+python Secure_Pass_Pro.pyw
+
+📦 Сборка из исходников
+Требования
+Python 3.9 или выше
+
+PyInstaller
+
+Команда сборки
+
+pyinstaller --noconfirm --onefile --windowed --clean --icon="icon.ico" --add-data "icon.ico;." --add-data "app_icon.ico;." --add-data "Computer Mouse Click.mp3;." --add-data "DejaVuSans.ttf;." --add-data "core;core" --add-data "gui;gui" --add-data "security;security" --add-data "storage;storage" --add-data "localization;localization" --add-data "utils;utils" --collect-all qrcode --collect-all customtkinter --collect-all PIL --collect-all argon2 --collect-all cryptography --hidden-import="PIL._tkinter_finder" --hidden-import="argon2" --hidden-import="argon2._ffi" --hidden-import="argon2._legacy" --hidden-import="fpdf" --hidden-import="sqlite3" --hidden-import="ctypes" --hidden-import="queue" --hidden-import="webbrowser" --hidden-import="hashlib" --hidden-import="hmac" --hidden-import="threading" --name "SecurePassPro" Secure_Pass_Pro.pyw
+
+Результат сборки
+
+dist/SecurePassPro.exe
+
+---
+
+📖 История версий
+v4.0 (текущая)
+🆕 Новые функции
+
+Генератор имён — 8 режимов, выбор пола и языка
+
+Rate Limiting — защита от брутфорса мастер-пароля
+
+Система логирования — ротация логов, crash reports
+
+Очистка памяти — обнуление паролей через ctypes.memset
+
+Secure Clipboard — защита буфера обмена (5-кратная перезапись)
+
+Полное шифрование БД — шифруются и label, и password
+
+Пул соединений БД — Singleton для производительности
+
+Защита от отладки — обнаружение отладчиков, VM detection
+
+Panic cleanup — аварийная очистка ресурсов
+
+Автосохранение паролей — автоматическое сохранение в SQLite
+
+RGB анимация — динамическая подсветка всего окна
+
+Настройка скорости и толщины RGB
+
+🔒 Улучшения безопасности
+
+Argon2id хеширование
+
+PBKDF2 fallback (600,000 итераций)
+
+SQLCipher полное шифрование БД
+
+DPAPI аппаратное шифрование
+
+RSA-PSS подпись обновлений
+
+🐛 Исправления
+
+84 блока except Exception заменены на конкретные типы
+
+Исправлена синхронизация чекбокса и кнопки глаза
+
+Исправлена ошибка записи Argon2 хеша
+
+Исправлена уязвимость timing-атак
+
+Исправлена shell-инъекция
+
+---
+
+❓ Часто задаваемые вопросы
+🔧 Установка и запуск
+Вопрос: Какие версии Python поддерживаются?
+Ответ: Python 3.9 и выше.
+
+Вопрос: Как запустить программу без установки Python?
+Ответ: Скачайте SecurePassPro.exe из раздела Releases — это самодостаточный EXE файл.
+
+Вопрос: Где хранятся мои пароли и настройки?
+Ответ: Все данные хранятся в папке data/ рядом с исполняемым файлом.
+
+🔒 Безопасность
+Вопрос: Насколько безопасен мастер-пароль?
+Ответ: Мастер-пароль защищён Argon2id — современным стандартом хеширования.
+
+Вопрос: Передаются ли мои пароли в интернет?
+Ответ: Нет. Программа работает полностью локально.
+
+Вопрос: Очищаются ли пароли из памяти?
+Ответ: Да. Все пароли обнуляются через ctypes.memset после использования.
+
+👤 Генератор имён
+Вопрос: Как открыть генератор имён?
+Ответ: Нажмите кнопку "Генератор имён" в главном меню.
+
+Вопрос: Можно ли сгенерировать несколько имён сразу?
+Ответ: Да. В настройках выберите количество от 1 до 10.
+
+💾 Автосохранение
+Вопрос: Как включить автосохранение?
+Ответ: Откройте Настройки → найдите секцию "Автосохранение" → нажмите "Включено".
+
+Вопрос: Где посмотреть автосохранённые пароли?
+Ответ: Нажмите кнопку "База паролей" в главном меню.
+
+🎨 Интерфейс
+Вопрос: Как изменить язык интерфейса?
+Ответ: Откройте Настройки → выберите язык (Русский / English / Українська).
+
+Вопрос: Как включить/выключить RGB анимацию?
+Ответ: Откройте Настройки → найдите секцию "RGB-подсветка" → нажмите "Вкл" или "Выкл".
+
+🐛 Ошибки и проблемы
+Вопрос: Почему не работает звук?
+Ответ: Убедитесь, что звук включён в настройках. На Linux может потребоваться установить mpg123 или ffplay.
+
+Вопрос: Можно ли использовать код в своих проектах?
+Ответ: Да. Проект распространяется под лицензией MIT.
+
+---
+
+📝 Лицензия
+
+MIT License
+
+Copyright (c) 2026 Максим Мельников
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+<div align="center">
+Secure Pass Pro v4.0 — Ваша безопасность в надёжных руках 🔐
+
+https://img.shields.io/github/stars/Maximka1993271/Password-Generator-Python
+https://img.shields.io/github/issues/Maximka1993271/Password-Generator-Python
+https://img.shields.io/github/license/Maximka1993271/Password-Generator-Python
+
+</div> ```
