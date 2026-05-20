@@ -461,14 +461,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-<div align="center">
-Secure Pass Pro v4.0 — Ваша безопасность в надёжных руках 🔐
-
-https://img.shields.io/github/stars/Maximka1993271/Password-Generator-Python
-https://img.shields.io/github/issues/Maximka1993271/Password-Generator-Python
-https://img.shields.io/github/license/Maximka1993271/Password-Generator-Python
-
-</div> ```
