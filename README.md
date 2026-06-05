@@ -1,3 +1,5 @@
+сделай здесь 2 фотки 
+
 <div align="center">
 
 # 🛡️ Secure Pass Pro v4.0
@@ -18,6 +20,12 @@
 
 <div align="center">
     <img src="Secure_Pass_MainWindow40.jpg" alt="Secure Pass Pro v4.0" width="800">
+    <br>
+    <em>Secure Pass Pro v4.0 — главное окно программы</em>
+</div>
+
+<div align="center">
+    <img src="Secure_Pass_MainWindow41.jpg" alt="Secure Pass Pro v4.0" width="800">
     <br>
     <em>Secure Pass Pro v4.0 — главное окно программы</em>
 </div>
