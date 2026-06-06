@@ -144,7 +144,9 @@
 ### 🪟 Windows
 Скачайте `SecurePassPro.exe` и запустите
 
-### 🐧 Linux / 🍎 macOS
+### 🐍 Из исходников
 ```bash
-chmod +x SecurePassPro
-./SecurePassPro
+git clone https://github.com/ваш-username/SecurePassPro.git
+cd SecurePassPro
+pip install -r requirements.txt
+python Secure_Pass_Pro.pyw
