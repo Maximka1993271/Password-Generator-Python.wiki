@@ -144,9 +144,21 @@
 ### 🪟 Windows
 Скачайте `SecurePassPro.exe` и запустите
 
-### 🐍 Из исходников
-```bash
-git clone https://github.com/ваш-username/SecurePassPro.git
-cd SecurePassPro
-pip install -r requirements.txt
-python Secure_Pass_Pro.pyw
+---
+
+## 📝 Лицензия
+
+MIT License © 2025 Максим Мельников
+
+---
+
+## ⭐ Поддержка проекта
+
+Если вам нравится проект, поставьте звезду на GitHub!
+
+---
+
+<div align="center">
+    <b>Secure Pass Pro v4.0</b><br>
+    <sub>Безопасность — наша главная функция</sub>
+</div>
