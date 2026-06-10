@@ -154,7 +154,7 @@
 
 ```bash
 # 1. Клонировать репозиторий
-git clone https://github.com/yourusername/secure-pass-pro.git
+git clone https://github.com/Maximka1993271/Password-Generator-Python.git
 cd secure-pass-pro
 
 # 2. Установить зависимости
