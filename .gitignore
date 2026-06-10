@@ -1,0 +1,208 @@
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pythonenv*
+
+# ==================== IDE ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================== Build artifacts ====================
+build/
+dist/
+*.spec
+*.exe
+*.msi
+*.dmg
+*.app
+*.deb
+*.rpm
+
+# ==================== Logs ====================
+*.log
+logs/
+*.log.*
+
+# ==================== Database ====================
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+passwords.db
+passwords.db-*
+passwords.db.*
+
+# ==================== Hidden data directories ====================
+.securepass/
+.securepass*
+.securepass/data/
+.securepass/logs/
+.securepass/backups/
+.securepass/cache/
+.securepass/config_backups/
+.securepass/rollback/
+
+# ==================== Temp files ====================
+temp/
+*.tmp
+*.temp
+
+# ==================== Sensitive data ====================
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.secret
+*.token
+config.json
+.securepass/config.json
+.securepass/data/config.json
+.securepass/data/master.key
+.securepass/data/machine.id
+.securepass/data/db.salt
+.securepass/data/sqlcipher.salt
+.securepass/data/lockout.json
+.securepass/data/auth_audit.json
+.securepass/data/password_history.json
+.securepass/data/trusted_devices.json
+.securepass/data/recovery_codes.json
+.securepass/data/sessions.json
+.securepass/data/key.version
+.securepass/.config_key
+
+# ==================== Crash reports ====================
+crash_*.log
+*.crash
+panic.log
+securepasspro_panic.log
+
+# ==================== Reports ====================
+*_report.json
+*_report.html
+*_report.xml
+exception_report.json
+main_code_exception_report.json
+
+# ==================== Resources (keep font, ignore cache) ====================
+Resources/__pycache__/
+Resources/*.pkl
+Resources/*.cw127.pkl
+!Resources/DejaVuSans.ttf
+!Resources/DejaVuSansCondensed.ttf
+
+# ==================== Sound files (large) ====================
+*.mp3
+*.wav
+*.ogg
+Computer Mouse Click.mp3
+Sounds/Computer Mouse Click.mp3
+
+# ==================== Icon cache ====================
+Icons/__pycache__/
+icon.ico
+icon.png
+icon.icns
+!Icons/icon.ico
+!Icons/app_icon.ico
+!Icons/icon.png
+
+# ==================== Lang cache ====================
+Langs/__pycache__/
+
+# ==================== Core cache ====================
+core/__pycache__/
+
+# ==================== GUI cache ====================
+gui/__pycache__/
+gui/mixins/__pycache__/
+
+# ==================== Utils cache ====================
+utils/__pycache__/
+
+# ==================== Security cache ====================
+security/__pycache__/
+
+# ==================== Storage cache ====================
+storage/__pycache__/
+
+# ==================== Tests ====================
+tests/__pycache__/
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+*.cover
+*.test.log
+
+# ==================== Tools ====================
+tools/__pycache__/
+
+# ==================== Build tools ====================
+*.pyi
+pyinstaller.spec
+
+# ==================== Environment variables ====================
+.env
+.env.local
+.env.*.local
+
+# ==================== OS specific ====================
+# Windows
+*.dll
+*.exe.manifest
+*.exe.config
+
+# macOS
+*.icns
+*.app/
+
+# Linux
+*.so
+*.a
+*.la
+
+# ==================== Archive files ====================
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# ==================== Documentation (generated) ====================
+docs/_build/
+docs/build/
+
+# ==================== Docker ====================
+*.pid
+*.sock
+.dockerignore
+
+# ==================== Node.js (if any) ====================
+node_modules/
+package-lock.json
+
+# ==================== Screenshots (optional: uncomment if want to ignore) ====================
+# screenshots/*.jpg
+# screenshots/*.png
+# .Screenshots/*.jpg
+# .Screenshots/*.png
+
+# ==================== GitHub specific ====================
+.github/__pycache__/
