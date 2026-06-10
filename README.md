@@ -148,7 +148,7 @@
 
 ### 🪟 Windows — готовый EXE
 
-Скачайте [`SecurePassPro.exe`](../../releases/latest) из раздела Releases и запустите — установка не требуется.
+Скачайте [`SecurePassPro.exe`](https://github.com/Maximka1993271/Password-Generator-Python/releases/download/v4.0/SecurePassPro.exe) из раздела Releases и запустите — установка не требуется.
 
 ### 🐍 Запуск из исходников
 
