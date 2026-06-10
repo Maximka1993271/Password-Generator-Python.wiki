@@ -1,4 +1,3 @@
-[Home.md](https://github.com/user-attachments/files/28791693/Home.md)
 <div align="center">
 
 # 🛡️ Secure Pass Pro — Wiki
@@ -55,4 +54,3 @@ python Secure_Pass_Pro.pyw
 > **Всё шифрование — локально.** Мастер-пароль и ключи никогда не покидают устройство.  
 > **Нет телеметрии.** Программа не отправляет никаких данных на внешние серверы.  
 > **Открытый исходный код.** Весь код доступен для аудита.
-Add .github/wiki documentation
