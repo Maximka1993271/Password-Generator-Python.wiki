@@ -48,6 +48,7 @@ class TOTPManager:
         self._enabled = False
         self._secret: Optional[str] = None
         self._backup_codes_hashes: List[str] = []
+        self._backup_codes_used_count: int = 0
         self._account_name: str = "SecurePassPro_User"
         self._totp_instance = None
         self._trusted_devices_file: Optional[str] = None
@@ -95,6 +96,7 @@ class TOTPManager:
         self._secret = None
         self._enabled = False
         self._backup_codes_hashes = []
+        self._backup_codes_used_count = 0
         self._totp_instance = None
         logger.info("2FA disabled / 2FA отключена / 2FA вимкнено")
 
@@ -174,6 +176,7 @@ class TOTPManager:
             try:
                 if TOTP.verify_backup_code(code_clean, stored_hash):
                     self._backup_codes_hashes.pop(i)
+                    self._backup_codes_used_count += 1
                     logger.info("Backup code used and removed / Резервный код использован и удалён / Резервний код використано та видалено")
                     return True
             except (TOTPError, ValueError, TypeError, AttributeError) as e:
@@ -198,6 +201,7 @@ class TOTPManager:
 
         try:
             self._backup_codes_hashes = [TOTP.hash_backup_code(c) for c in codes]
+            self._backup_codes_used_count = 0
             logger.debug(f"Stored {len(codes)} backup code hashes / Сохранено {len(codes)} хешей резервных кодов / Збережено {len(codes)} хешів резервних кодів")
         except (TypeError, ValueError, TOTPError, AttributeError) as e:
             logger.error(f"Failed to set backup codes / Ошибка установки резервных кодов / Помилка встановлення резервних кодів: {e}")
@@ -337,9 +341,15 @@ class TOTPManager:
         Returns:
             Dictionary with recovery codes status / Словарь со статусом резервных кодов / Словник зі статусом резервних кодів
         """
-        if self._totp_instance:
-            return self._totp_instance.get_recovery_codes_status()
-        return {"total": 0, "used": 0, "available": 0, "max_codes": 10}
+        # FIXED: Calculate status directly from stored backup codes
+        total = len(self._backup_codes_hashes)
+        used = self._backup_codes_used_count
+        return {
+            "total": total + used,
+            "used": used,
+            "available": total,
+            "max_codes": 10
+        }
 
     def force_cache_cleanup(self) -> int:
         """
