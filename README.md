@@ -9,7 +9,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-64748b?style=flat-square&logo=windows&logoColor=white)]()
-[![Version](https://img.shields.io/badge/Version-4.0.1-6366f1?style=flat-square)]()
+[![Version](https://img.shields.io/badge/Version-4.0-6366f1?style=flat-square)]()
 [![Status](https://img.shields.io/badge/Status-Active-22c55e?style=flat-square)]()
 
 <br>
