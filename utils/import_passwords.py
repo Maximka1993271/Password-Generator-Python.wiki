@@ -955,7 +955,7 @@ class PasswordImporter:
                 error_title,
                 str(e)
             )
-        except Exception as e:
+        except (OSError, ValueError, TypeError, RuntimeError, UnicodeDecodeError) as e:
             if progress_window and progress_window.winfo_exists():
                 progress_window.destroy()
             logger.error(f"Import error: {e}")

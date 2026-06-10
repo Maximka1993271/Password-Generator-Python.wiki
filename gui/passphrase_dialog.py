@@ -363,7 +363,7 @@ class PassphraseDialog:
             
             play_sound("generate", True)
             
-        except Exception as e:
+        except (ValueError, TypeError, OSError, MemoryError, KeyError) as e:
             logger.error(f"Passphrase generation error: {e}")
             CTkMessageBox.error(
                 self.window,
@@ -393,7 +393,7 @@ class PassphraseDialog:
                 L.get("passphrase_copied_title", "Copied / Скопировано / Скопійовано"),
                 L.get("passphrase_copied", "Passphrases copied to clipboard!")
             )
-        except Exception as e:
+        except (RuntimeError, AttributeError, OSError, tk.TclError) as e:
             logger.error(f"Copy error: {e}")
             CTkMessageBox.error(
                 self.window,

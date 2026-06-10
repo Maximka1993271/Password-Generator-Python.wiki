@@ -822,7 +822,7 @@ class DialogsDBMixin:
             saved_url  = cfg.get("url", "")
             saved_user = cfg.get("username", "")
             saved_pwd  = cfg.get("password", "")
-        except Exception:
+        except (ImportError, OSError, ValueError, KeyError):
             pass
 
         win = ctk.CTkToplevel(self.db_window if hasattr(self, 'db_window') and self.db_window else self)
@@ -881,7 +881,7 @@ class DialogsDBMixin:
             except ImportError:
                 status_lbl.configure(text=T["no_lib"], text_color="#e04040")
                 return None
-            except Exception as e:
+            except (OSError, ValueError, RuntimeError, AttributeError) as e:
                 status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
                 return None
 
@@ -896,7 +896,7 @@ class DialogsDBMixin:
                 status_lbl.configure(
                     text=T["ok"] if ok else f"{T['fail']}: {msg}",
                     text_color="#40b040" if ok else "#e04040")
-            except Exception as e:
+            except (OSError, ValueError, RuntimeError, AttributeError, ConnectionError) as e:
                 status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
 
         def do_upload():
@@ -916,7 +916,7 @@ class DialogsDBMixin:
                 status_lbl.configure(
                     text=T["uploaded"] if ok else f"❌ {msg}",
                     text_color="#40b040" if ok else "#e04040")
-            except Exception as e:
+            except (OSError, ValueError, RuntimeError, AttributeError, ConnectionError) as e:
                 status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
 
         def do_download():
@@ -936,7 +936,7 @@ class DialogsDBMixin:
                 status_lbl.configure(
                     text=T["downloaded"] if ok else f"❌ {msg}",
                     text_color="#40b040" if ok else "#e04040")
-            except Exception as e:
+            except (OSError, ValueError, RuntimeError, AttributeError, ConnectionError) as e:
                 status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
 
         # Buttons

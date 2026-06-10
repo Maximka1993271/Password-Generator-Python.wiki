@@ -237,7 +237,7 @@ class PassphraseGenerator:
         try:
             cls._load_wordlist()
             return True
-        except Exception:
+        except (OSError, IOError, ValueError, KeyError, TypeError):
             return False
 
 

@@ -193,7 +193,7 @@ def import_from_kdbx(file_path: str, parent=None, lang: str = "RU") -> Tuple[int
         except FileNotFoundError as e:
             CTkMessageBox.error(parent, LE["err_title"], str(e))
             return 0, 0
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError, MemoryError) as e:
             CTkMessageBox.error(parent, LE["err_title"], f"{LE['error']}: {e}")
             return 0, 0
     else:
@@ -247,11 +247,11 @@ def import_from_kdbx(file_path: str, parent=None, lang: str = "RU") -> Tuple[int
                     category=category,
                 )
                 imported += 1
-            except Exception as e:
+            except (ValueError, TypeError, OSError, RuntimeError) as e:
                 logger.warning(f"Failed to save entry '{label}': {e}")
                 skipped += 1
 
-        except Exception as e:
+        except (AttributeError, ValueError, TypeError, RuntimeError) as e:
             logger.warning(f"Skipping KeePass entry due to error: {e}")
             skipped += 1
 

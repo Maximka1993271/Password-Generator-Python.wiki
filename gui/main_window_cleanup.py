@@ -30,6 +30,23 @@ class CleanupMethods:
     Методи очищення та завершення для SecurePassPro
     """
 
+    # Attributes provided by the main SecurePassPro class (via MRO)
+    # Declared here to satisfy pylint E1101 in mixin analysis
+    if False:  # pragma: no cover  # pylint: disable=using-constant-test
+        clipboard_clear = lambda self: None   # type: ignore[assignment]
+        clipboard_append = lambda self, t: None  # type: ignore[assignment]
+        after_cancel = lambda self, *a: None  # type: ignore[assignment]
+        quit = lambda self: None  # type: ignore[assignment]
+        destroy = lambda self: None  # type: ignore[assignment]
+        update = lambda self: None  # type: ignore[assignment]
+        winfo_exists = lambda self: True  # type: ignore[assignment]
+        _stop_rgb = lambda self: None  # type: ignore[assignment]
+        _clipboard_timer = None  # type: ignore[assignment]
+        _pulse_animation_id = None  # type: ignore[assignment]
+        _lock_check_id = None  # type: ignore[assignment]
+        _minimize_check_id = None  # type: ignore[assignment]
+        _suspend_check_id = None  # type: ignore[assignment]
+
     def _clear_clipboard(self) -> None:
         """
         Clear clipboard with multiple overwrites for security.

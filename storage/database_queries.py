@@ -60,7 +60,7 @@ def _encrypt_value_for_storage(value: str, field_name: str) -> str:
     try:
         from security.encryption import encrypt
         return encrypt(str(value))
-    except Exception as e:
+    except (ValueError, TypeError, MemoryError, RuntimeError, OSError) as e:
         logger.error(f"{field_name} encryption failed: {e}")
         raise
 
@@ -70,7 +70,7 @@ def _decrypt_value_from_storage(value: str, field_name: str) -> str:
     try:
         from security.encryption import decrypt
         return decrypt(str(value))
-    except Exception as e:
+    except (ValueError, TypeError, UnicodeDecodeError, RuntimeError, OSError) as e:
         logger.error(f"{field_name} decryption failed: {e}")
         return "[decryption failed]"
 

@@ -1126,11 +1126,9 @@ def verify_encryption() -> bool:
         encrypted = encrypt(test_data)
         decrypted = decrypt(encrypted)
         return decrypted == test_data
-    except (ValueError, TypeError, EncryptionError, TamperDetectedError, EncryptionVersionError) as e:
+    except (ValueError, TypeError, UnicodeDecodeError, AttributeError,
+            EncryptionError, TamperDetectedError, EncryptionVersionError) as e:
         logger.error(f"Encryption verification failed / Ошибка проверки шифрования / Помилка перевірки шифрування: {e}")
-        return False
-    except (UnicodeDecodeError, AttributeError) as e:
-        logger.error(f"Encryption verification error / Ошибка проверки шифрования / Помилка перевірки шифрування: {e}")
         return False
 
 

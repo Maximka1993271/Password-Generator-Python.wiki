@@ -546,7 +546,7 @@ class SettingsWindowUIMixin:
         try:
             from utils.cloud_sync import load_sync_config
             _sync_cfg = load_sync_config() or {}
-        except Exception:
+        except (ImportError, OSError, ValueError, KeyError):
             _sync_cfg = {}
 
         def _cfg_get(key, default=""):
@@ -670,7 +670,7 @@ class SettingsWindowUIMixin:
                     "username": sync_user_var.get().strip(),
                     "password": sync_pass_var.get(),
                 })
-            except Exception as e:
+            except (ImportError, OSError, ValueError, TypeError) as e:
                 logger.error(f"Failed to save sync config: {e}")
 
         def _do_test():
@@ -694,7 +694,7 @@ class SettingsWindowUIMixin:
                 sync_status_lbl.configure(
                     text=L.get("sync_conn_ok", "✅ OK") if ok else f"❌ {msg}",
                     text_color="#40b040" if ok else "#e04040")
-            except Exception as e:
+            except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
                 sync_status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
 
         def _do_upload():
@@ -719,7 +719,7 @@ class SettingsWindowUIMixin:
                 sync_status_lbl.configure(
                     text=L.get("sync_success_up", "✅ Uploaded") if ok else f"❌ {msg}",
                     text_color="#40b040" if ok else "#e04040")
-            except Exception as e:
+            except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
                 sync_status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
 
         def _do_download():
@@ -744,7 +744,7 @@ class SettingsWindowUIMixin:
                 sync_status_lbl.configure(
                     text=L.get("sync_success_down", "✅ Downloaded") if ok else f"❌ {msg}",
                     text_color="#40b040" if ok else "#e04040")
-            except Exception as e:
+            except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
                 sync_status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
 
         btn_cfg = dict(height=38, font=("Segoe UI", 12, "bold"),

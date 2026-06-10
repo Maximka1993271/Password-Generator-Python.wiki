@@ -42,6 +42,26 @@ class EventMethods:
     Методи-обробники подій для SecurePassPro
     """
 
+    # Attributes provided by the main SecurePassPro class (via MRO)
+    # Declared here to satisfy pylint E1101 in mixin analysis
+    if False:  # pragma: no cover  # pylint: disable=using-constant-test
+        btn_gen = None              # type: ignore[assignment]
+        generator = None            # type: ignore[assignment]
+        upper_var = None            # type: ignore[assignment]
+        lower_var = None            # type: ignore[assignment]
+        digits_var = None           # type: ignore[assignment]
+        symb_var = None             # type: ignore[assignment]
+        ambig_var = None            # type: ignore[assignment]
+        unambig_var = None          # type: ignore[assignment]
+        at_least_var = None         # type: ignore[assignment]
+        no_repeat_var = None        # type: ignore[assignment]
+        slider_len = None           # type: ignore[assignment]
+        entry_res = None            # type: ignore[assignment]
+        current_lang: str = "RU"   # type: ignore[assignment]
+        sound_enabled = None        # type: ignore[assignment]
+        auto_save_var = None        # type: ignore[assignment]
+        history: list = []          # type: ignore[assignment]
+
     def _generate(self) -> None:
         """
         Generate password with secure clearing and duplicate checking

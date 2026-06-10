@@ -54,12 +54,14 @@ def export_kdbx(data: List[Dict[str, Any]], file_path: str, db_password: str = "
                                  password=password, url=url,
                                  notes=(f"Email: {email}\n{notes}".strip() if email else notes))
             if is_fav:
-                try: entry.tags = ["Favorite"]
-                except AttributeError: pass
+                try:
+                    entry.tags = ["Favorite"]
+                except AttributeError:
+                    logger.debug("Entry.tags not supported in this pykeepass version")
         kp.save()
         logger.info(f"KDBX exported: {file_path} ({len(data)} records)")
         return True
-    except Exception as e:
+    except (OSError, ValueError, TypeError, RuntimeError, MemoryError) as e:
         logger.error(f"KDBX export error: {e}")
         return False
 
@@ -125,7 +127,8 @@ def export_keepass_xml(data: List[Dict[str, Any]], file_path: str) -> bool:
 
         tree = ET.ElementTree(root)
         try: ET.indent(tree, space="    ")
-        except AttributeError: pass  # Python < 3.9
+        except AttributeError:
+            pass  # Python < 3.9 — ast.unparse not available
         with open(file_path, "wb") as f:
             tree.write(f, encoding="utf-8", xml_declaration=True)
 

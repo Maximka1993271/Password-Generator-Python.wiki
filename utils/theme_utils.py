@@ -62,8 +62,7 @@ class ThemeManager:
             except (ImportError, OSError, IOError, PermissionError, FileNotFoundError, ValueError, TypeError, AttributeError):
                 # Key may not exist or error accessing registry
                 return "Dark"
-            except Exception as e:
-                # Log unexpected error but fallback to Dark
+            except (OSError, ValueError, TypeError, AttributeError) as e:
                 logger.debug(f"Unexpected error detecting Windows theme: {e}")
                 return "Dark"
 
@@ -81,7 +80,7 @@ class ThemeManager:
             except (subprocess.SubprocessError, FileNotFoundError, OSError, TimeoutError) as e:
                 logger.debug(f"Error detecting macOS theme: {e}")
                 return "Dark"
-            except Exception as e:
+            except (OSError, ValueError, TypeError, AttributeError) as e:
                 logger.debug(f"Unexpected error detecting macOS theme: {e}")
                 return "Dark"
 
@@ -101,7 +100,7 @@ class ThemeManager:
             except (subprocess.SubprocessError, FileNotFoundError, OSError, TimeoutError) as e:
                 logger.debug(f"Error detecting Linux theme: {e}")
                 return "Dark"
-            except Exception as e:
+            except (OSError, ValueError, TypeError, AttributeError) as e:
                 logger.debug(f"Unexpected error detecting Linux theme: {e}")
                 return "Dark"
 
@@ -136,8 +135,7 @@ class ThemeManager:
         except (ValueError, TypeError, KeyError, AttributeError) as e:
             logger.error(f"Config parsing error: {e}")
             return "Dark"
-        except Exception as e:
-            # Log unexpected error but fallback to Dark
+        except (KeyError, AttributeError, TypeError) as e:
             logger.debug(f"Unexpected error reading config: {e}")
             return "Dark"
 
@@ -207,7 +205,7 @@ class ThemeManager:
         except (ValueError, TypeError, AttributeError) as e:
             logger.error(f"Config save error: {e}")
             return False
-        except Exception as e:
+        except (KeyError, AttributeError, TypeError) as e:
             logger.debug(f"Unexpected error saving theme: {e}")
             return False
 
@@ -251,8 +249,7 @@ def get_theme_from_config() -> str:
         return "Dark"
     except (ValueError, TypeError, KeyError, AttributeError):
         return "Dark"
-    except Exception:
-        # Catch any unexpected error and fallback to Dark
+    except (KeyError, AttributeError, TypeError, ValueError):
         return "Dark"
 
 

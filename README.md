@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="Icons/icon.ico" alt="Secure Pass Pro" width="96">
+<h1 align="center">Secure Pass Pro v4.0</h1>
 
-# Secure Pass Pro v4.0
+<img src="Screenshots/main-window.png" alt="Secure Pass Pro" width="800">
 
 **Профессиональный генератор и менеджер паролей с открытым исходным кодом**
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.14+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-64748b?style=flat-square&logo=windows&logoColor=white)]()
-[![Version](https://img.shields.io/badge/Version-4.0.1-6366f1?style=flat-square)](https://github.com/Maximka1993271/Password-Generator-Python/releases)
+[![Version](https://img.shields.io/badge/Version-4.0-6366f1?style=flat-square)](https://github.com/Maximka1993271/Password-Generator-Python/releases)
 [![Status](https://img.shields.io/badge/Status-Active-22c55e?style=flat-square)]()
 [![Last Commit](https://img.shields.io/github/last-commit/Maximka1993271/Password-Generator-Python?style=flat-square&logo=github)](https://github.com/Maximka1993271/Password-Generator-Python/commits)
 [![Downloads](https://img.shields.io/github/downloads/Maximka1993271/Password-Generator-Python/total?style=flat-square&logo=github)](https://github.com/Maximka1993271/Password-Generator-Python/releases)
@@ -27,15 +27,15 @@
 ## 📸 Скриншоты
 
 <div align="center">
-  <img src="Secure_Pass_MainWindow40.jpg" alt="Secure Pass Pro v4.0 - Главное окно" width="780">
+  <img src="Screenshots/main-window.jpg" alt="Secure Pass Pro v4.0 — Главное окно" width="780">
   <br>
-  <sub>Главное окно - генерация пароля с визуальной индикацией силы</sub>
+  <sub>Главное окно — генерация пароля с визуальной индикацией силы</sub>
 </div>
 
 <br>
 
 <div align="center">
-  <img src="Secure_Pass_MainWindow41.jpg" alt="Secure Pass Pro v4.0 — Индикация надёжности" width="780">
+  <img src="Screenshots/shield-strength.jpg" alt="Secure Pass Pro v4.0 — Индикация надёжности" width="780">
   <br>
   <sub>Иконка щита меняет цвет в реальном времени: 🔴 слабый → 🟠 средний → 🟡 хороший → 🟢 надёжный</sub>
 </div>
@@ -157,7 +157,7 @@
 ```bash
 # 1. Клонировать репозиторий
 git clone https://github.com/Maximka1993271/Password-Generator-Python.git
-cd secure-pass-pro
+cd Password-Generator-Python
 
 # 2. Установить зависимости
 pip install -r requirements.txt

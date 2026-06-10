@@ -25,7 +25,7 @@ _MAC = platform.system() == "Darwin"
 def _set_clipboard(text: str) -> bool:
     try:
         import pyperclip; pyperclip.copy(text); return True
-    except (ImportError, Exception): pass
+    except (ImportError, AttributeError, RuntimeError, OSError): pass
     if _WIN:
         try:
             import ctypes; CF = 13
@@ -175,7 +175,7 @@ class AutoType:
                 logger.debug(f"Clipboard cleared after {clear_after}s")
                 if on_clear:
                     try: on_clear()
-                    except Exception: pass
+                    except (RuntimeError, AttributeError, TypeError): pass
             threading.Thread(target=_clear, daemon=True).start()
         return True
 

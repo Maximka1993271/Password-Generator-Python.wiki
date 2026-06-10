@@ -26,6 +26,18 @@ logger = get_logger("main_window_ui")
 class UIMethods:
     """UI creation and setup methods for SecurePassPro"""
 
+    # Attributes provided by the main SecurePassPro class (via MRO)
+    # Declared here to satisfy pylint E1101 in mixin analysis
+    if False:  # pragma: no cover  # pylint: disable=using-constant-test
+        current_lang: str = "RU"          # type: ignore[assignment]
+        current_theme: str = "Dark"       # type: ignore[assignment]
+        current_radius: int = 25          # type: ignore[assignment]
+        clipboard_timeout: int = 60       # type: ignore[assignment]
+        sound_enabled = None              # type: ignore[assignment]
+        hide_var = None                   # type: ignore[assignment]
+        _tooltips: dict = {}              # type: ignore[assignment]
+        geometry = lambda self, *a: None  # type: ignore[assignment]
+
     def _create_rgb_canvases(self) -> None:
         """Create canvases for all 4 sides with initial thickness of 3px"""
         self._rgb_c_top = tk.Canvas(self, height=3, bg="#1d1e1e", highlightthickness=0)
@@ -241,7 +253,7 @@ class UIMethods:
                 L.get("err_title", "Error / Ошибка / Помилка"),
                 f"{L.get('passphrase_error', 'Failed to open passphrase generator')}:\n{str(e)}"
             )
-        except Exception as e:
+        except (TypeError, ValueError, OSError, MemoryError) as e:
             logger.error(f"Failed to open passphrase generator: {e}")
             from gui.dialogs import CTkMessageBox
             L = LANGUAGES.get(self.current_lang, LANGUAGES["RU"])

@@ -111,8 +111,10 @@ class WebDAVSync:
                 return True, msg
             except (requests.exceptions.RequestException, OSError, IOError) as e:
                 if os.path.exists(local_path + ".sync_tmp"):
-                    try: os.remove(local_path + ".sync_tmp")
-                    except OSError: pass
+                    try:
+                        os.remove(local_path + ".sync_tmp")
+                    except OSError as _rm_err:
+                        logger.debug(f"Failed to remove temp sync file: {_rm_err}")
                 return False, str(e)
 
     def get_remote_info(self) -> Dict[str, Any]:
