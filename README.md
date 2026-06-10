@@ -9,8 +9,10 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-64748b?style=flat-square&logo=windows&logoColor=white)]()
-[![Version](https://img.shields.io/badge/Version-4.0.1-6366f1?style=flat-square)]()
+[![Version](https://img.shields.io/badge/Version-4.0.1-6366f1?style=flat-square)](https://github.com/Maximka1993271/Password-Generator-Python/releases)
 [![Status](https://img.shields.io/badge/Status-Active-22c55e?style=flat-square)]()
+[![Last Commit](https://img.shields.io/github/last-commit/Maximka1993271/Password-Generator-Python?style=flat-square&logo=github)](https://github.com/Maximka1993271/Password-Generator-Python/commits)
+[![Downloads](https://img.shields.io/github/downloads/Maximka1993271/Password-Generator-Python/total?style=flat-square&logo=github)](https://github.com/Maximka1993271/Password-Generator-Python/releases)
 
 <br>
 
@@ -25,9 +27,9 @@
 ## 📸 Скриншоты
 
 <div align="center">
-  <img src="Secure_Pass_MainWindow40.jpg" alt="Secure Pass Pro v4.0 — Главное окно" width="780">
+  <img src="Secure_Pass_MainWindow40.jpg" alt="Secure Pass Pro v4.0 - Главное окно" width="780">
   <br>
-  <sub>Главное окно — генерация пароля с визуальной индикацией силы</sub>
+  <sub>Главное окно - генерация пароля с визуальной индикацией силы</sub>
 </div>
 
 <br>
@@ -42,7 +44,7 @@
 
 ## 🎯 О программе
 
-**Secure Pass Pro** — десктопный менеджер паролей, разработанный с фокусом на безопасность и удобство. Вся криптография выполняется локально — никаких облачных серверов, никакой телеметрии, никаких сторонних хранилищ.
+**Secure Pass Pro** - десктопный менеджер паролей, разработанный с фокусом на безопасность и удобство. Вся криптография выполняется локально - никаких облачных серверов, никакой телеметрии, никаких сторонних хранилищ.
 
 ```
 Пароли хранятся локально · Шифрование AES-256-GCM · Мастер-пароль никогда не покидает устройство
@@ -57,19 +59,19 @@
 <td width="50%" valign="top">
 
 ### 🔐 Генерация
-- **Генератор паролей** — 8 параметров настройки, CSPRNG
-- **Фразы-пароли** — Diceware, каждое слово добавляет ~13 бит энтропии
-- **Генератор имён** — 8 режимов: SAMP RP, Email, игровые ники и др.
-- **Визуальная индикация** — щит меняет цвет по уровню надёжности
+- **Генератор паролей** - 8 параметров настройки, CSPRNG
+- **Фразы-пароли** - Diceware, каждое слово добавляет ~13 бит энтропии
+- **Генератор имён** - 8 режимов: SAMP RP, Email, игровые ники и др.
+- **Визуальная индикация** - щит меняет цвет по уровню надёжности
 
 </td>
 <td width="50%" valign="top">
 
 ### 🗄️ Хранилище
-- **База паролей** — полное шифрование AES-256-GCM через SQLCipher
-- **Мастер-пароль** — Argon2id + PBKDF2 derivation
-- **2FA защита** — TOTP (Google Authenticator) + резервные коды
-- **История** — 50 последних сгенерированных паролей
+- **База паролей** - полное шифрование AES-256-GCM через SQLCipher
+- **Мастер-пароль** - Argon2id + PBKDF2 derivation
+- **2FA защита** - TOTP (Google Authenticator) + резервные коды
+- **История** - 50 последних сгенерированных паролей
 
 </td>
 </tr>
@@ -79,17 +81,17 @@
 ### 📤 Импорт / Экспорт
 - **Импорт из** KeePass XML, KeePass `.kdbx`, Bitwarden JSON, 1Password CSV / 1PUX, CSV, JSON
 - **Экспорт в** KeePass `.kdbx`, PDF (тёмная/светлая тема, кириллица), TXT, QR-код
-- **Облачная синхронизация** — WebDAV (Nextcloud, любой сервер)
+- **Облачная синхронизация** - WebDAV (Nextcloud, любой сервер)
 
 </td>
 <td width="50%" valign="top">
 
 ### 🛡️ Безопасность
-- **Secure Clipboard** — 5-кратная перезапись при очистке
-- **Очистка памяти** — `ctypes.memset` для sensitive данных
-- **Анти-отладка** — `IsDebuggerPresent` + VM detection
-- **Проверка утечек** — Have I Been Pwned (k-Anonymity)
-- **Авто-блокировка** — блокировка по таймауту / при бездействии
+- **Secure Clipboard** - 5-кратная перезапись при очистке
+- **Очистка памяти** - `ctypes.memset` для sensitive данных
+- **Анти-отладка** - `IsDebuggerPresent` + VM detection
+- **Проверка утечек** - Have I Been Pwned (k-Anonymity)
+- **Авто-блокировка** - блокировка по таймауту / при бездействии
 
 </td>
 </tr>
@@ -97,19 +99,19 @@
 <td width="50%" valign="top">
 
 ### 🎨 Интерфейс
-- **3 языка** — Русский, English, Українська
-- **3 темы** — Тёмная, Светлая, Системная
-- **RGB анимация** — настройка скорости и толщины
-- **Настройка радиуса** — скругление углов элементов
+- **3 языка** - Русский, English, Українська
+- **3 темы** - Тёмная, Светлая, Системная
+- **RGB анимация** - настройка скорости и толщины
+- **Настройка радиуса** - скругление углов элементов
 
 </td>
 <td width="50%" valign="top">
 
 ### ⚙️ Дополнительно
-- **Auto-Type** — автоматический ввод пароля в поле
-- **Портативный режим** — работа с USB-флешки без установки
-- **Автообновление** — проверка подписи перед обновлением
-- **Логирование** — фильтрация sensitive данных в логах
+- **Auto-Type** - автоматический ввод пароля в поле
+- **Портативный режим** - работа с USB-флешки без установки
+- **Автообновление** - проверка подписи перед обновлением
+- **Логирование** - фильтрация sensitive данных в логах
 
 </td>
 </tr>
@@ -146,15 +148,15 @@
 
 ## 📦 Установка
 
-### 🪟 Windows — готовый EXE
+### 🪟 Windows - готовый EXE
 
-Скачайте [`SecurePassPro.exe`](../../releases/latest) из раздела Releases и запустите — установка не требуется.
+Скачайте [`SecurePassPro.exe`](https://github.com/Maximka1993271/Password-Generator-Python/releases/download/v4.0/SecurePassPro.exe) из раздела Releases и запустите — установка не требуется.
 
 ### 🐍 Запуск из исходников
 
 ```bash
 # 1. Клонировать репозиторий
-git clone https://github.com/yourusername/secure-pass-pro.git
+git clone https://github.com/Maximka1993271/Password-Generator-Python.git
 cd secure-pass-pro
 
 # 2. Установить зависимости
@@ -214,7 +216,7 @@ Secure Pass Pro/
 - ✅ Генератор фраз-паролей Diceware
 - ✅ Импорт KeePass `.kdbx` и 1Password `.1pux`
 - ✅ Облачная синхронизация через WebDAV
-- ✅ Auto-Type — автоматический ввод пароля
+- ✅ Auto-Type - автоматический ввод пароля
 - ✅ Поддержка кириллицы в PDF-экспорте
 - ✅ Полный интерфейс на 3 языках
 
@@ -229,7 +231,7 @@ Secure Pass Pro/
 <div align="center">
   <b>Secure Pass Pro v4.0</b>
   <br>
-  <sub>Безопасность — наша главная функция</sub>
+  <sub>Безопасность - наша главная функция</sub>
   <br><br>
-  Если проект полезен — поставьте ⭐ на GitHub
+  Если проект полезен - поставьте ⭐ на GitHub
 </div>
