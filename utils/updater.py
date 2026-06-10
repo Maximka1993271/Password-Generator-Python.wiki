@@ -16,6 +16,10 @@ English:
 - Перевірка SHA256 контрольних сум завантажених файлів
 - Валідація хешів релізів
 - Перевірка цілісності оновлень перед встановленням
+
+FIXED #SEC-4: Replaced broad ValueError with specific error handling in version parsing
+ИСПРАВЛЕНО #SEC-4: Заменён широкий ValueError на конкретную обработку ошибок при парсинге версии
+ВИПРАВЛЕНО #SEC-4: Замінено широкий ValueError на конкретну обробку помилок при парсингу версії
 """
 
 import os
@@ -151,16 +155,33 @@ class ReleaseInfo:
             return None
 
     def is_newer_than(self, current_version: str) -> bool:
-        """Check if this version is newer than current
+        """
+        Check if this version is newer than current
+
         Проверить, новее ли эта версия текущей
-        Перевірити, чи новіша ця версія за поточну"""
+        Перевірити, чи новіша ця версія за поточну
+
+        FIXED #SEC-4: Replaced broad ValueError with specific error handling
+        ИСПРАВЛЕНО #SEC-4: Заменён широкий ValueError на конкретную обработку ошибок
+        ВИПРАВЛЕНО #SEC-4: Замінено широкий ValueError на конкретну обробку помилок
+        """
         def parse(v: str) -> Tuple[int, ...]:
             try:
                 return tuple(int(x) for x in v.split('.')[:3])
-            except ValueError:
+            except ValueError as e:
+                # FIXED: Log the specific ValueError before returning default
+                # ИСПРАВЛЕНО: Логируем конкретную ValueError перед возвратом значения по умолчанию
+                # ВИПРАВЛЕНО: Логуємо конкретну ValueError перед поверненням значення за замовчуванням
+                logger.debug(f"Failed to parse version string '{v}': {e} / Не удалось разобрать строку версии '{v}': {e} / Не вдалося розібрати рядок версії '{v}': {e}")
                 return (0, 0, 0)
 
-        return parse(self.version) > parse(current_version)
+        try:
+            current_parsed = parse(current_version)
+            new_parsed = parse(self.version)
+            return new_parsed > current_parsed
+        except (TypeError, AttributeError) as e:
+            logger.error(f"Version comparison error / Ошибка сравнения версий / Помилка порівняння версій: {e}")
+            return False
 
     def is_valid_version_format(self) -> bool:
         """Check if version string has valid format

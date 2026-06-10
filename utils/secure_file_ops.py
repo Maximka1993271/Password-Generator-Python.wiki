@@ -10,6 +10,10 @@ FIXED #44: Centralized implementation - all modules should use this
 Исправлено #44: Централизованная реализация - все модули должны использовать это
 Виправлено #38: Використання os.replace для атомарної операції
 Виправлено #44: Централізована реалізація - всі модулі повинні використовувати це
+
+FIXED #SEC-1: Replaced broad OSError/IOError with specific exceptions
+ИСПРАВЛЕНО #SEC-1: Заменены широкие OSError/IOError на конкретные исключения
+ВИПРАВЛЕНО #SEC-1: Замінено широкі OSError/IOError на конкретні винятки
 """
 import os
 import sys
@@ -54,16 +58,29 @@ def secure_replace(src: str, dst: str, retry_count: int = 3) -> bool:
                 return _secure_replace_windows(src, dst)
             else:
                 return _secure_replace_unix(src, dst)
-        except (PermissionError, OSError, IOError) as e:
-            logger.warning(f"Replace attempt {attempt + 1}/{retry_count} failed: {e} / Попытка замены {attempt + 1}/{retry_count} не удалась: {e} / Спроба заміни {attempt + 1}/{retry_count} не вдалася: {e}")
+        except PermissionError as e:
+            # FIXED: Separated PermissionError for specific handling
+            # ИСПРАВЛЕНО: Отделили PermissionError для конкретной обработки
+            # ВИПРАВЛЕНО: Відокремили PermissionError для конкретної обробки
+            logger.warning(f"Permission error on replace attempt {attempt + 1}/{retry_count}: {e} / Ошибка доступа при попытке замены {attempt + 1}/{retry_count} / Помилка доступу при спробі заміни {attempt + 1}/{retry_count}")
             if attempt == retry_count - 1:
-                logger.error(f"Failed to replace file after {retry_count} attempts: {src} -> {dst} / Не удалось заменить файл после {retry_count} попыток: {src} -> {dst} / Не вдалося замінити файл після {retry_count} спроб: {src} -> {dst}")
+                logger.error(f"Failed to replace file after {retry_count} attempts: {src} -> {dst} / Не удалось заменить файл после {retry_count} попыток / Не вдалося замінити файл після {retry_count} спроб")
+                return False
+            time.sleep(0.1 * (attempt + 1))
+        except OSError as e:
+            # FIXED: Handle OSError with specific error checking
+            # ИСПРАВЛЕНО: Обрабатываем OSError с конкретной проверкой ошибок
+            # ВИПРАВЛЕНО: Обробляємо OSError з конкретною перевіркою помилок
+            logger.warning(f"OS error on replace attempt {attempt + 1}/{retry_count}: {e} / Ошибка ОС при попытке замены {attempt + 1}/{retry_count} / Помилка ОС при спробі заміни {attempt + 1}/{retry_count}")
+            if attempt == retry_count - 1:
+                logger.error(f"Failed to replace file after {retry_count} attempts: {src} -> {dst} / Не удалось заменить файл после {retry_count} попыток / Не вдалося замінити файл після {retry_count} спроб")
                 return False
             time.sleep(0.1 * (attempt + 1))
         except FileNotFoundError as e:
             logger.warning(f"File not found during replace attempt {attempt + 1}: {e} / Файл не найден во время попытки замены {attempt + 1} / Файл не знайдено під час спроби заміни {attempt + 1}")
             if attempt == retry_count - 1:
                 return False
+            time.sleep(0.1 * (attempt + 1))
 
     return False
 
@@ -97,8 +114,17 @@ def _secure_replace_windows(src: str, dst: str) -> bool:
         logger.debug(f"MoveFileEx failed, falling back to copy+delete / MoveFileEx не сработал, откат к копированию+удалению / MoveFileEx не спрацював, відкат до копіювання+видалення")
         return _secure_replace_fallback(src, dst)
 
-    except (AttributeError, OSError, TypeError) as e:
-        logger.debug(f"MoveFileEx exception: {e}, using fallback / Исключение MoveFileEx: {e}, используем fallback / Виняток MoveFileEx: {e}, використовуємо fallback")
+    except AttributeError as e:
+        # FIXED: Handle AttributeError separately (ctypes not available)
+        # ИСПРАВЛЕНО: Обрабатываем AttributeError отдельно (ctypes недоступен)
+        # ВИПРАВЛЕНО: Обробляємо AttributeError окремо (ctypes недоступний)
+        logger.debug(f"MoveFileEx attribute error: {e}, using fallback / Ошибка атрибута MoveFileEx: {e}, используем fallback / Помилка атрибуту MoveFileEx: {e}, використовуємо fallback")
+        return _secure_replace_fallback(src, dst)
+    except OSError as e:
+        logger.debug(f"MoveFileEx OS error: {e}, using fallback / Ошибка ОС MoveFileEx: {e}, используем fallback / Помилка ОС MoveFileEx: {e}, використовуємо fallback")
+        return _secure_replace_fallback(src, dst)
+    except TypeError as e:
+        logger.debug(f"MoveFileEx type error: {e}, using fallback / Ошибка типа MoveFileEx: {e}, используем fallback / Помилка типу MoveFileEx: {e}, використовуємо fallback")
         return _secure_replace_fallback(src, dst)
 
 
@@ -118,8 +144,11 @@ def _secure_replace_unix(src: str, dst: str) -> bool:
         # If error (different filesystems), use fallback / Если ошибка (разные файловые системы), используем fallback / Якщо помилка (різні файлові системи), використовуємо fallback
         logger.debug(f"os.replace failed (likely cross-device): {e} / os.replace не сработал (вероятно, между устройствами): {e} / os.replace не спрацював (ймовірно, між пристроями): {e}")
         return _secure_replace_fallback(src, dst)
-    except (PermissionError, FileNotFoundError) as e:
-        logger.debug(f"os.replace failed / os.replace не сработал / os.replace не спрацював: {e}")
+    except PermissionError as e:
+        logger.debug(f"os.replace permission denied: {e} / os.replace: доступ запрещён / os.replace: доступ заборонено")
+        return _secure_replace_fallback(src, dst)
+    except FileNotFoundError as e:
+        logger.debug(f"os.replace file not found: {e} / os.replace: файл не найден / os.replace: файл не знайдено")
         return _secure_replace_fallback(src, dst)
 
 
@@ -134,18 +163,23 @@ def _secure_replace_fallback(src: str, dst: str) -> bool:
     Fallback механізм: копіювання + видалення.
     Не атомарний, але працює на будь-яких файлових системах.
     """
+    backup = None
+    
     try:
         # First create a backup if the target file exists
         # Сначала создаём резервную копию если целевой файл существует
         # Спочатку створюємо резервну копію якщо цільовий файл існує
-        backup = None
         if os.path.exists(dst):
             backup = dst + ".backup"
             try:
                 shutil.copy2(dst, backup)
                 logger.debug(f"Backup created: {backup} / Создана резервная копия: {backup} / Створено резервну копію: {backup}")
-            except (PermissionError, OSError, IOError) as e:
-                logger.warning(f"Failed to create backup / Ошибка создания резервной копии / Помилка створення резервної копії: {e}")
+            except PermissionError as e:
+                logger.warning(f"Failed to create backup (permission denied) / Ошибка создания резервной копии (доступ запрещён) / Помилка створення резервної копії (доступ заборонено): {e}")
+            except OSError as e:
+                logger.warning(f"Failed to create backup (OS error) / Ошибка создания резервной копии (ошибка ОС) / Помилка створення резервної копії (помилка ОС): {e}")
+            except shutil.Error as e:
+                logger.warning(f"Failed to create backup (shutil error) / Ошибка создания резервной копии (ошибка shutil) / Помилка створення резервної копії (помилка shutil): {e}")
 
         # Copy source file to target / Копируем исходный файл в целевой / Копіюємо вихідний файл у цільовий
         shutil.copy2(src, dst)
@@ -159,24 +193,38 @@ def _secure_replace_fallback(src: str, dst: str) -> bool:
             if backup and os.path.exists(backup):
                 try:
                     os.remove(backup)
-                except (OSError, PermissionError):
-                    pass
+                except PermissionError as e:
+                    logger.debug(f"Failed to remove backup (permission denied) / Не удалось удалить резервную копию (доступ запрещён) / Не вдалося видалити резервну копію (доступ заборонено): {e}")
+                except OSError as e:
+                    logger.debug(f"Failed to remove backup (OS error) / Не удалось удалить резервную копию (ошибка ОС) / Не вдалося видалити резервну копію (помилка ОС): {e}")
 
             logger.debug(f"Fallback replace succeeded: {src} -> {dst} / Fallback замена успешна: {src} -> {dst} / Fallback заміна успішна: {src} -> {dst}")
             return True
         else:
             # Restore from backup / Восстанавливаем из резервной копии / Відновлюємо з резервної копії
             if backup and os.path.exists(backup):
-                shutil.copy2(backup, dst)
+                try:
+                    shutil.copy2(backup, dst)
+                except (PermissionError, OSError, shutil.Error) as e:
+                    logger.error(f"Failed to restore from backup / Не удалось восстановить из резервной копии / Не вдалося відновити з резервної копії: {e}")
                 try:
                     os.remove(backup)
-                except (OSError, PermissionError):
-                    pass
+                except (PermissionError, OSError) as e:
+                    logger.debug(f"Failed to remove backup after restore / Не удалось удалить резервную копию после восстановления / Не вдалося видалити резервну копію після відновлення: {e}")
             logger.error("Fallback replace failed - file size mismatch / Fallback замена не удалась - несоответствие размера файла / Fallback заміна не вдалася - невідповідність розміру файлу")
             return False
 
-    except (PermissionError, OSError, IOError) as e:
-        logger.error(f"Fallback replace failed / Ошибка fallback замены / Помилка fallback заміни: {e}")
+    except PermissionError as e:
+        logger.error(f"Fallback replace failed (permission denied) / Ошибка fallback замены (доступ запрещён) / Помилка fallback заміни (доступ заборонено): {e}")
+        # Attempt to restore from backup if exists
+        if backup and os.path.exists(backup):
+            try:
+                shutil.copy2(backup, dst)
+            except (PermissionError, OSError, shutil.Error):
+                pass
+        return False
+    except OSError as e:
+        logger.error(f"Fallback replace failed (OS error) / Ошибка fallback замены (ошибка ОС) / Помилка fallback заміни (помилка ОС): {e}")
         return False
     except shutil.Error as e:
         logger.error(f"shutil error during fallback replace / Ошибка shutil при fallback замене / Помилка shutil при fallback заміні: {e}")
@@ -205,14 +253,21 @@ def secure_write(file_path: str, content: bytes, make_hidden: bool = True) -> bo
     directory = os.path.dirname(os.path.abspath(file_path)) or "."
     try:
         os.makedirs(directory, exist_ok=True)
-    except (PermissionError, OSError) as e:
-        logger.error(f"Cannot create directory {directory}: {e} / Не удалось создать директорию {directory} / Не вдалося створити директорію {directory}")
+    except PermissionError as e:
+        logger.error(f"Cannot create directory {directory} (permission denied): {e} / Не удалось создать директорию {directory} (доступ запрещён) / Не вдалося створити директорію {directory} (доступ заборонено)")
+        return False
+    except OSError as e:
+        logger.error(f"Cannot create directory {directory} (OS error): {e} / Не удалось создать директорию {directory} (ошибка ОС) / Не вдалося створити директорію {directory} (помилка ОС)")
         return False
 
     # Create temporary file in the same directory (guarantees same volume)
     # Создаём временный файл в той же директории (гарантирует тот же том)
     # Створюємо тимчасовий файл у тій же директорії (гарантує той самий том)
-    fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", dir=directory, suffix=".tmp")
+    try:
+        fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", dir=directory, suffix=".tmp")
+    except (PermissionError, OSError) as e:
+        logger.error(f"Cannot create temporary file in {directory}: {e} / Не удалось создать временный файл в {directory} / Не вдалося створити тимчасовий файл у {directory}")
+        return False
 
     try:
         # Write to temporary file / Записываем во временный файл / Записуємо у тимчасовий файл
@@ -233,8 +288,10 @@ def secure_write(file_path: str, content: bytes, make_hidden: bool = True) -> bo
         if make_hidden and platform.system() == "Windows":
             try:
                 ctypes.windll.kernel32.SetFileAttributesW(file_path, 0x02)
-            except (AttributeError, OSError) as e:
-                logger.debug(f"Failed to hide file / Ошибка скрытия файла / Помилка приховування файлу: {e}")
+            except AttributeError as e:
+                logger.debug(f"Failed to hide file (attribute error) / Ошибка скрытия файла (ошибка атрибута) / Помилка приховування файлу (помилка атрибуту): {e}")
+            except OSError as e:
+                logger.debug(f"Failed to hide file (OS error) / Ошибка скрытия файла (ошибка ОС) / Помилка приховування файлу (помилка ОС): {e}")
 
         logger.debug(f"Secure write succeeded: {file_path} / Безопасная запись успешна: {file_path} / Безпечний запис успішний: {file_path}")
         return True
@@ -243,14 +300,14 @@ def secure_write(file_path: str, content: bytes, make_hidden: bool = True) -> bo
         logger.error(f"Secure write failed for {file_path}: {e} / Безопасная запись не удалась для {file_path} / Безпечний запис не вдався для {file_path}")
         try:
             os.remove(tmp_path)
-        except (OSError, PermissionError):
-            pass
+        except (PermissionError, OSError, FileNotFoundError) as e2:
+            logger.debug(f"Failed to remove temporary file: {e2} / Не удалось удалить временный файл / Не вдалося видалити тимчасовий файл")
         return False
     except TypeError as e:
-        logger.error(f"Type error during secure write / Ошибка типа при безопасной записи / Помилка типу при безпечному записі: {e}")
+        logger.error(f"Type error during secure write for {file_path}: {e} / Ошибка типа при безопасной записи для {file_path} / Помилка типу при безпечному записі для {file_path}")
         try:
             os.remove(tmp_path)
-        except (OSError, PermissionError):
+        except (PermissionError, OSError, FileNotFoundError):
             pass
         return False
 
@@ -285,8 +342,11 @@ def secure_read(file_path: str) -> Optional[bytes]:
 
         return content
 
-    except (PermissionError, OSError, IOError) as e:
-        logger.error(f"Failed to read {file_path}: {e} / Не удалось прочитать {file_path} / Не вдалося прочитати {file_path}")
+    except PermissionError as e:
+        logger.error(f"Permission denied reading {file_path}: {e} / Доступ запрещён при чтении {file_path} / Доступ заборонено при читанні {file_path}")
+        return None
+    except OSError as e:
+        logger.error(f"OS error reading {file_path}: {e} / Ошибка ОС при чтении {file_path} / Помилка ОС при читанні {file_path}")
         return None
     except MemoryError as e:
         logger.error(f"Memory error reading {file_path}: {e} / Ошибка памяти при чтении {file_path} / Помилка пам'яті при читанні {file_path}")
@@ -307,8 +367,11 @@ def secure_copy(src: str, dst: str, overwrite: bool = True) -> bool:
 
         return secure_write(dst, content)
 
-    except (PermissionError, OSError, IOError) as e:
-        logger.error(f"Secure copy failed: {src} -> {dst}, error: {e} / Безопасное копирование не удалось: {src} -> {dst}, ошибка: {e} / Безпечне копіювання не вдалося: {src} -> {dst}, помилка: {e}")
+    except PermissionError as e:
+        logger.error(f"Secure copy failed (permission denied): {src} -> {dst}, error: {e} / Безопасное копирование не удалось (доступ запрещён): {src} -> {dst} / Безпечне копіювання не вдалося (доступ заборонено): {src} -> {dst}")
+        return False
+    except OSError as e:
+        logger.error(f"Secure copy failed (OS error): {src} -> {dst}, error: {e} / Безопасное копирование не удалось (ошибка ОС): {src} -> {dst} / Безпечне копіювання не вдалося (помилка ОС): {src} -> {dst}")
         return False
 
 
@@ -341,16 +404,26 @@ def secure_delete(file_path: str, secure: bool = True) -> bool:
                             f.flush()
                             os.fsync(f.fileno())
                             f.seek(0)
-                except (PermissionError, OSError, IOError) as e:
-                    logger.debug(f"Secure overwrite failed / Безопасная перезапись не удалась / Безпечний перезапис не вдався: {e}")
+                except PermissionError as e:
+                    logger.debug(f"Secure overwrite failed (permission denied) / Безопасная перезапись не удалась (доступ запрещён) / Безпечний перезапис не вдався (доступ заборонено): {e}")
+                except OSError as e:
+                    logger.debug(f"Secure overwrite failed (OS error) / Безопасная перезапись не удалась (ошибка ОС) / Безпечний перезапис не вдався (помилка ОС): {e}")
 
         os.remove(file_path)
         logger.debug(f"Deleted: {file_path} / Удалён: {file_path} / Видалено: {file_path}")
         return True
 
-    except (PermissionError, OSError, IOError, FileNotFoundError) as e:
-        logger.error(f"Failed to delete {file_path}: {e} / Не удалось удалить {file_path} / Не вдалося видалити {file_path}")
+    except PermissionError as e:
+        logger.error(f"Failed to delete {file_path} (permission denied): {e} / Не удалось удалить {file_path} (доступ запрещён) / Не вдалося видалити {file_path} (доступ заборонено)")
         return False
+    except OSError as e:
+        logger.error(f"Failed to delete {file_path} (OS error): {e} / Не удалось удалить {file_path} (ошибка ОС) / Не вдалося видалити {file_path} (помилка ОС)")
+        return False
+    except FileNotFoundError:
+        # File already deleted - this is not an error
+        # Файл уже удалён - это не ошибка
+        # Файл вже видалено - це не помилка
+        return True
 
 
 # ==================== EXPORTS / ЭКСПОРТЫ / ЕКСПОРТИ ====================

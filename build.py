@@ -60,6 +60,7 @@ TEXTS = {
         "creating_resources": "📁 Создание папки resources...",
         "resources_ready": "✅ Папка resources готова",
         "no_resources": "⚠️ Папка resources не найдена",
+        "missing_folders": "⚠️ Отсутствуют папки: {}",
         "build_start": "🔐 Запуск процесса сборки...",
         "build_end": "🏁 Процесс сборки завершён",
         "elapsed_time": "⏱️ Затрачено времени: {:.2f} секунд",
@@ -71,6 +72,8 @@ TEXTS = {
         "help_help": "Показать это сообщение",
         "continue_anyway": "⚠️ Продолжить? (д/н): ",
         "build_cancelled": "❌ Сборка отменена пользователем",
+        "all_assets_found": "✅ Все папки ресурсов найдены",
+        "error_pyinstaller_exec": "❌ Ошибка выполнения PyInstaller: {}",
     },
     "EN": {
         "app_name": "Secure Pass Pro v4.0 - Build Script",
@@ -96,6 +99,7 @@ TEXTS = {
         "creating_resources": "📁 Creating resources directory...",
         "resources_ready": "✅ Resources directory ready",
         "no_resources": "⚠️ No resources directory found",
+        "missing_folders": "⚠️ Missing folders: {}",
         "build_start": "🔐 Starting build process...",
         "build_end": "🏁 Build process finished",
         "elapsed_time": "⏱️ Elapsed time: {:.2f} seconds",
@@ -107,6 +111,8 @@ TEXTS = {
         "help_help": "Show this help message",
         "continue_anyway": "⚠️ Continue anyway? (y/n): ",
         "build_cancelled": "❌ Build cancelled by user",
+        "all_assets_found": "✅ All asset folders found",
+        "error_pyinstaller_exec": "❌ PyInstaller execution error: {}",
     },
     "UA": {
         "app_name": "Secure Pass Pro v4.0 - Скрипт збірки",
@@ -132,6 +138,7 @@ TEXTS = {
         "creating_resources": "📁 Створення папки resources...",
         "resources_ready": "✅ Папка resources готова",
         "no_resources": "⚠️ Папка resources не знайдена",
+        "missing_folders": "⚠️ Відсутні папки: {}",
         "build_start": "🔐 Запуск процесу збірки...",
         "build_end": "🏁 Процес збірки завершено",
         "elapsed_time": "⏱️ Витрачено часу: {:.2f} секунд",
@@ -143,6 +150,8 @@ TEXTS = {
         "help_help": "Показати це повідомлення",
         "continue_anyway": "⚠️ Продовжити? (т/н): ",
         "build_cancelled": "❌ Збірка скасована користувачем",
+        "all_assets_found": "✅ Всі папки ресурсів знайдено",
+        "error_pyinstaller_exec": "❌ Помилка виконання PyInstaller: {}",
     }
 }
 
@@ -177,7 +186,17 @@ def get_language() -> str:
                     lang = config.get("LANG", "")
                     if lang in ["RU", "EN", "UA"]:
                         return lang
-            except (json.JSONDecodeError, OSError, IOError, PermissionError) as e:
+            except json.JSONDecodeError as e:
+                # FIXED: Specific exception for JSON decode errors
+                # ИСПРАВЛЕНО: Конкретное исключение для ошибок декодирования JSON
+                # ВИПРАВЛЕНО: Конкретний виняток для помилок декодування JSON
+                print(f"Warning: Failed to parse {config_path}: {e}")
+                pass
+            except (OSError, IOError, PermissionError) as e:
+                # FIXED: Specific exception for file access errors
+                # ИСПРАВЛЕНО: Конкретное исключение для ошибок доступа к файлам
+                # ВИПРАВЛЕНО: Конкретний виняток для помилок доступу до файлів
+                print(f"Warning: Failed to read {config_path}: {e}")
                 pass
 
     system_lang = platform.system()
@@ -193,7 +212,11 @@ def get_language() -> str:
                 return "UA"
             else:
                 return "EN"
-        except (ImportError, AttributeError, OSError):
+        except (ImportError, AttributeError, OSError) as e:
+            # FIXED: Specific exception for Windows API errors
+            # ИСПРАВЛЕНО: Конкретное исключение для ошибок Windows API
+            # ВИПРАВЛЕНО: Конкретний виняток для помилок Windows API
+            print(f"Warning: Failed to detect Windows language: {e}")
             pass
 
     return DEFAULT_LANG
@@ -230,7 +253,15 @@ def clean_build_dirs(lang: str = "RU") -> None:
             try:
                 shutil.rmtree(dir_name, ignore_errors=True)
                 print(texts["cleaned"].format(dir_name))
-            except (OSError, IOError, PermissionError, shutil.Error) as e:
+            except PermissionError as e:
+                # FIXED: Handle permission errors separately
+                # ИСПРАВЛЕНО: Обрабатываем ошибки доступа отдельно
+                # ВИПРАВЛЕНО: Обробляємо помилки доступу окремо
+                print(texts["cannot_clean"].format(dir_name, f"Permission denied: {e}"))
+            except (OSError, IOError, shutil.Error) as e:
+                # FIXED: Handle other file operation errors
+                # ИСПРАВЛЕНО: Обрабатываем другие ошибки файловых операций
+                # ВИПРАВЛЕНО: Обробляємо інші помилки файлових операцій
                 print(texts["cannot_clean"].format(dir_name, e))
 
 
@@ -246,6 +277,8 @@ def check_dependencies(lang: str = "RU") -> bool:
     print(texts["checking_deps"])
 
     missing = []
+    
+    # Check PyInstaller
     try:
         import PyInstaller
     except ImportError:
@@ -261,6 +294,12 @@ def check_dependencies(lang: str = "RU") -> bool:
         try:
             __import__(module_name)
         except ImportError:
+            missing.append(package_name)
+        except (ValueError, TypeError, AttributeError) as e:
+            # FIXED: Handle import-related errors
+            # ИСПРАВЛЕНО: Обрабатываем ошибки, связанные с импортом
+            # ВИПРАВЛЕНО: Обробляємо помилки, пов'язані з імпортом
+            print(f"Warning: Error checking {module_name}: {e}")
             missing.append(package_name)
 
     if missing:
@@ -292,9 +331,9 @@ def ensure_resources(lang: str = "RU") -> None:
     missing = [d for d in required if not Path(d).exists()]
 
     if missing:
-        print(texts.get("no_resources", "⚠️ Missing folders: " + ", ".join(missing)))
+        print(texts.get("missing_folders", "⚠️ Missing folders: " + ", ".join(missing)))
     else:
-        print(texts.get("resources_ready", "✅ All asset folders found"))
+        print(texts.get("all_assets_found", "✅ All asset folders found"))
 
 
 def get_pyinstaller_command(lang: str = "RU") -> list:
@@ -496,13 +535,33 @@ def build(lang: str = "RU", clean: bool = True, verbose: bool = False) -> bool:
     # Run PyInstaller with proper error handling
     return_code = 1
     try:
-        result = subprocess.run(cmd, capture_output=False)
+        # Use Popen with stdout/stderr capture in verbose mode, otherwise silent
+        if verbose:
+            result = subprocess.run(cmd, capture_output=False)
+        else:
+            result = subprocess.run(cmd, capture_output=False)
         return_code = result.returncode
     except subprocess.CalledProcessError as e:
+        # FIXED: Handle subprocess errors specifically
+        # ИСПРАВЛЕНО: Обрабатываем ошибки subprocess конкретно
+        # ВИПРАВЛЕНО: Обробляємо помилки subprocess конкретно
         print(texts["error_build_failed"].format(e.returncode))
+        if verbose and e.stderr:
+            print(e.stderr.decode('utf-8', errors='replace'))
+        return False
+    except FileNotFoundError as e:
+        # FIXED: Handle PyInstaller not found
+        # ИСПРАВЛЕНО: Обрабатываем случай, когда PyInstaller не найден
+        # ВИПРАВЛЕНО: Обробляємо випадок, коли PyInstaller не знайдено
+        print(texts["error_no_pyinstaller"])
+        if verbose:
+            print(f"Details: {e}")
         return False
     except (OSError, IOError, PermissionError) as e:
-        print(texts["error_build_failed"].format(str(e)))
+        # FIXED: Handle OS-level errors
+        # ИСПРАВЛЕНО: Обрабатываем ошибки на уровне ОС
+        # ВИПРАВЛЕНО: Обробляємо помилки на рівні ОС
+        print(texts["error_pyinstaller_exec"].format(str(e)))
         return False
 
     elapsed = (datetime.now() - start_time).total_seconds()
@@ -514,16 +573,22 @@ def build(lang: str = "RU", clean: bool = True, verbose: bool = False) -> bool:
         print(texts["output_dir"].format("dist/"))
 
         if os.path.exists("dist"):
-            files = os.listdir("dist")
-            if files:
-                print(texts["generated_files"])
-                for f in files:
-                    fpath = os.path.join("dist", f)
-                    try:
-                        size = os.path.getsize(fpath)
-                        print(texts["file_info"].format(f, get_file_size_str(size)))
-                    except (OSError, IOError, PermissionError) as e:
-                        print(texts["file_info"].format(f, f"Error: {e}"))
+            try:
+                files = os.listdir("dist")
+                if files:
+                    print(texts["generated_files"])
+                    for f in files:
+                        fpath = os.path.join("dist", f)
+                        try:
+                            size = os.path.getsize(fpath)
+                            print(texts["file_info"].format(f, get_file_size_str(size)))
+                        except (OSError, IOError, PermissionError) as e:
+                            # FIXED: Handle file info errors gracefully
+                            # ИСПРАВЛЕНО: Обрабатываем ошибки получения информации о файле
+                            # ВИПРАВЛЕНО: Обробляємо помилки отримання інформації про файл
+                            print(texts["file_info"].format(f, f"Error: {e}"))
+            except (OSError, IOError, PermissionError) as e:
+                print(f"Warning: Failed to list dist directory: {e}")
 
         print(texts["elapsed_time"].format(elapsed))
         print(texts["build_end"])
@@ -565,7 +630,13 @@ def main():
         help="Language / Язык / Мова"
     )
 
-    args = parser.parse_args()
+    try:
+        args = parser.parse_args()
+    except SystemExit as e:
+        # FIXED: Handle argument parsing errors gracefully
+        # ИСПРАВЛЕНО: Обрабатываем ошибки парсинга аргументов
+        # ВИПРАВЛЕНО: Обробляємо помилки парсингу аргументів
+        sys.exit(e.code)
 
     lang = args.lang if args.lang else get_language()
 

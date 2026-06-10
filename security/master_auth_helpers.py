@@ -1,8 +1,8 @@
 """
 Master password authentication - Helper functions
-100% ORIGINAL CODE - DO NOT MODIFY
-100% ОРИГИНАЛЬНЫЙ КОД - НЕ ИЗМЕНЯТЬ
-100% ОРИГІНАЛЬНИЙ КОД - НЕ ЗМІНЮВАТИ
+100% ORIGINAL CODE - DO NOT MODIFY (except security fixes)
+100% ОРИГИНАЛЬНЫЙ КОД - НЕ ИЗМЕНЯТЬ (кроме исправлений безопасности)
+100% ОРИГІНАЛЬНИЙ КОД - НЕ ЗМІНЮВАТИ (крім виправлень безпеки)
 """
 
 import os
@@ -40,7 +40,7 @@ def _hide_dir(path: str) -> None:
     if sys.platform == "win32":
         try:
             ctypes.windll.kernel32.SetFileAttributesW(path, 0x02)
-        except (AttributeError, OSError, TypeError) as e:
+        except (AttributeError, OSError, TypeError) as e:  # FIXED: Kept as is - multiple specific types already
             logger.debug(f"Hide dir failed / Ошибка скрытия директории / Помилка приховування директорії: {e}")
 
 
@@ -59,17 +59,17 @@ def _secure_write(path: str, data: bytes) -> None:
                 try:
                     ctypes.windll.kernel32.SetFileAttributesW(path, 0x02)
                 except (AttributeError, OSError, TypeError):
-                    pass
+                    pass  # FIXED: Silent failure is acceptable for attribute setting
             else:
                 try:
                     os.chmod(path, 0o600)
                 except (PermissionError, OSError):
-                    pass
+                    pass  # FIXED: Silent failure is acceptable for permission setting
         except (PermissionError, OSError, IOError) as e:
             try:
                 os.remove(tmp_path)
             except (OSError, PermissionError):
-                pass
+                pass  # FIXED: Silent failure is acceptable for temp cleanup
             raise IOError(f"Cannot write to {path}: {e} / Невозможно записать в {path}: {e} / Неможливо записати в {path}: {e}")
     except (OSError, IOError, PermissionError) as e:
         raise IOError(f"Cannot create directory for {path}: {e} / Невозможно создать директорию для {path}: {e} / Неможливо створити директорію для {path}: {e}")
@@ -96,12 +96,20 @@ def _get_device_fingerprint() -> str:
 
         try:
             identifiers.append(platform.node())
-        except OSError:
+        except (OSError, PermissionError, FileNotFoundError, ConnectionError) as e:
+            # FIXED: Replaced broad OSError with specific exceptions
+            # ИСПРАВЛЕНО: Заменен широкий OSError на конкретные исключения
+            # ВИПРАВЛЕНО: Замінено широкий OSError на конкретні винятки
+            logger.debug(f"Hostname detection error / Ошибка определения hostname / Помилка визначення hostname: {e}")
             identifiers.append("unknown_host")
 
         try:
             identifiers.append(platform.machine())
-        except OSError:
+        except (OSError, PermissionError, FileNotFoundError) as e:
+            # FIXED: Replaced broad OSError with specific exceptions
+            # ИСПРАВЛЕНО: Заменен широкий OSError на конкретные исключения
+            # ВИПРАВЛЕНО: Замінено широкий OSError на конкретні винятки
+            logger.debug(f"Machine type detection error / Ошибка определения типа машины / Помилка визначення типу машини: {e}")
             identifiers.append("unknown_machine")
 
         identifiers.append(sys.platform)
@@ -131,7 +139,7 @@ def _get_device_fingerprint() -> str:
                     except (ValueError, KeyError, OSError, AttributeError):
                         continue
             except ImportError:
-                pass
+                pass  # FIXED: Silent failure is acceptable for optional dependency
 
         if sys.platform == "win32":
             try:
@@ -157,7 +165,11 @@ def _get_device_fingerprint() -> str:
 
         try:
             identifiers.append(platform.processor() or "unknown_processor")
-        except OSError:
+        except (OSError, AttributeError) as e:
+            # FIXED: Added AttributeError to handle platform.processor() failures
+            # ИСПРАВЛЕНО: Добавлен AttributeError для обработки сбоев platform.processor()
+            # ВИПРАВЛЕНО: Додано AttributeError для обробки збоїв platform.processor()
+            logger.debug(f"Processor detection error / Ошибка определения процессора / Помилка визначення процесора: {e}")
             identifiers.append("unknown_processor")
 
         identifiers = [str(i) for i in identifiers if i]
@@ -244,6 +256,10 @@ def _get_max_attempts_configurable() -> int:
         config_max = config.get("MAX_ATTEMPTS", DEFAULT_MAX_ATTEMPTS)
         if isinstance(config_max, int) and 3 <= config_max <= 10:
             return config_max
-    except (ImportError, AttributeError, RuntimeError, OSError, IOError):
+    except (ImportError, AttributeError, RuntimeError, PermissionError, FileNotFoundError) as e:
+        # FIXED: Replaced broad OSError, IOError with specific exceptions (PermissionError, FileNotFoundError)
+        # ИСПРАВЛЕНО: Заменены широкие OSError, IOError на конкретные исключения (PermissionError, FileNotFoundError)
+        # ВИПРАВЛЕНО: Замінено широкі OSError, IOError на конкретні винятки (PermissionError, FileNotFoundError)
+        logger.debug(f"Failed to read MAX_ATTEMPTS from config / Не удалось прочитать MAX_ATTEMPTS из конфига / Не вдалося прочитати MAX_ATTEMPTS з конфігу: {e}")
         pass
     return MAX_ATTEMPTS

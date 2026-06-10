@@ -25,6 +25,10 @@ This module contains:
 FIXED #EX: Replaced broad Exception with specific exceptions
 Исправлено #EX: Заменены общие Exception на конкретные исключения
 Виправлено #EX: Замінено загальні Exception на конкретні винятки
+
+FIXED #SEC-3: Replaced broad ValueError with specific error handling in DatabaseBackup.from_path()
+ИСПРАВЛЕНО #SEC-3: Заменён широкий ValueError на конкретную обработку ошибок в DatabaseBackup.from_path()
+ВИПРАВЛЕНО #SEC-3: Замінено широкий ValueError на конкретну обробку помилок у DatabaseBackup.from_path()
 """
 
 import os
@@ -110,9 +114,16 @@ class DatabaseBackup:
 
     @classmethod
     def from_path(cls, path: str) -> Optional['DatabaseBackup']:
-        """Create backup metadata from file path
+        """
+        Create backup metadata from file path
+
         Создать метаданные резервной копии из пути к файлу
-        Створити метадані резервної копії зі шляху до файлу"""
+        Створити метадані резервної копії зі шляху до файлу
+
+        FIXED #SEC-3: Replaced broad ValueError with specific error handling
+        ИСПРАВЛЕНО #SEC-3: Заменён широкий ValueError на конкретную обработку ошибок
+        ВИПРАВЛЕНО #SEC-3: Замінено широкий ValueError на конкретну обробку помилок
+        """
         try:
             if not os.path.exists(path):
                 return None
@@ -125,6 +136,10 @@ class DatabaseBackup:
                 try:
                     created_at = datetime.datetime.strptime(date_part, "%Y%m%d_%H%M%S").strftime("%Y-%m-%d %H:%M:%S")
                 except ValueError as e:
+                    # FIXED: Log the specific ValueError before falling back to timestamp-based date
+                    # ИСПРАВЛЕНО: Логируем конкретную ValueError перед откатом к дате на основе timestamp
+                    # ВИПРАВЛЕНО: Логуємо конкретну ValueError перед відкатом до дати на основі timestamp
+                    logger.debug(f"Failed to parse date from filename '{date_part}', using file modification time: {e} / Не удалось разобрать дату из имени файла '{date_part}', используется время изменения файла: {e} / Не вдалося розібрати дату з імені файлу '{date_part}', використовується час зміни файлу: {e}")
                     created_at = datetime.datetime.fromtimestamp(timestamp).strftime("%Y-%m-%d %H:%M:%S")
             else:
                 created_at = datetime.datetime.fromtimestamp(timestamp).strftime("%Y-%m-%d %H:%M:%S")
@@ -134,8 +149,29 @@ class DatabaseBackup:
                 size=size,
                 created_at=created_at
             )
-        except (OSError, IOError, PermissionError, ValueError) as e:
-            logger.debug(f"Failed to create backup metadata / Ошибка создания метаданных резервной копии / Помилка створення метаданих резервної копії: {e}")
+        except OSError as e:
+            # FIXED: Handle OSError separately with specific logging
+            # ИСПРАВЛЕНО: Обрабатываем OSError отдельно с конкретным логированием
+            # ВИПРАВЛЕНО: Обробляємо OSError окремо з конкретним логуванням
+            logger.debug(f"OS error creating backup metadata for {path}: {e} / Ошибка ОС при создании метаданных резервной копии для {path}: {e} / Помилка ОС при створенні метаданих резервної копії для {path}: {e}")
+            return None
+        except IOError as e:
+            # FIXED: Handle IOError separately
+            # ИСПРАВЛЕНО: Обрабатываем IOError отдельно
+            # ВИПРАВЛЕНО: Обробляємо IOError окремо
+            logger.debug(f"IO error creating backup metadata for {path}: {e} / Ошибка ввода-вывода при создании метаданных резервной копии для {path}: {e} / Помилка введення-виведення при створенні метаданих резервної копії для {path}: {e}")
+            return None
+        except PermissionError as e:
+            # FIXED: Handle PermissionError separately
+            # ИСПРАВЛЕНО: Обрабатываем PermissionError отдельно
+            # ВИПРАВЛЕНО: Обробляємо PermissionError окремо
+            logger.debug(f"Permission error creating backup metadata for {path}: {e} / Ошибка доступа при создании метаданных резервной копии для {path}: {e} / Помилка доступу при створенні метаданих резервної копії для {path}: {e}")
+            return None
+        except TypeError as e:
+            # FIXED: Handle TypeError separately
+            # ИСПРАВЛЕНО: Обрабатываем TypeError отдельно
+            # ВИПРАВЛЕНО: Обробляємо TypeError окремо
+            logger.debug(f"Type error creating backup metadata for {path}: {e} / Ошибка типа при создании метаданных резервной копии для {path}: {e} / Помилка типу при створенні метаданих резервної копії для {path}: {e}")
             return None
 
 

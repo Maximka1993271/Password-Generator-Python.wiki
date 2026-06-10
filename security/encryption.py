@@ -11,6 +11,10 @@ AES-256-GCM потокове шифрування для зберігання п
 FIXED #EX: Replaced broad Exception with specific exceptions
 Исправлено #EX: Заменены общие Exception на конкретные исключения
 Виправлено #EX: Замінено загальні Exception на конкретні винятки
+
+FIXED #SEC-2: Replaced broad ValueError with specific error handling in decrypt()
+ИСПРАВЛЕНО #SEC-2: Заменён широкий ValueError на конкретную обработку ошибок в decrypt()
+ВИПРАВЛЕНО #SEC-2: Замінено широкий ValueError на конкретну обробку помилок у decrypt()
 """
 
 from __future__ import annotations
@@ -712,6 +716,10 @@ def decrypt(value: str) -> str:
     Если строка не зашифрована — возвращает как есть.
     Дешифрує рядок.
     Якщо рядок не зашифровано — повертає як є.
+
+    FIXED #SEC-2: Replaced broad ValueError with specific error handling
+    ИСПРАВЛЕНО #SEC-2: Заменён широкий ValueError на конкретную обработку ошибок
+    ВИПРАВЛЕНО #SEC-2: Замінено широкий ValueError на конкретну обробку помилок
     """
     if not value:
         return ""
@@ -750,12 +758,43 @@ def decrypt(value: str) -> str:
         aesgcm = AESGCM(key)
         result = aesgcm.decrypt(nonce, ct, None).decode('utf-8')
         return result
+
     except InvalidTag as e:
         logger.error(f"Invalid authentication tag - possible tampering: {e} / Неверный тег аутентификации - возможно вмешательство / Невірний тег аутентифікації - можливе втручання: {e}")
         raise TamperDetectedError("Authentication failed - data may have been tampered / Ошибка аутентификации - данные могли быть изменены / Помилка аутентифікації - дані могли бути змінені") from e
-    except (base64.binascii.Error, ValueError, UnicodeDecodeError, TypeError, EncryptionVersionError, struct.error) as e:
-        logger.error(f"Decryption decode error / Ошибка декодирования дешифрования / Помилка декодування дешифрування: {e}")
+
+    except base64.binascii.Error as e:
+        # FIXED: Handle base64 decoding errors separately
+        # ИСПРАВЛЕНО: Обрабатываем ошибки декодирования base64 отдельно
+        # ВИПРАВЛЕНО: Обробляємо помилки декодування base64 окремо
+        logger.error(f"Base64 decode error during decryption / Ошибка декодирования Base64 при дешифровании / Помилка декодування Base64 при дешифруванні: {e}")
+        raise EncryptionError(f"Invalid base64 data / Неверные данные Base64 / Невірні дані Base64: {e}") from e
+
+    except UnicodeDecodeError as e:
+        # FIXED: Handle Unicode decode errors separately
+        # ИСПРАВЛЕНО: Обрабатываем ошибки декодирования Unicode отдельно
+        # ВИПРАВЛЕНО: Обробляємо помилки декодування Unicode окремо
+        logger.error(f"Unicode decode error during decryption / Ошибка декодирования Unicode при дешифровании / Помилка декодування Unicode при дешифруванні: {e}")
+        raise EncryptionError(f"Decryption result is not valid UTF-8 / Результат дешифрования не является валидным UTF-8 / Результат дешифрування не є валідним UTF-8: {e}") from e
+
+    except struct.error as e:
+        # FIXED: Handle struct packing errors separately
+        # ИСПРАВЛЕНО: Обрабатываем ошибки упаковки struct отдельно
+        # ВИПРАВЛЕНО: Обробляємо помилки пакування struct окремо
+        logger.error(f"Struct unpack error during decryption / Ошибка распаковки struct при дешифровании / Помилка розпакування struct при дешифруванні: {e}")
+        raise EncryptionVersionError(f"Invalid metadata format / Неверный формат метаданных / Невірний формат метаданих: {e}") from e
+
+    except EncryptionVersionError as e:
+        # Re-raise as is (already a specific exception)
+        raise
+
+    except (ValueError, TypeError) as e:
+        # FIXED: Handle remaining ValueError/TypeError with specific logging
+        # ИСПРАВЛЕНО: Обрабатываем остальные ValueError/TypeError с конкретным логированием
+        # ВИПРАВЛЕНО: Обробляємо решту ValueError/TypeError з конкретним логуванням
+        logger.error(f"Value/Type error during decryption / Ошибка значения/типа при дешифровании / Помилка значення/типу при дешифруванні: {e}")
         raise EncryptionError(f"Decryption failed / Ошибка дешифрования / Помилка дешифрування: {e}") from e
+
     finally:
         _clear_bytes(key)
         if result != value:
