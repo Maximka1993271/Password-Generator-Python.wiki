@@ -32,7 +32,6 @@ MAX_LABEL_LENGTH = 200
 
 
 def sanitize_label(label: str, max_length: int = MAX_LABEL_LENGTH) -> str:
-    """Sanitize label for database storage / Очищает метку для хранения в БД / Очищує мітку для зберігання в БД"""
     if not label:
         return "Без метки / No label / Без мітки"
     import re
@@ -44,7 +43,6 @@ def sanitize_label(label: str, max_length: int = MAX_LABEL_LENGTH) -> str:
 
 
 def validate_password_strength(password: str) -> Tuple[bool, str]:
-    """Validate password strength for saving / Проверяет надёжность пароля для сохранения / Перевіряє надійність пароля для збереження"""
     if not password:
         return False, "Password is empty"
     if len(password) < 4:
@@ -53,14 +51,9 @@ def validate_password_strength(password: str) -> Tuple[bool, str]:
 
 
 class PasswordOpsMixin:
-    """Mixin class with password operations
-    Класс-миксин с операциями паролей
-    Клас-міксин з операціями паролів"""
-
     SHIELD_ICON_SIZE = 96
 
     def _update_len_label(self, val: float) -> None:
-        """Update length label / Обновляет метку длины / Оновлює мітку довжини"""
         L = LANGUAGES.get(self.current_lang, LANGUAGES["RU"])
         try:
             self.lbl_len.configure(text=f"{L.get('len', 'Length')}: {int(val)}")
@@ -68,9 +61,6 @@ class PasswordOpsMixin:
             logger.debug(f"Update length label error: {e}")
 
     def _load_shield_icons(self) -> None:
-        """Load shield icons for password strength display
-        Загружает иконки щита для отображения силы пароля
-        Завантажує іконки щита для відображення сили пароля"""
         try:
             from PIL import Image
             base_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
@@ -103,7 +93,6 @@ class PasswordOpsMixin:
             logger.warning(f"Shield icons not loaded: {e}")
 
     def _create_shield_label(self) -> None:
-        """Create shield label widget / Создаёт виджет иконки щита / Створює віджет іконки щита"""
         try:
             if hasattr(self, '_shield_label') and self._shield_label and self._shield_label.winfo_exists():
                 return
@@ -117,9 +106,6 @@ class PasswordOpsMixin:
             logger.debug(f"Shield label creation error: {e}")
 
     def _update_shield_icon(self, strength_type: str, entropy_bits: float = 0) -> None:
-        """Update shield icon based on password strength
-        Обновляет иконку щита в зависимости от силы пароля
-        Оновлює іконку щита залежно від сили пароля"""
         if not hasattr(self, '_shield_icons') or not self._shield_icons:
             self._load_shield_icons()
             if not hasattr(self, '_shield_icons') or not self._shield_icons:
@@ -132,22 +118,21 @@ class PasswordOpsMixin:
             try:
                 self._shield_label.configure(image=icon)
                 self._shield_label.image = icon
-            except (AttributeError, tk.TclError, RuntimeError):
-                pass
+            # FIXED: Replaced 'pass'
+            except (AttributeError, tk.TclError, RuntimeError) as e:
+                logger.debug(f"Shield label update ignored: {e}")
         else:
             self._create_shield_label()
 
     def _update_strength_meter(self, password: str) -> None:
-        """Update password strength meter
-        Обновляет индикатор стойкости пароля
-        Оновлює індикатор стійкості пароля"""
         if not password:
             try:
                 self.lbl_strength_text.configure(text="")
                 self.lbl_strength.configure(text="")
                 self.lbl_crack.configure(text="")
-            except (AttributeError, tk.TclError, RuntimeError):
-                pass
+            # FIXED: Replaced 'pass'
+            except (AttributeError, tk.TclError, RuntimeError) as e:
+                logger.debug(f"Strength meter clear ignored: {e}")
             return
         L = LANGUAGES.get(self.current_lang, LANGUAGES["RU"])
         try:
@@ -157,8 +142,10 @@ class PasswordOpsMixin:
             return
         try:
             self.lbl_strength.configure(text=L.get("strength", "Strength: ~{0} combos").format(stats.get('combinations', '0')))
-        except (KeyError, AttributeError, tk.TclError, RuntimeError):
-            pass
+        # FIXED: Replaced 'pass'
+        except (KeyError, AttributeError, tk.TclError, RuntimeError) as e:
+            logger.debug(f"Strength label format ignored: {e}")
+            
         strength_type = stats.get('strength_level', 'medium')
         entropy_bits = stats.get('entropy_bits', 0)
         self._update_shield_icon(strength_type, entropy_bits)
@@ -174,18 +161,19 @@ class PasswordOpsMixin:
         try:
             self.lbl_strength_text.configure(text=st_text, text_color=stars_color)
             self.lbl_crack.configure(text=L.get("crack_time", "{0}").format(L.get(stats.get('crack_time_label', 'time_cent'), "centuries to crack")), text_color=stars_color)
-        except (KeyError, AttributeError, tk.TclError, RuntimeError):
-            pass
+        # FIXED: Replaced 'pass'
+        except (KeyError, AttributeError, tk.TclError, RuntimeError) as e:
+            logger.debug(f"Crack time label format ignored: {e}")
         self._animate_password_field(strength_type)
 
     def _animate_password_field(self, strength_type: str = "medium") -> None:
-        """Animate password field border based on strength
-        Анимирует границу поля пароля в зависимости от стойкости
-        Анімує границю поля пароля залежно від стійкості"""
         try:
             original_border = self.entry_res.cget("border_color")
-        except (tk.TclError, AttributeError, RuntimeError):
+        # FIXED: Added logging and handled pass appropriately
+        except (tk.TclError, AttributeError, RuntimeError) as e:
             original_border = "#2b2b2b"
+            logger.debug(f"Original border fetch failed: {e}")
+            
         if strength_type == "weak":
             neon_colors = ["#FF4444", "#FF6666", "#FF8888", "#FF6666", "#FF4444"]
         elif strength_type == "strong":
@@ -198,26 +186,26 @@ class PasswordOpsMixin:
                 try:
                     self.entry_res.configure(border_color=neon_colors[step], border_width=3)
                     self._pulse_animation_id = self.after(60, lambda: pulse_step(step + 1))
-                except (tk.TclError, AttributeError, RuntimeError):
-                    pass
+                # FIXED: Replaced 'pass'
+                except (tk.TclError, AttributeError, RuntimeError) as e:
+                    logger.debug(f"Pulse step update failed: {e}")
             else:
                 try:
                     self.entry_res.configure(border_color=original_border if original_border else "#2b2b2b", border_width=2)
-                except (tk.TclError, AttributeError, RuntimeError):
-                    pass
+                # FIXED: Replaced 'pass'
+                except (tk.TclError, AttributeError, RuntimeError) as e:
+                    logger.debug(f"Pulse border restore failed: {e}")
                 self._pulse_animation_id = None
         
         if self._pulse_animation_id:
             try:
                 self.after_cancel(self._pulse_animation_id)
-            except (tk.TclError, ValueError, RuntimeError):
-                pass
+            # FIXED: Replaced 'pass'
+            except (tk.TclError, ValueError, RuntimeError) as e:
+                logger.debug(f"Pulse animation cancel failed: {e}")
         pulse_step()
 
     def _check_duplicate_password(self, password: str) -> bool:
-        """Check if password already exists in database
-        Проверяет, существует ли пароль в базе данных
-        Перевіряє, чи існує пароль у базі даних"""
         try:
             all_passwords = PasswordDB.get_all()
             for record in all_passwords:
@@ -228,7 +216,6 @@ class PasswordOpsMixin:
         return False
 
     def _sanitize_import_content(self, content: str) -> str:
-        """Sanitize imported content / Очищает импортированное содержимое / Очищує імпортований вміст"""
         if not content:
             return ""
         import re
@@ -239,9 +226,6 @@ class PasswordOpsMixin:
         return sanitized
 
     def _generate(self) -> None:
-        """Generate password with secure clearing
-        Генерирует пароль с безопасной очисткой
-        Генерує пароль з безпечним очищенням"""
         if hasattr(self, 'btn_gen') and self.btn_gen:
             self._animate_button(self.btn_gen)
         L = LANGUAGES.get(self.current_lang, LANGUAGES["RU"])
@@ -280,9 +264,6 @@ class PasswordOpsMixin:
             CTkMessageBox.error(self, L.get("err_title", "Error"), f"Generation error: {e}")
 
     def _clear_clipboard(self) -> None:
-        """Clear clipboard with multiple overwrites for security
-        Очищает буфер обмена с многократной перезаписью
-        Очищує буфер обміну з багаторазовим перезаписом"""
         try:
             if not self.winfo_exists():
                 return
@@ -303,9 +284,6 @@ class PasswordOpsMixin:
             self._clipboard_timer = None
 
     def _copy(self) -> None:
-        """Copy password to clipboard with secure clearing
-        Копирует пароль в буфер обмена с безопасной очисткой
-        Копіює пароль у буфер обміну з безпечним очищенням"""
         if hasattr(self, 'btn_copy') and self.btn_copy:
             self._animate_button(self.btn_copy)
         pwd = self.entry_res.get().strip()
@@ -316,8 +294,10 @@ class PasswordOpsMixin:
         if hasattr(self, '_clipboard_timer') and self._clipboard_timer:
             try:
                 self.after_cancel(self._clipboard_timer)
-            except (tk.TclError, ValueError, RuntimeError):
-                pass
+            # FIXED: Replaced 'pass'
+            except (tk.TclError, ValueError, RuntimeError) as e:
+                logger.debug(f"Clipboard timer cancel failed: {e}")
+                
         try:
             self.clipboard_clear()
             self.clipboard_append(pwd)
@@ -335,21 +315,21 @@ class PasswordOpsMixin:
             old_text = self.btn_copy.cget("text")
             self.btn_copy.configure(text=L.get("copied", "Copied! ({0}s)").format(self.clipboard_timeout))
             self.after(2000, lambda: self.btn_copy.configure(text=old_text))
-        except (tk.TclError, AttributeError, KeyError, RuntimeError):
-            pass
+        # FIXED: Replaced 'pass'
+        except (tk.TclError, AttributeError, KeyError, RuntimeError) as e:
+            logger.debug(f"Copy button text restore failed: {e}")
         
         CTkMessageBox.info(self, L.get("dlg_title_copied", "Clipboard"), L.get("pwd_done", "Password copied!"))
 
     def _safe_button_restore(self, old_text: str) -> None:
-        """Safely restore button text / Безопасно восстанавливает текст кнопки / Безпечно відновлює текст кнопки"""
         try:
             if hasattr(self, 'btn_copy') and self.btn_copy and self.btn_copy.winfo_exists():
                 self.btn_copy.configure(text=old_text)
-        except (tk.TclError, AttributeError, RuntimeError):
-            pass
+        # FIXED: Replaced 'pass'
+        except (tk.TclError, AttributeError, RuntimeError) as e:
+            logger.debug(f"Safe button restore failed: {e}")
 
     def _play_sound(self, sound_type: str = "click") -> None:
-        """Play sound effect / Воспроизводит звуковой эффект / Відтворює звуковий ефект"""
         if not hasattr(self, 'sound_enabled') or not self.sound_enabled.get():
             return
         try:
@@ -383,15 +363,11 @@ class PasswordOpsMixin:
             else:
                 if shutil.which("mpg123"):
                     subprocess.Popen(["mpg123", "-q", file_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        except (OSError, IOError, PermissionError, subprocess.SubprocessError, AttributeError, TypeError):
-            pass
+        # FIXED: Replaced 'pass'
+        except (OSError, IOError, PermissionError, subprocess.SubprocessError, AttributeError, TypeError) as e:
+            logger.debug(f"Sound playback failed: {e}")
 
-    # ==================== MAIN SAVE METHOD / ГЛАВНЫЙ МЕТОД СОХРАНЕНИЯ / ГОЛОВНИЙ МЕТОД ЗБЕРЕЖЕННЯ ====================
-    
     def _save(self) -> None:
-        """Save password to file with all formats (UTF-8 + PDF Cyrillic support)
-        Сохраняет пароль в файл во всех форматах (UTF-8 + поддержка кириллицы в PDF)
-        Зберігає пароль у файл у всіх форматах (UTF-8 + підтримка кирилиці в PDF)"""
         L = LANGUAGES.get(self.current_lang, LANGUAGES["RU"])
         pwd = self.entry_res.get().strip()
         
@@ -432,7 +408,6 @@ class PasswordOpsMixin:
                         except (KeyError, AttributeError, RuntimeError):
                             pdf_theme = "light"
                     
-                    # Путь к шрифту в папке Resources
                     font_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "Resources", "DejaVuSansCondensed.ttf")
                     if not os.path.exists(font_path):
                         font_path = os.path.join(os.getcwd(), "Resources", "DejaVuSansCondensed.ttf")
@@ -444,7 +419,6 @@ class PasswordOpsMixin:
                     pdf.set_creator("Secure Pass Pro v4.0")
                     pdf.set_title("Secure Pass Pro Password")
                     
-                    # Добавляем шрифт с поддержкой кириллицы
                     if os.path.exists(font_path):
                         pdf.add_font('DejaVu', '', font_path, uni=True)
                         font_name = 'DejaVu'
@@ -453,10 +427,8 @@ class PasswordOpsMixin:
                     
                     pdf.add_page()
                     
-                    # Get localized labels (без эмодзи)
                     date_label = L.get("pdf_date", "Date")
                     password_label = L.get("pdf_pass", "Password")
-                    # Remove emojis if present
                     date_label = date_label.replace("📅", "").replace("🔑", "").strip()
                     password_label = password_label.replace("📅", "").replace("🔑", "").strip()
                     current_date = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
@@ -488,13 +460,10 @@ class PasswordOpsMixin:
                     CTkMessageBox.error(self, L.get("err_title", "Error"), L.get("err_pdf_module", "PDF export requires fpdf module: pip install fpdf2"))
                     return
             else:
-                # Save with UTF-8 encoding and localized headers
                 current_date = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 date_label = L.get("export_date", "Date")
                 password_label = L.get("export_password_label", "Password")
-                
                 file_content = f"{date_label}: {current_date}\n{password_label}: {pwd}"
-                
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write(file_content)
                     f.flush()
@@ -516,9 +485,6 @@ class PasswordOpsMixin:
             CTkMessageBox.error(self, L.get("err_title", "Error"), L.get("err_save", "Save failed: {0}").format(e))
 
     def _open(self) -> None:
-        """Open password from file with content validation
-        Открывает пароль из файла с проверкой содержимого
-        Відкриває пароль з файлу з перевіркою вмісту"""
         L = LANGUAGES.get(self.current_lang, LANGUAGES["RU"])
         from tkinter import filedialog
         path = filedialog.askopenfilename(
@@ -550,12 +516,10 @@ class PasswordOpsMixin:
             with open(path, 'r', encoding='utf-8') as f:
                 content = f.read().strip()
             
-            # Try to extract password from formatted content (multilanguage support)
             lines = content.split('\n')
             password = None
             for line in lines:
                 line_lower = line.lower()
-                # Check for common password labels in different languages
                 if 'password:' in line_lower or 'пароль:' in line_lower:
                     parts = line.split(':', 1)
                     if len(parts) > 1:
