@@ -281,7 +281,8 @@ def check_dependencies(lang: str = "RU") -> bool:
     # Check PyInstaller
     try:
         import PyInstaller
-    except ImportError:
+    except ImportError as e:
+        print(f"Debug: PyInstaller import failed: {e}")
         missing.append("pyinstaller")
 
     critical_modules = [
@@ -293,12 +294,13 @@ def check_dependencies(lang: str = "RU") -> bool:
     for module_name, package_name in critical_modules:
         try:
             __import__(module_name)
-        except ImportError:
+        except ImportError as e:
+            print(f"Debug: {module_name} import failed: {e}")
             missing.append(package_name)
-        except (ValueError, TypeError, AttributeError) as e:
-            # FIXED: Handle import-related errors
-            # ИСПРАВЛЕНО: Обрабатываем ошибки, связанные с импортом
-            # ВИПРАВЛЕНО: Обробляємо помилки, пов'язані з імпортом
+        except (ValueError, TypeError, AttributeError, ModuleNotFoundError) as e:
+            # FIXED: Added ModuleNotFoundError to exception list
+            # ИСПРАВЛЕНО: Добавлен ModuleNotFoundError в список исключений
+            # ВИПРАВЛЕНО: Додано ModuleNotFoundError до списку винятків
             print(f"Warning: Error checking {module_name}: {e}")
             missing.append(package_name)
 
