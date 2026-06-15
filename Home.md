@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ Secure Pass Pro — Wiki
+# 🛡️ Secure Pass Pro - Wiki
 
 **Добро пожаловать в официальную документацию**
 
