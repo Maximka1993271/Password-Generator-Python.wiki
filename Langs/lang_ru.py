@@ -1,5 +1,6 @@
 """
 Russian language dictionary for Secure Pass Pro v4.0
+<<<<<<< HEAD
 Русский словарь для Secure Pass Pro v4.0
 Російський словник для Secure Pass Pro v4.0
 
@@ -9,6 +10,10 @@ FIXED: Added full type hints for dictionary
 from typing import Dict, List, Any, Optional
 
 # ==================== RUSSIAN DICTIONARY ====================
+=======
+"""
+from typing import Dict
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 RUSSIAN_DICT: Dict[str, str] = {
     # Main window
@@ -31,7 +36,11 @@ RUSSIAN_DICT: Dict[str, str] = {
     # Menu buttons
     "btn_gen": "🎲 Сгенерировать",
     "btn_name_gen": "👤 Генератор имён",
+<<<<<<< HEAD
     "btn_passphrase": "🔐 Парольная фраза",
+=======
+    "btn_passphrase": "🔐 Парольная фраза",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "btn_copy": "📋 Копировать пароль",
     "btn_save": "💾 Сохранить в файл",
     "btn_open": "📂 Открыть файл",
@@ -49,7 +58,11 @@ RUSSIAN_DICT: Dict[str, str] = {
     # Tooltips
     "tt_gen": "🎲 Создать новый случайный пароль",
     "tt_name_gen": "👤 Генерация имён для любых целей",
+<<<<<<< HEAD
     "tt_passphrase": "🔐 Генерация парольной фразы (Diceware)\nКаждое слово добавляет ~13 бит энтропии",
+=======
+    "tt_passphrase": "🔐 Генерация парольной фразы (Diceware)\nКаждое слово добавляет ~13 бит энтропии",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "tt_copy": "📋 Копировать в буфер (очистка через {0} сек)",
     "tt_save": "💾 Сохранить текущий пароль в файл",
     "tt_open": "📂 Открыть пароль из файла",
@@ -149,7 +162,10 @@ RUSSIAN_DICT: Dict[str, str] = {
     "tab_design": "🎨 Дизайн",
     "tab_security": "🔒 Безопасность",
     "tab_general": "⚙️ Общие",
+<<<<<<< HEAD
     "tab_cloud": "☁ Облако",
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     
     # RGB Settings
     "rgb_label": "🌈 RGB-подсветка",
@@ -224,7 +240,11 @@ RUSSIAN_DICT: Dict[str, str] = {
     # Database window
     "db_title": "🗄️ База паролей",
     "db_search": "🔍 Поиск",
+<<<<<<< HEAD
     "db_search_placeholder": "🔍 Поиск по метке, паролю, URL, логину, email...",
+=======
+    "db_search_placeholder": "🔍 Поиск по метке, паролю, URL, логину, email...",  # UPDATED
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "db_save_current": "💾 Сохранить текущий пароль",
     "db_save_current_btn": "💾 Сохранить текущий пароль",
     "db_saved": "✅ Пароль сохранён!",
@@ -236,6 +256,7 @@ RUSSIAN_DICT: Dict[str, str] = {
     "db_edit_title": "✏️ Редактировать запись",
     "db_edit_label": "📝 Метка",
     "db_edit_pass": "🔑 Пароль",
+<<<<<<< HEAD
     "db_edit_url": "🔗 URL / Сайт",
     "db_edit_username": "👤 Логин",
     "db_edit_email": "📧 Email",
@@ -243,6 +264,15 @@ RUSSIAN_DICT: Dict[str, str] = {
     "db_edit_favorite": "⭐ Избранное",
     "db_category_filter": "📁 Категория",
     "db_favorites_only": "⭐ Только избранные",
+=======
+    "db_edit_url": "🔗 URL / Сайт",  # NEW
+    "db_edit_username": "👤 Логин",  # NEW
+    "db_edit_email": "📧 Email",  # NEW
+    "db_edit_category": "📁 Категория",  # NEW
+    "db_edit_favorite": "⭐ Избранное",  # NEW
+    "db_category_filter": "📁 Категория",  # NEW
+    "db_favorites_only": "⭐ Только избранные",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "db_copy": "Копировать",
     "db_edit": "Изменить",
     "db_delete": "Удалить",
@@ -589,6 +619,7 @@ RUSSIAN_DICT: Dict[str, str] = {
     "export_fields_btn": "Выбрать поля",
     "export_encoding_short": "Кодировка:",
     "sync_hint": "ℹ Зашифрованная база данных безопасна для любого облака",
+<<<<<<< HEAD
 
     # --- New features ---
     "trash_btn": "🗑 Корзина",
@@ -670,3 +701,9 @@ RUSSIAN_DICT: Dict[str, str] = {
 __all__: List[str] = [
     'RUSSIAN_DICT',
 ]
+=======
+}
+
+# Export dictionary
+RUSSIAN_DICT = RUSSIAN_DICT
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387

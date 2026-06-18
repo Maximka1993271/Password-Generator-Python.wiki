@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 Security module - master password, encryption, integrity, anti-debug and clipboard
 
@@ -43,4 +44,44 @@ __all__: List[str] = [
     'FallbackClipboard',
     'set_clipboard',
     'clear_clipboard'
+=======
+"""
+Security module - master password, encryption, integrity, anti-debug and clipboard
+
+Модуль безопасности - мастер-пароль, шифрование, целостность, анти-отладка и буфер обмена
+Модуль безпеки - майстер-пароль, шифрування, цілісність, анти-відлагодження та буфер обміну
+"""
+from security.master import MasterPassword
+from security.integrity import (
+    verify_file_integrity,
+    save_file_with_hash,
+    IntegrityError,
+    IntegrityCheckError,
+    check_file_integrity,
+    get_file_hash
+)
+from security.encryption import encrypt, decrypt, set_key_from_master, clear_master_key
+from security.antidebug import init_anti_debug, is_debugger_present, is_vm_detected
+from security.clipboard import SecureClipboard, FallbackClipboard, set_clipboard, clear_clipboard
+
+__all__ = [
+    'MasterPassword',
+    'verify_file_integrity',
+    'save_file_with_hash',
+    'IntegrityError',
+    'IntegrityCheckError',
+    'check_file_integrity',
+    'get_file_hash',
+    'encrypt',
+    'decrypt',
+    'set_key_from_master',
+    'clear_master_key',
+    'init_anti_debug',
+    'is_debugger_present',
+    'is_vm_detected',
+    'SecureClipboard',
+    'FallbackClipboard',
+    'set_clipboard',
+    'clear_clipboard'
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 ]

@@ -20,19 +20,33 @@ Secure Pass Pro v4.0 — Криптографічно безпечний ген�
 Кросплатформеність: Windows, Linux, macOS
 
 FIXED: Added --disable-vm-check command line argument to disable VM detection for dev/testing
+<<<<<<< HEAD
 FIXED: Added database diagnostics on startup
 FIXED: Added improved logging with context
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 """
 
 import sys
 import os
 import json
+<<<<<<< HEAD
 import platform
 import argparse
 from typing import Dict, Optional, List, Any
 
 # Setup logging early
 from utils.logger import get_logger
+=======
+import traceback
+import platform
+import tkinter as tk
+import argparse
+from typing import Optional, Dict, Any
+
+# Setup logging early
+from utils.logger import get_logger, log_crash_report
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 logger = get_logger("launcher")
 
 # Parse command line arguments BEFORE anti-debug
@@ -41,6 +55,7 @@ parser.add_argument("--disable-vm-check", action="store_true",
                     help="Disable VM/sandbox detection (for development/testing)")
 parser.add_argument("--disable-anti-debug", action="store_true",
                     help="Disable anti-debugging protection (for development)")
+<<<<<<< HEAD
 parser.add_argument("--no-db-diagnostics", action="store_true",
                     help="Skip database diagnostics on startup")
 parser.add_argument("--db-repair", action="store_true",
@@ -49,6 +64,8 @@ parser.add_argument("--lang", choices=["RU", "EN", "UA"], default=None,
                     help="Force language (RU, EN, UA)")
 parser.add_argument("--theme", choices=["light", "dark", "system"], default=None,
                     help="Force theme (light, dark, system)")
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 args, unknown = parser.parse_known_args()
 
 # Anti-debugging protection (can be disabled for dev)
@@ -75,6 +92,7 @@ def get_startup_config() -> Dict[str, str]:
     """
     Load startup configuration from the same Config manager used by the GUI.
     Supports 3 languages: RU, EN, UA.
+<<<<<<< HEAD
 
     Загружает конфигурацию запуска из менеджера Config.
     Завантажує конфігурацію запуску з менеджера Config.
@@ -89,6 +107,10 @@ def get_startup_config() -> Dict[str, str]:
     if args.theme:
         config["theme"] = args.theme
         logger.info(f"Theme forced via command line: {args.theme}")
+=======
+    """
+    config = {"lang": "RU", "theme": "dark"}
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     try:
         from storage.config import Config
@@ -96,6 +118,7 @@ def get_startup_config() -> Dict[str, str]:
         lang = cfg.get("LANG", "RU")
         theme = cfg.get("THEME", "Dark")
 
+<<<<<<< HEAD
         # Only use config if not overridden by command line
         if not args.lang and lang in ("RU", "EN", "UA"):
             config["lang"] = lang
@@ -107,6 +130,15 @@ def get_startup_config() -> Dict[str, str]:
                 config["theme"] = "dark"
             else:
                 config["theme"] = "system"
+=======
+        if lang in ("RU", "EN", "UA"):
+            config["lang"] = lang
+
+        if theme == "Light":
+            config["theme"] = "light"
+        elif theme == "Dark":
+            config["theme"] = "dark"
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         logger.info(f"Loaded startup config: lang={config['lang']}, theme={config['theme']}")
     except (ImportError, OSError, IOError, PermissionError, KeyError, ValueError, TypeError, AttributeError) as e:
@@ -114,7 +146,10 @@ def get_startup_config() -> Dict[str, str]:
 
     return config
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 def setup_early_environment() -> None:
     """
     Setup early environment settings (cross-platform).
@@ -183,6 +218,7 @@ def check_python_version() -> bool:
 
 def check_dependencies() -> bool:
     """
+<<<<<<< HEAD
     Check required dependencies without importing them (fast startup).
 
     Uses importlib.util.find_spec() to detect missing packages without
@@ -191,12 +227,22 @@ def check_dependencies() -> bool:
 
     Проверка зависимостей без их импорта (быстрый запуск).
     Перевірка залежностей без їх імпорту (швидкий запуск).
+=======
+    Check required dependencies (cross-platform).
+
+    Проверка необходимых зависимостей (кросс-платформенно).
+    Перевірка необхідних залежностей (кросплатформено).
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     Returns:
         True if all dependencies are available, False otherwise
     """
+<<<<<<< HEAD
     import importlib.util
     missing: List[str] = []
+=======
+    missing = []
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     # Critical dependencies
     critical = [
@@ -206,6 +252,7 @@ def check_dependencies() -> bool:
     ]
 
     for module, package in critical:
+<<<<<<< HEAD
         if importlib.util.find_spec(module) is None:
             missing.append(package)
             logger.debug(f"Missing dependency: {package}")
@@ -224,6 +271,24 @@ def check_dependencies() -> bool:
         error_msg += "\n" + "=" * 50
 
         print(error_msg)
+=======
+        try:
+            __import__(module)
+        except ImportError as e:
+            missing.append(package)
+            logger.debug(f"Missing dependency: {package} - {e}")
+
+    if missing:
+        print("=" * 50)
+        print("Secure Pass Pro - Missing Dependencies")
+        print("=" * 50)
+        print("\nThe following packages are required:\n")
+        for pkg in missing:
+            print(f"   - {pkg}")
+        print("\nInstall with:")
+        print(f"   pip install {' '.join(missing)}")
+        print("\n" + "=" * 50)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         logger.error(f"Missing dependencies: {missing}")
         return False
 
@@ -267,8 +332,11 @@ def create_desktop_shortcut() -> None:
             if not os.path.exists(desktop):
                 desktop = os.path.expanduser("~/.local/share/applications")
 
+<<<<<<< HEAD
             os.makedirs(desktop, exist_ok=True)
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             path = os.path.join(desktop, "securepasspro.desktop")
             if os.path.exists(path):
                 return
@@ -298,7 +366,10 @@ def create_desktop_shortcut() -> None:
         elif system == "Darwin":  # macOS
             # Create .app bundle or alias on macOS
             desktop = os.path.expanduser("~/Desktop")
+<<<<<<< HEAD
             os.makedirs(desktop, exist_ok=True)
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             exe_path = sys.executable if getattr(sys, 'frozen', False) else sys.argv[0]
 
             # For macOS, create a simple .command file
@@ -348,6 +419,7 @@ def apply_platform_theme(app) -> None:
         logger.debug(f"Platform theme error: {e}")
 
 
+<<<<<<< HEAD
 def run_database_diagnostics_on_startup(
     lang: str,
     auto_repair: bool = True,
@@ -420,6 +492,8 @@ def run_database_diagnostics_on_startup(
     return result
 
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 def run_application(startup_config: Dict[str, str]) -> int:
     """
     Run the main application (cross-platform).
@@ -446,6 +520,7 @@ def run_application(startup_config: Dict[str, str]) -> int:
         except (ImportError, AttributeError, RuntimeError, OSError) as e:
             logger.warning(f"Panic cleanup initialization failed: {e}")
 
+<<<<<<< HEAD
         # --- Run database diagnostics on startup ---
         if not args.no_db_diagnostics:
             try:
@@ -478,12 +553,30 @@ def run_application(startup_config: Dict[str, str]) -> int:
                     ctk.set_appearance_mode("dark")
             else:
                 ctk.set_appearance_mode(startup_config["theme"])
+=======
+        # Set appearance mode
+        try:
+            ctk.set_appearance_mode(startup_config["theme"])
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             ctk.set_default_color_theme("blue")
             logger.debug(f"Appearance mode set to: {startup_config['theme']}")
         except (ValueError, AttributeError, RuntimeError) as e:
             logger.error(f"Failed to set appearance mode: {e}")
             return 1
 
+<<<<<<< HEAD
+=======
+        # Apply platform-specific theme optimizations
+        try:
+            # Create a temporary window to apply theme
+            temp_window = ctk.CTk()
+            temp_window.withdraw()
+            apply_platform_theme(temp_window)
+            temp_window.destroy()
+        except (ImportError, AttributeError, RuntimeError, OSError, ValueError, tk.TclError) as e:
+            logger.debug(f"Platform theme pre-application error: {e}")
+
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         # Prompt for master password and start application
         try:
             if not MasterPassword.prompt_on_startup(startup_config["lang"], startup_config["theme"]):

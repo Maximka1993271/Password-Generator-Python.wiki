@@ -77,7 +77,11 @@ def _get_db_path() -> str:
     if not os.path.exists(data_dir):
         try:
             os.makedirs(data_dir, exist_ok=True)
+<<<<<<< HEAD
         except (OSError, IOError, PermissionError) as _:
+=======
+        except (OSError, IOError, PermissionError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             return os.path.join(base_dir, "passwords.db")
 
     if os.access(data_dir, os.W_OK):

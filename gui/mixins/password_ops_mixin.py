@@ -13,16 +13,28 @@ import time
 import secrets
 import tkinter as tk
 from tkinter import filedialog
+<<<<<<< HEAD
 from typing import Tuple
 
 import customtkinter as ctk
 
+=======
+from typing import Optional, List, Dict, Any, Tuple
+
+import customtkinter as ctk
+
+from utils.helpers import play_sound, is_windows, get_resource_path
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 from storage.database import PasswordDB
 from gui.dialogs import CTkMessageBox
 from Langs.lang import LANGUAGES
 from utils.logger import get_logger
 from cryptography.exceptions import InvalidTag
+<<<<<<< HEAD
 from core.generator import SecurePasswordContext, _clear_string
+=======
+from core.generator import SecurePasswordContext, _clear_string, PasswordGenerator
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 logger = get_logger("password_ops")
 
@@ -33,6 +45,10 @@ MAX_LABEL_LENGTH = 200
 def sanitize_label(label: str, max_length: int = MAX_LABEL_LENGTH) -> str:
     if not label:
         return "Без метки / No label / Без мітки"
+<<<<<<< HEAD
+=======
+    import re
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     sanitized = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', str(label))
     sanitized = sanitized.strip()
     if len(sanitized) > max_length:
@@ -208,6 +224,10 @@ class PasswordOpsMixin:
     def _sanitize_import_content(self, content: str) -> str:
         if not content:
             return ""
+<<<<<<< HEAD
+=======
+        import re
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         sanitized = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', content)
         sanitized = re.sub(r'[\u200B-\u200D\uFEFF]', '', sanitized)
         if len(sanitized) > MAX_PASSWORD_LENGTH:
@@ -360,10 +380,15 @@ class PasswordOpsMixin:
             CTkMessageBox.warning(self, L.get("warn", "Warning"), L.get("no_pwd", "No password to save!"))
             return
 
+<<<<<<< HEAD
         self.attributes("-topmost", False)
         self.update_idletasks()
         path = filedialog.asksaveasfilename(
             parent=self,
+=======
+        from tkinter import filedialog
+        path = filedialog.asksaveasfilename(
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             defaultextension=".txt",
             filetypes=[
                 (L.get("export_text", "Text Files"), "*.txt"),
@@ -416,8 +441,13 @@ class PasswordOpsMixin:
                     
                     date_label = L.get("pdf_date", "Date")
                     password_label = L.get("pdf_pass", "Password")
+<<<<<<< HEAD
                     date_label = date_label.strip()
                     password_label = password_label.strip()
+=======
+                    date_label = date_label.replace("📅", "").replace("🔑", "").strip()
+                    password_label = password_label.replace("📅", "").replace("🔑", "").strip()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                     current_date = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                     
                     if pdf_theme == "dark":
@@ -459,7 +489,11 @@ class PasswordOpsMixin:
             if os.path.exists(path) and os.path.getsize(path) > 0:
                 self._play_sound("success")
                 fname = os.path.basename(path)
+<<<<<<< HEAD
                 self.title(fname)
+=======
+                self.title(f"✅ {fname}")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 self.after(3000, lambda: self.title(L.get("win_title", "Secure Pass Pro v4.0")))
                 CTkMessageBox.info(self, L.get("export_title", "Save"), L.get("file_saved", "File saved: {0}").format(fname))
             else:
@@ -473,10 +507,15 @@ class PasswordOpsMixin:
 
     def _open(self) -> None:
         L = LANGUAGES.get(self.current_lang, LANGUAGES["RU"])
+<<<<<<< HEAD
         self.attributes("-topmost", False)
         self.update_idletasks()
         path = filedialog.askopenfilename(
             parent=self,
+=======
+        from tkinter import filedialog
+        path = filedialog.askopenfilename(
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             title=L.get("open_title", "Select password file"),
             filetypes=[
                 (L.get("export_all", "All Files"), "*.*"),

@@ -111,7 +111,11 @@ def _secure_replace_windows(src: str, dst: str) -> bool:
         # If MoveFileEx failed (different volumes), use copy+delete
         # Если MoveFileEx не сработал (разные тома), используем копирование
         # Якщо MoveFileEx не спрацював (різні томи), використовуємо копіювання
+<<<<<<< HEAD
         logger.debug("MoveFileEx failed, falling back to copy+delete / MoveFileEx не сработал, откат к копированию+удалению / MoveFileEx не спрацював, відкат до копіювання+видалення")
+=======
+        logger.debug(f"MoveFileEx failed, falling back to copy+delete / MoveFileEx не сработал, откат к копированию+удалению / MoveFileEx не спрацював, відкат до копіювання+видалення")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         return _secure_replace_fallback(src, dst)
 
     except AttributeError as e:

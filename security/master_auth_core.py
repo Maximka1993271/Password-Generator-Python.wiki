@@ -36,7 +36,11 @@ from security.master_auth_constants import (
 try:
     from argon2 import PasswordHasher
     from argon2.exceptions import VerifyMismatchError, VerificationError, InvalidHashError
+<<<<<<< HEAD
 except ImportError as _:
+=======
+except ImportError as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     PasswordHasher = None
     VerifyMismatchError = VerificationError = InvalidHashError = Exception
 
@@ -189,9 +193,12 @@ class MasterPassword(MasterAuthCryptoMixin, MasterAuthFeaturesMixin):
         if len(password) < 8:
             raise MasterPasswordError("Password too short. Minimum 8 characters. / Пароль слишком короткий. Минимум 8 символов. / Пароль занадто короткий. Мінімум 8 символів.")
 
+<<<<<<< HEAD
         if not re.search(r"[A-Za-z]", password):
             raise MasterPasswordError("Password too weak. Add a letter. / Пароль слишком простой. Добавьте букву. / Пароль занадто простий. Додайте літеру.")
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if not re.search(r"[0-9!@#$%^&*()_+=\[\]{};:,.<>/?@%-]", password):
             raise MasterPasswordError("Password too weak. Add a digit or special character. / Пароль слишком простой. Добавьте цифру или спецсимвол. / Пароль занадто простий. Додайте цифру або спецсимвол.")
 

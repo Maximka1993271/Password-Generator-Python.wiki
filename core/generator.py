@@ -6,9 +6,13 @@ Password generator and strength calculator with secure memory handling
 
 FIXED #M1: Full EFF Diceware word list - now loaded from file
 FIXED #EX: Replaced broad Exception with specific exceptions
+<<<<<<< HEAD
 FIXED: Added full type hints for all methods
 """
 
+=======
+"""
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 import secrets
 import math
 import string
@@ -16,7 +20,11 @@ import random
 import ctypes
 import os
 import json
+<<<<<<< HEAD
 from typing import List, Optional, Tuple, Dict, Any, Union, Set, Callable, cast
+=======
+from typing import List, Optional, Tuple, Dict, Any, Union
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 from array import array
 
 from utils.logger import get_logger
@@ -27,7 +35,11 @@ logger = get_logger("generator")
 # Try to import Argon2 for master password hashing
 # Пытаемся импортировать Argon2 для хеширования мастер-пароля
 # Намагаємося імпортувати Argon2 для хешування майстер-пароля
+<<<<<<< HEAD
 _ARGON2_OK: bool = False
+=======
+_ARGON2_OK = False
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 PasswordHasher = None
 VerifyMismatchError = VerificationError = InvalidHashError = Exception
 
@@ -41,15 +53,26 @@ except ImportError as e:
 # Argon2id parameters for password hashing (OWASP 2024 recommendations)
 # Параметры Argon2id для хеширования паролей (рекомендации OWASP 2024)
 # Параметри Argon2id для хешування паролів (рекомендації OWASP 2024)
+<<<<<<< HEAD
 ARGON2_TIME_COST: int = 3
 ARGON2_MEMORY_COST: int = 65536
 ARGON2_PARALLELISM: int = 4
 ARGON2_HASH_LEN: int = 32
+=======
+ARGON2_TIME_COST = 3
+ARGON2_MEMORY_COST = 65536
+ARGON2_PARALLELISM = 4
+ARGON2_HASH_LEN = 32
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 
 # ==================== HELPER FUNCTIONS / ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ / ДОПОМІЖНІ ФУНКЦІЇ ====================
 
+<<<<<<< HEAD
 def _secure_zero_bytearray(data: Optional[bytearray]) -> None:
+=======
+def _secure_zero_bytearray(data: bytearray) -> None:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     """Safely zeroes a bytearray
 
     Безопасно обнуляет bytearray
@@ -58,7 +81,11 @@ def _secure_zero_bytearray(data: Optional[bytearray]) -> None:
     if data is None:
         return
     try:
+<<<<<<< HEAD
         length: int = len(data)
+=======
+        length = len(data)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         ctypes.memset(ctypes.addressof(ctypes.c_char.from_buffer(data)), 0, length)
     except (TypeError, AttributeError, OSError) as e:
         logger.debug(f"Memory zeroing failed / Ошибка обнуления памяти / Помилка обнулення пам'яті: {e}")
@@ -77,7 +104,11 @@ def _clear_string(s: str) -> None:
     if s.startswith(('[encrypted', 'enc1:', 'enc2:', 'enc3:')):
         return
     try:
+<<<<<<< HEAD
         ba: bytearray = bytearray(s.encode('utf-8'))
+=======
+        ba = bytearray(s.encode('utf-8'))
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         _secure_zero_bytearray(ba)
     except (UnicodeEncodeError, TypeError, MemoryError) as e:
         logger.debug(f"String clearing failed / Ошибка очистки строки / Помилка очищення рядка: {e}")
@@ -101,7 +132,11 @@ class SecureString(SecurePassword):
     Безпечний рядок, що автоматично очищується з пам'яті.
     """
 
+<<<<<<< HEAD
     def __init__(self, value: Optional[Union[str, bytes, bytearray]] = None) -> None:
+=======
+    def __init__(self, value: Union[str, bytes, bytearray] = None):
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         super().__init__(value)
 
     def get(self) -> str:
@@ -118,7 +153,11 @@ class SecureString(SecurePassword):
         return self.get()
 
     def __repr__(self) -> str:
+<<<<<<< HEAD
         return f"<SecureString length={len(self)}>"
+=======
+        return "<SecureString length={}>".format(len(self))
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 
 class SecurePasswordContext:
@@ -128,7 +167,11 @@ class SecurePasswordContext:
     Менеджер контексту для безпечної роботи з паролями.
     """
 
+<<<<<<< HEAD
     def __init__(self) -> None:
+=======
+    def __init__(self):
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         self._password: Optional[SecurePassword] = None
 
     def set_password(self, password: Union[str, SecurePassword]) -> None:
@@ -157,10 +200,17 @@ class SecurePasswordContext:
             self._password.clear()
             self._password = None
 
+<<<<<<< HEAD
     def __enter__(self) -> 'SecurePasswordContext':
         return self
 
     def __exit__(self, exc_type: Optional[type], exc_val: Optional[BaseException], exc_tb: Optional[object]) -> None:
+=======
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         self.clear()
 
 
@@ -173,9 +223,15 @@ class PasswordGenerator:
     Криптографічно безпечний генератор паролів з підтримкою Diceware
     """
 
+<<<<<<< HEAD
     DEFAULT_SPECIAL: str = "!@#$%^&*()_+-=[]{}|;:,.<>?/~"
     AMBIGUOUS_CHARS: str = "il1Lo0O"
     UNAMBIGUOUS_CHARS: str = "{}[]()/\\'\"`~,;:.<>"
+=======
+    DEFAULT_SPECIAL = "!@#$%^&*()_+-=[]{}|;:,.<>?/~"
+    AMBIGUOUS_CHARS = "il1Lo0O"
+    UNAMBIGUOUS_CHARS = "{}[]()/\\'\"`~,;:.<>"
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     # FIXED #M1: Full EFF Diceware word list - now loaded from file
     # Полный список слов Diceware EFF - теперь загружается из файла
@@ -187,7 +243,11 @@ class PasswordGenerator:
         Получить возможные пути к файлу со словами Diceware
         Отримати можливі шляхи до файлу зі словами Diceware
         """
+<<<<<<< HEAD
         base_dir: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+=======
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         return [
             os.path.join(base_dir, "resources", "diceware_words.json"),
@@ -225,12 +285,17 @@ class PasswordGenerator:
         Загружает полный список слов Diceware из JSON файла.
         Завантажує повний список слів Diceware з JSON файлу.
         """
+<<<<<<< HEAD
         possible_paths: List[str] = cls._get_diceware_file_paths()
+=======
+        possible_paths = cls._get_diceware_file_paths()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         for path in possible_paths:
             try:
                 if os.path.exists(path):
                     with open(path, 'r', encoding='utf-8') as f:
+<<<<<<< HEAD
                         data: Union[List[str], Dict[str, Any]] = json.load(f)
 
                         if isinstance(data, list):
@@ -239,6 +304,16 @@ class PasswordGenerator:
                             wordlist = cast(List[str], data['words'])
                         elif isinstance(data, dict) and 'diceware' in data:
                             wordlist = cast(List[str], data['diceware'])
+=======
+                        data = json.load(f)
+
+                        if isinstance(data, list):
+                            wordlist = data
+                        elif isinstance(data, dict) and 'words' in data:
+                            wordlist = data['words']
+                        elif isinstance(data, dict) and 'diceware' in data:
+                            wordlist = data['diceware']
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                         else:
                             continue
 
@@ -255,6 +330,7 @@ class PasswordGenerator:
         logger.warning("Full Diceware wordlist not found! Using fallback wordlist. / Полный список Diceware не найден! Используется резервный список. / Повний список Diceware не знайдено! Використовується резервний список.")
         return cls._create_default_wordlist()
 
+<<<<<<< HEAD
     def __init__(self) -> None:
         # Main settings / Основные настройки / Основні налаштування
         self.use_upper: bool = True
@@ -277,6 +353,29 @@ class PasswordGenerator:
         self._diceware_words: Optional[List[str]] = None
         self._wordlist_size: int = 0
         self._secure_buffer: Optional[SecurePassword] = None
+=======
+    def __init__(self):
+        # Main settings / Основные настройки / Основні налаштування
+        self.use_upper = True
+        self.use_lower = True
+        self.use_digits = True
+        self.use_special = False
+        self.exclude_ambiguous = False
+        self.exclude_unambiguous = False
+        self.min_each = False
+        self.no_repeat = False
+        self.length = 20
+
+        # Diceware settings / Настройки Diceware / Налаштування Diceware
+        self.use_diceware = False
+        self.diceware_word_count = 4
+        self.diceware_separator = "-"
+        self.diceware_capitalize = False
+        self.diceware_add_number = False
+
+        self._diceware_words = None
+        self._wordlist_size = 0
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     @property
     def DICEWARE_WORDS(self) -> List[str]:
@@ -296,7 +395,11 @@ class PasswordGenerator:
         Получить пул символов на основе текущих настроек
         Отримати пул символів на основі поточних налаштувань
         """
+<<<<<<< HEAD
         pool: str = ""
+=======
+        pool = ""
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if self.use_lower:
             pool += string.ascii_lowercase
         if self.use_upper:
@@ -322,7 +425,11 @@ class PasswordGenerator:
         Получить список категорий символов для режима 'минимум из каждой категории'
         Отримати список категорій символів для режиму 'мінімум з кожної категорії'
         """
+<<<<<<< HEAD
         categories: List[str] = []
+=======
+        categories = []
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if self.use_lower:
             categories.append(string.ascii_lowercase)
         if self.use_upper:
@@ -345,32 +452,55 @@ class PasswordGenerator:
         Гарантирует отсутствие повторяющихся символов подряд, возвращает bytearray
         Гарантує відсутність повторюваних символів підряд, повертає bytearray
         """
+<<<<<<< HEAD
         result: List[str] = list(chars)
         unique_pool: List[str] = list(set(pool))
         max_attempts: int = 300
+=======
+        result = list(chars)
+        unique_pool = list(set(pool))
+        max_attempts = 300
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         if len(pool) < 2 and len(chars) > 1:
             logger.debug("Pool too small for no_repeat mode - disabling / Пул слишком мал для режима no_repeat - отключение / Пул занадто малий для режиму no_repeat - вимкнення")
             return None
 
+<<<<<<< HEAD
         def _secure_shuffle(lst: List[str]) -> None:
             for i in range(len(lst) - 1, 0, -1):
                 j: int = secrets.randbelow(i + 1)
+=======
+        def _secure_shuffle(lst: list) -> None:
+            for i in range(len(lst) - 1, 0, -1):
+                j = secrets.randbelow(i + 1)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 lst[i], lst[j] = lst[j], lst[i]
 
         for _ in range(max_attempts):
             _secure_shuffle(result)
+<<<<<<< HEAD
             has_repeat: bool = any(result[i] == result[i + 1] for i in range(len(result) - 1))
+=======
+            has_repeat = any(result[i] == result[i + 1] for i in range(len(result) - 1))
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if not has_repeat:
                 return bytearray("".join(result), 'utf-8')
 
         result = list(chars)
         _secure_shuffle(result)
         for attempt in range(max_attempts):
+<<<<<<< HEAD
             fixed: bool = False
             for i in range(len(result) - 1):
                 if result[i] == result[i + 1]:
                     candidates: List[str] = [c for c in unique_pool if c != result[i] and (i == 0 or c != result[i - 1])]
+=======
+            fixed = False
+            for i in range(len(result) - 1):
+                if result[i] == result[i + 1]:
+                    candidates = [c for c in unique_pool if c != result[i] and (i == 0 or c != result[i - 1])]
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                     if candidates:
                         result[i + 1] = secrets.choice(candidates)
                         fixed = True
@@ -386,13 +516,20 @@ class PasswordGenerator:
         Генерирует Diceware парольную фразу как SecurePassword
         Генерує Diceware парольну фразу як SecurePassword
         """
+<<<<<<< HEAD
         words: List[str] = []
         for _ in range(self.diceware_word_count):
             word: str = secrets.choice(self.DICEWARE_WORDS)
+=======
+        words = []
+        for _ in range(self.diceware_word_count):
+            word = secrets.choice(self.DICEWARE_WORDS)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if self.diceware_capitalize:
                 word = word.capitalize()
             words.append(word)
 
+<<<<<<< HEAD
         passphrase: str = self.diceware_separator.join(words)
 
         if self.diceware_add_number:
@@ -401,6 +538,16 @@ class PasswordGenerator:
             _clear_string(number)
 
         result: SecurePassword = SecurePassword(passphrase)
+=======
+        passphrase = self.diceware_separator.join(words)
+
+        if self.diceware_add_number:
+            number = str(secrets.randbelow(100))
+            passphrase += self.diceware_separator + number
+            _clear_string(number)
+
+        result = SecurePassword(passphrase)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         _clear_string(passphrase)
         for word in words:
@@ -414,7 +561,11 @@ class PasswordGenerator:
         Вычисляет минимальную длину на основе активных категорий
         Обчислює мінімальну довжину на основі активних категорій
         """
+<<<<<<< HEAD
         count: int = 0
+=======
+        count = 0
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if self.use_upper:
             count += 1
         if self.use_lower:
@@ -438,44 +589,77 @@ class PasswordGenerator:
             return self._generate_diceware_secure()
 
         try:
+<<<<<<< HEAD
             length: int = int(self.length)
         except (TypeError, ValueError) as e:
             logger.debug(f"Length conversion error: {e}")
+=======
+            length = int(self.length)
+        except (TypeError, ValueError):
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             return None
         if length <= 0:
             return None
 
+<<<<<<< HEAD
         pool: str = self._get_pool()
         if not pool:
             return None
 
         min_length: int = self._get_min_required_length()
+=======
+        pool = self._get_pool()
+        if not pool:
+            return None
+
+        min_length = self._get_min_required_length()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if length < min_length:
             return None
 
         if self.min_each:
+<<<<<<< HEAD
             categories: List[str] = self._get_categories()
+=======
+            categories = self._get_categories()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if not categories or len(categories) < 1:
                 categories = [pool]
             if length < len(categories):
                 return None
 
+<<<<<<< HEAD
             password_chars: List[str] = []
+=======
+            password_chars = []
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             for cat in categories:
                 if cat:
                     password_chars.append(secrets.choice(cat))
 
+<<<<<<< HEAD
             remaining: int = length - len(password_chars)
+=======
+            remaining = length - len(password_chars)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if remaining > 0 and pool:
                 for _ in range(remaining):
                     password_chars.append(secrets.choice(pool))
 
             for i in range(len(password_chars) - 1, 0, -1):
+<<<<<<< HEAD
                 j: int = secrets.randbelow(i + 1)
                 password_chars[i], password_chars[j] = password_chars[j], password_chars[i]
 
             result_str: str = "".join(password_chars)
             result: SecurePassword = SecurePassword(result_str)
+=======
+                j = secrets.randbelow(i + 1)
+                password_chars[i], password_chars[j] = password_chars[j], password_chars[i]
+
+            result_str = "".join(password_chars)
+            result = SecurePassword(result_str)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             _clear_string(result_str)
         else:
             if not pool:
@@ -485,7 +669,11 @@ class PasswordGenerator:
             _clear_string(result_str)
 
         if self.no_repeat:
+<<<<<<< HEAD
             fixed: Optional[bytearray] = self._fix_no_repeats(list(result.get_string()), pool)
+=======
+            fixed = self._fix_no_repeats(list(result.get_string()), pool)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if not fixed:
                 return None
             result.clear()
@@ -505,11 +693,19 @@ class PasswordGenerator:
         Генерує пароль на основі поточних налаштувань.
         УВАГА: Повертає звичайний рядок Python.
         """
+<<<<<<< HEAD
         secure_pwd: Optional[SecurePassword] = self._generate_secure()
         if secure_pwd is None:
             return None
 
         result: str = secure_pwd.get_string()
+=======
+        secure_pwd = self._generate_secure()
+        if secure_pwd is None:
+            return None
+
+        result = secure_pwd.get_string()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         secure_pwd.clear()
         return result
 
@@ -528,7 +724,11 @@ class PasswordGenerator:
         Фільтрує неоднозначні символи (0, O, 1, l, I)
         """
         if not hasattr(self, '_ambig_trans_table'):
+<<<<<<< HEAD
             ambig_map: Dict[str, str] = {
+=======
+            ambig_map = {
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 '0': 'O',
                 'O': 'Q',
                 '1': '!',
@@ -548,7 +748,11 @@ class PasswordGenerator:
         if not password:
             return 0.0
 
+<<<<<<< HEAD
         pool_size: int = 0
+=======
+        pool_size = 0
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if any(c.islower() for c in password):
             pool_size += 26
         if any(c.isupper() for c in password):
@@ -598,12 +802,20 @@ class StrengthCalculator:
             return {
                 'pool_size': 0,
                 'combinations': 0,
+<<<<<<< HEAD
                 'entropy_bits': 0.0,
+=======
+                'entropy_bits': 0,
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 'strength_level': 'empty',
                 'crack_time_label': ''
             }
 
+<<<<<<< HEAD
         pool_size: int = 0
+=======
+        pool_size = 0
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if any(c.islower() for c in password):
             pool_size += 26
         if any(c.isupper() for c in password):
@@ -616,12 +828,21 @@ class StrengthCalculator:
         if pool_size == 0:
             pool_size = 1
 
+<<<<<<< HEAD
         entropy_bits: float = len(password) * math.log2(pool_size) if pool_size > 0 else 0.0
         combinations: float = pool_size ** len(password) if pool_size > 0 else 0
 
         if entropy_bits < 40:
             strength_level: str = 'weak'
             crack_time_label: str = 'time_sec'
+=======
+        entropy_bits = len(password) * math.log2(pool_size) if pool_size > 0 else 0
+        combinations = pool_size ** len(password) if pool_size > 0 else 0
+
+        if entropy_bits < 40:
+            strength_level = 'weak'
+            crack_time_label = 'time_sec'
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         elif entropy_bits < 60:
             strength_level = 'medium'
             crack_time_label = 'time_day'
@@ -650,7 +871,11 @@ class StrengthCalculator:
         if not password:
             return 0.0
 
+<<<<<<< HEAD
         pool_size: int = 0
+=======
+        pool_size = 0
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if any(c.islower() for c in password):
             pool_size += 26
         if any(c.isupper() for c in password):
@@ -718,7 +943,11 @@ def _verify_argon2(password: str, stored_hash: str) -> bool:
 # Исправлено: Добавлен StrengthCalculator в __all__ для правильного импорта
 # Виправлено: Додано StrengthCalculator в __all__ для правильного імпорту
 
+<<<<<<< HEAD
 __all__: List[str] = [
+=======
+__all__ = [
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     'SecureString',
     'SecurePasswordContext',
     'PasswordGenerator',

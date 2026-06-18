@@ -126,7 +126,11 @@ class SettingsWindowUIMixin:
             ("design", "tab_design", L.get("tab_design", "Дизайн / Design / Дизайн")),
             ("security", "tab_security", L.get("tab_security", "Безопасность / Security / Безпека")),
             ("general", "tab_general", L.get("tab_general", "Общие / General / Загальні")),
+<<<<<<< HEAD
             ("cloud",   "tab_cloud",   L.get("tab_cloud",   "Облако / Cloud / Хмара")),
+=======
+            ("cloud",   "tab_cloud",   L.get("tab_cloud",   "☁ Облако / Cloud / Хмара")),
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         ]
 
         self.category_buttons = {}
@@ -565,12 +569,17 @@ class SettingsWindowUIMixin:
         note_frame.pack(fill="x", padx=2, pady=(0, 14))
         ctk.CTkLabel(note_frame,
             text=L.get("sync_security_note",
+<<<<<<< HEAD
                 "Only the encrypted file is synced — your key never leaves the device"),
+=======
+                "🔒 Only the encrypted file is synced — your key never leaves the device"),
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             font=("Segoe UI", 11), text_color="#6dbf6d",
             wraplength=560, justify="left").pack(anchor="w", padx=12, pady=8)
 
         # ── Provider ──────────────────────────────────────────────
         PROVIDERS = [
+<<<<<<< HEAD
             ("nextcloud", "Nextcloud",
              L.get("sync_nextcloud_desc", "Your own Nextcloud server")),
             ("pcloud",    "🇨🇭 pCloud",
@@ -578,6 +587,15 @@ class SettingsWindowUIMixin:
             ("box",       "Box",
              L.get("sync_box_desc", "Box cloud storage")),
             ("webdav",    L.get("sync_provider_webdav", "Custom WebDAV"),
+=======
+            ("nextcloud", "☁ Nextcloud",
+             L.get("sync_nextcloud_desc", "Your own Nextcloud server")),
+            ("pcloud",    "🇨🇭 pCloud",
+             L.get("sync_pcloud_desc", "Swiss cloud storage")),
+            ("box",       "📦 Box",
+             L.get("sync_box_desc", "Box cloud storage")),
+            ("webdav",    L.get("sync_provider_webdav", "🔗 Custom WebDAV"),
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
              L.get("sync_webdav_desc", "Any WebDAV-compatible server")),
         ]
         PROV_URLS = {
@@ -590,7 +608,11 @@ class SettingsWindowUIMixin:
         prov_card = ctk.CTkFrame(cloud_frame, fg_color="#1c1c2e", corner_radius=10)
         prov_card.pack(fill="x", padx=2, pady=(0, 10))
         ctk.CTkLabel(prov_card,
+<<<<<<< HEAD
             text=L.get("sync_provider_header", "Provider"),
+=======
+            text=L.get("sync_provider_header", "☁  Provider"),
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             font=("Segoe UI", 13, "bold")).pack(anchor="w", padx=14, pady=(10, 6))
 
         sync_provider_var = tk.StringVar(value=_cfg_get("SYNC_PROVIDER", "nextcloud"))
@@ -634,20 +656,32 @@ class SettingsWindowUIMixin:
             return entry
 
         url_entry = _field(fields_card,
+<<<<<<< HEAD
             L.get("sync_url", "WebDAV Server URL") + ":",
+=======
+            L.get("sync_url", "🔗 WebDAV Server URL") + ":",
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             sync_url_var,
             placeholder=PROV_URLS.get(_cfg_get("SYNC_PROVIDER", "nextcloud"), ""))
         url_entry_ref.append(url_entry)
 
         sync_user_var = tk.StringVar(value=_cfg_get("SYNC_USERNAME", ""))
         _field(fields_card,
+<<<<<<< HEAD
             L.get("sync_username", "Username") + ":",
+=======
+            L.get("sync_username", "👤 Username") + ":",
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             sync_user_var,
             placeholder=L.get("sync_placeholder_user", "your_login"))
 
         sync_pass_var = tk.StringVar(value=_cfg_get("SYNC_PASSWORD", ""))
         _field(fields_card,
+<<<<<<< HEAD
             L.get("sync_password", "Password") + ":",
+=======
+            L.get("sync_password", "🔑 Password") + ":",
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             sync_pass_var, show="*", placeholder="••••••••")
 
         ctk.CTkFrame(fields_card, fg_color="transparent", height=12).pack()
@@ -676,7 +710,11 @@ class SettingsWindowUIMixin:
         def _do_test():
             _save_sync_cfg()
             sync_status_lbl.configure(
+<<<<<<< HEAD
                 text=L.get("sync_testing", "Testing..."), text_color="gray")
+=======
+                text=L.get("sync_testing", "⏳ Testing..."), text_color="gray")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             sync_status_lbl.update()
             try:
                 from utils.cloud_sync import create_sync_from_config, load_sync_config
@@ -688,6 +726,7 @@ class SettingsWindowUIMixin:
                 sync = create_sync_from_config(cfg)
                 if not sync:
                     sync_status_lbl.configure(
+<<<<<<< HEAD
                         text=L.get("sync_not_configured", "Not configured"),
                         text_color="#e04040"); return
                 ok, msg = sync.test_connection()
@@ -696,11 +735,25 @@ class SettingsWindowUIMixin:
                     text_color="#40b040" if ok else "#e04040")
             except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
                 sync_status_lbl.configure(text=f"[ERR] {e}", text_color="#e04040")
+=======
+                        text=L.get("sync_not_configured", "❌ Not configured"),
+                        text_color="#e04040"); return
+                ok, msg = sync.test_connection()
+                sync_status_lbl.configure(
+                    text=L.get("sync_conn_ok", "✅ OK") if ok else f"❌ {msg}",
+                    text_color="#40b040" if ok else "#e04040")
+            except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
+                sync_status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         def _do_upload():
             _save_sync_cfg()
             sync_status_lbl.configure(
+<<<<<<< HEAD
                 text=L.get("sync_uploading", "Uploading..."), text_color="gray")
+=======
+                text=L.get("sync_uploading", "⏳ Uploading..."), text_color="gray")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             sync_status_lbl.update()
             try:
                 from utils.cloud_sync import create_sync_from_config, load_sync_config
@@ -713,6 +766,7 @@ class SettingsWindowUIMixin:
                 sync = create_sync_from_config(cfg)
                 if not sync:
                     sync_status_lbl.configure(
+<<<<<<< HEAD
                         text=L.get("sync_not_configured", "Not configured"),
                         text_color="#e04040"); return
                 ok, msg = sync.upload(get_db_path())
@@ -721,11 +775,25 @@ class SettingsWindowUIMixin:
                     text_color="#40b040" if ok else "#e04040")
             except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
                 sync_status_lbl.configure(text=f"[ERR] {e}", text_color="#e04040")
+=======
+                        text=L.get("sync_not_configured", "❌ Not configured"),
+                        text_color="#e04040"); return
+                ok, msg = sync.upload(get_db_path())
+                sync_status_lbl.configure(
+                    text=L.get("sync_success_up", "✅ Uploaded") if ok else f"❌ {msg}",
+                    text_color="#40b040" if ok else "#e04040")
+            except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
+                sync_status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         def _do_download():
             _save_sync_cfg()
             sync_status_lbl.configure(
+<<<<<<< HEAD
                 text=L.get("sync_downloading", "Downloading..."), text_color="gray")
+=======
+                text=L.get("sync_downloading", "⏳ Downloading..."), text_color="gray")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             sync_status_lbl.update()
             try:
                 from utils.cloud_sync import create_sync_from_config, load_sync_config
@@ -738,6 +806,7 @@ class SettingsWindowUIMixin:
                 sync = create_sync_from_config(cfg)
                 if not sync:
                     sync_status_lbl.configure(
+<<<<<<< HEAD
                         text=L.get("sync_not_configured", "Not configured"),
                         text_color="#e04040"); return
                 ok, msg = sync.download(get_db_path())
@@ -746,10 +815,21 @@ class SettingsWindowUIMixin:
                     text_color="#40b040" if ok else "#e04040")
             except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
                 sync_status_lbl.configure(text=f"[ERR] {e}", text_color="#e04040")
+=======
+                        text=L.get("sync_not_configured", "❌ Not configured"),
+                        text_color="#e04040"); return
+                ok, msg = sync.download(get_db_path())
+                sync_status_lbl.configure(
+                    text=L.get("sync_success_down", "✅ Downloaded") if ok else f"❌ {msg}",
+                    text_color="#40b040" if ok else "#e04040")
+            except (OSError, ValueError, RuntimeError, ConnectionError, AttributeError) as e:
+                sync_status_lbl.configure(text=f"❌ {e}", text_color="#e04040")
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         btn_cfg = dict(height=38, font=("Segoe UI", 12, "bold"),
                        text_color="white", corner_radius=8)
         ctk.CTkButton(sync_btn_row,
+<<<<<<< HEAD
             text=L.get("sync_test", "Test connection"),
             fg_color="#5c4a8a", hover_color="#7a61b5",
             command=_do_test, **btn_cfg).pack(side="left", padx=(0, 8))
@@ -759,6 +839,17 @@ class SettingsWindowUIMixin:
             command=_do_upload, **btn_cfg).pack(side="left", padx=(0, 8))
         ctk.CTkButton(sync_btn_row,
             text=L.get("sync_download", "Download"),
+=======
+            text=L.get("sync_test", "🔌 Test connection"),
+            fg_color="#5c4a8a", hover_color="#7a61b5",
+            command=_do_test, **btn_cfg).pack(side="left", padx=(0, 8))
+        ctk.CTkButton(sync_btn_row,
+            text=L.get("sync_upload", "⬆ Upload"),
+            fg_color="#107c10", hover_color="#159e15",
+            command=_do_upload, **btn_cfg).pack(side="left", padx=(0, 8))
+        ctk.CTkButton(sync_btn_row,
+            text=L.get("sync_download", "⬇ Download"),
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             fg_color="#0078d4", hover_color="#1a92ec",
             command=_do_download, **btn_cfg).pack(side="left")
 
@@ -806,7 +897,11 @@ class SettingsWindowUIMixin:
             try:
                 if self._search_entry.get():
                     self._search_entry.delete(0, "end")
+<<<<<<< HEAD
             except (tk.TclError, AttributeError, RuntimeError) as _:
+=======
+            except (tk.TclError, AttributeError, RuntimeError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 pass
 
         self._show_all_settings_sections()
@@ -814,18 +909,30 @@ class SettingsWindowUIMixin:
         for key, frame in self.category_frames.items():
             try:
                 frame.pack_forget()
+<<<<<<< HEAD
             except (tk.TclError, RuntimeError) as _:
+=======
+            except (tk.TclError, RuntimeError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 pass
 
         try:
             self.category_frames[category_key].pack(fill="both", expand=True)
+<<<<<<< HEAD
         except (tk.TclError, RuntimeError, KeyError) as _:
+=======
+        except (tk.TclError, RuntimeError, KeyError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
 
         for key, btn in self.category_buttons.items():
             try:
                 btn.configure(fg_color=bg_card_hover if key == category_key else "transparent")
+<<<<<<< HEAD
             except (tk.TclError, AttributeError, RuntimeError) as _:
+=======
+            except (tk.TclError, AttributeError, RuntimeError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 pass
 
     def _add_separator(self, parent) -> None:
@@ -843,7 +950,11 @@ class SettingsWindowUIMixin:
             try:
                 self.settings_window.grab_release()
                 self.settings_window.destroy()
+<<<<<<< HEAD
             except (tk.TclError, AttributeError, RuntimeError) as _:
+=======
+            except (tk.TclError, AttributeError, RuntimeError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                 pass
             self.settings_window = None
             self.category_buttons = {}

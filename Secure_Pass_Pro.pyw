@@ -26,6 +26,10 @@ FIXED #TEST3: Fixed permission error handling for config save
 import sys
 import os
 import json
+<<<<<<< HEAD
+=======
+import traceback
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 import tkinter as tk
 
 # FIXED #54: Add current directory to path BEFORE any local imports

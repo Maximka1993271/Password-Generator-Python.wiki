@@ -7,6 +7,7 @@ This file contains cleanup and shutdown methods: _on_closing, _emergency_*, _cle
 
 Этот файл содержит методы очистки и завершения: _on_closing, _emergency_*, _clear_*
 Цей файл містить методи очищення та завершення: _on_closing, _emergency_*, _clear_*
+<<<<<<< HEAD
 
 FIXED: Added full type hints for all methods
 """
@@ -18,6 +19,18 @@ import tkinter as tk
 from typing import Optional, Dict, Any, List, Tuple, Union, Callable, cast
 
 from storage.database import PasswordDB
+=======
+"""
+
+import sys
+import time
+import tkinter as tk
+import customtkinter as ctk
+from typing import Optional
+
+from storage.database import PasswordDB
+from security.master import MasterPassword
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 from utils.logger import get_logger
 from utils.helpers import is_windows
 
@@ -34,6 +47,7 @@ class CleanupMethods:
     # Attributes provided by the main SecurePassPro class (via MRO)
     # Declared here to satisfy pylint E1101 in mixin analysis
     if False:  # pragma: no cover  # pylint: disable=using-constant-test
+<<<<<<< HEAD
         clipboard_clear: Callable = lambda self: None
         clipboard_append: Callable = lambda self, t: None
         after_cancel: Callable = lambda self, *a: None
@@ -52,6 +66,21 @@ class CleanupMethods:
         history_window: Optional[tk.Toplevel] = None
         qr_window: Optional[tk.Toplevel] = None
         db_window: Optional[tk.Toplevel] = None
+=======
+        clipboard_clear = lambda self: None   # type: ignore[assignment]
+        clipboard_append = lambda self, t: None  # type: ignore[assignment]
+        after_cancel = lambda self, *a: None  # type: ignore[assignment]
+        quit = lambda self: None  # type: ignore[assignment]
+        destroy = lambda self: None  # type: ignore[assignment]
+        update = lambda self: None  # type: ignore[assignment]
+        winfo_exists = lambda self: True  # type: ignore[assignment]
+        _stop_rgb = lambda self: None  # type: ignore[assignment]
+        _clipboard_timer = None  # type: ignore[assignment]
+        _pulse_animation_id = None  # type: ignore[assignment]
+        _lock_check_id = None  # type: ignore[assignment]
+        _minimize_check_id = None  # type: ignore[assignment]
+        _suspend_check_id = None  # type: ignore[assignment]
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     def _clear_clipboard(self) -> None:
         """
@@ -65,11 +94,19 @@ class CleanupMethods:
                 return
 
             import secrets
+<<<<<<< HEAD
             overwrite_passes: int = 5
 
             for i in range(overwrite_passes):
                 try:
                     junk: str = secrets.token_hex(512)
+=======
+            overwrite_passes = 5
+
+            for i in range(overwrite_passes):
+                try:
+                    junk = secrets.token_hex(512)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
                     self.clipboard_clear()
                     self.clipboard_append(junk)
@@ -125,7 +162,11 @@ class CleanupMethods:
                 finally:
                     try:
                         user32.CloseClipboard()
+<<<<<<< HEAD
                     except (AttributeError, OSError):
+=======
+                    except (AttributeError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                         pass
         except (ImportError, AttributeError, OSError, TypeError) as e:
             logger.debug(f"Windows API error / Ошибка Windows API / Помилка Windows API: {e}")
@@ -170,6 +211,7 @@ class CleanupMethods:
         self._stop_rgb()
         self._emergency_clipboard_clear()
 
+<<<<<<< HEAD
         timers: List[Optional[str]] = [
             self._pulse_animation_id,
             self._clipboard_timer,
@@ -178,6 +220,10 @@ class CleanupMethods:
             self._minimize_check_id
         ]
         for timer in timers:
+=======
+        for timer in [self._pulse_animation_id, self._clipboard_timer,
+                      self._lock_check_id, self._suspend_check_id, self._minimize_check_id]:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if timer:
                 try:
                     self.after_cancel(timer)
@@ -189,6 +235,7 @@ class CleanupMethods:
         except (ImportError, AttributeError, OSError, RuntimeError) as e:
             logger.debug(f"DB close error / Ошибка закрытия БД / Помилка закриття БД: {e}")
 
+<<<<<<< HEAD
         windows: List[Tuple[str, Optional[tk.Toplevel]]] = [
             ("settings_window", self.settings_window),
             ("about_window", self.about_window),
@@ -197,6 +244,10 @@ class CleanupMethods:
             ("db_window", self.db_window),
         ]
         for win_attr, win in windows:
+=======
+        for win_attr in ("settings_window", "about_window", "history_window", "qr_window", "db_window"):
+            win = getattr(self, win_attr, None)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if win is not None:
                 try:
                     win.destroy()
@@ -208,6 +259,7 @@ class CleanupMethods:
             self.destroy()
         except (tk.TclError, RuntimeError) as e:
             logger.debug(f"Quit/destroy error / Ошибка выхода/уничтожения / Помилка виходу/знищення: {e}")
+<<<<<<< HEAD
         sys.exit(0)
 
     # ── Auto-backup ───────────────────────────────────────────────────────────
@@ -261,3 +313,6 @@ class CleanupMethods:
 __all__: List[str] = [
     'CleanupMethods',
 ]
+=======
+        sys.exit(0)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387

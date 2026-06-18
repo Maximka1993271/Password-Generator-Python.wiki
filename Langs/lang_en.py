@@ -1,5 +1,6 @@
 """
 English language dictionary for Secure Pass Pro v4.0
+<<<<<<< HEAD
 Английский словарь для Secure Pass Pro v4.0
 Англійський словник для Secure Pass Pro v4.0
 
@@ -9,6 +10,10 @@ FIXED: Added full type hints for dictionary
 from typing import Dict, List, Any, Optional
 
 # ==================== ENGLISH DICTIONARY ====================
+=======
+"""
+from typing import Dict
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 ENGLISH_DICT: Dict[str, str] = {
     # Main window
@@ -31,7 +36,11 @@ ENGLISH_DICT: Dict[str, str] = {
     # Menu buttons
     "btn_gen": "🎲 Generate",
     "btn_name_gen": "👤 Name Generator",
+<<<<<<< HEAD
     "btn_passphrase": "🔐 Passphrase",
+=======
+    "btn_passphrase": "🔐 Passphrase",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "btn_copy": "📋 Copy password",
     "btn_save": "💾 Save to file",
     "btn_open": "📂 Open file",
@@ -49,7 +58,11 @@ ENGLISH_DICT: Dict[str, str] = {
     # Tooltips
     "tt_gen": "🎲 Create a new random password (F5)",
     "tt_name_gen": "👤 Generate names for any purpose",
+<<<<<<< HEAD
     "tt_passphrase": "🔐 Generate passphrase (Diceware)\nEach word adds ~13 bits of entropy",
+=======
+    "tt_passphrase": "🔐 Generate passphrase (Diceware)\nEach word adds ~13 bits of entropy",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "tt_copy": "📋 Copy to clipboard (clears in {0} sec)",
     "tt_save": "💾 Save current password to file (Ctrl+S)",
     "tt_open": "📂 Open password from file (Ctrl+O)",
@@ -149,7 +162,10 @@ ENGLISH_DICT: Dict[str, str] = {
     "tab_design": "🎨 Design",
     "tab_security": "🔒 Security",
     "tab_general": "⚙️ General",
+<<<<<<< HEAD
     "tab_cloud": "☁ Cloud",
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     
     # RGB Settings
     "rgb_label": "🌈 RGB border",
@@ -589,6 +605,7 @@ ENGLISH_DICT: Dict[str, str] = {
     "export_fields_btn": "Select fields",
     "export_encoding_short": "Encoding:",
     "sync_hint": "ℹ The encrypted database is safe for any cloud",
+<<<<<<< HEAD
 
     # --- New features ---
     "trash_btn": "🗑 Trash",
@@ -670,3 +687,9 @@ ENGLISH_DICT: Dict[str, str] = {
 __all__: List[str] = [
     'ENGLISH_DICT',
 ]
+=======
+}
+
+# Export dictionary
+ENGLISH_DICT = ENGLISH_DICT
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387

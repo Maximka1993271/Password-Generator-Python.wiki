@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 Tests for Secure Pass Pro v4.0
 Тесты для Secure Pass Pro v4.0
@@ -31,3 +32,19 @@ __all__ = [
 __version__ = "4.0.1"
 __author__ = "Maxim Melnikov"
 __description__ = "Unit tests for Secure Pass Pro v4.0" 
+=======
+"""
+Unit tests for Secure Pass Pro v4.0.1
+
+Модульные тесты для Secure Pass Pro v4.0.1
+Модульні тести для Secure Pass Pro v4.0.1
+"""
+
+__all__ = [
+    'test_encryption',
+    'test_master',
+    'test_totp',
+    'test_database',
+    'test_config',
+]
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387

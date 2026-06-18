@@ -1,5 +1,6 @@
 """
 Ukrainian language dictionary for Secure Pass Pro v4.0
+<<<<<<< HEAD
 Украинский словарь для Secure Pass Pro v4.0
 Український словник для Secure Pass Pro v4.0
 
@@ -9,6 +10,10 @@ FIXED: Added full type hints for dictionary
 from typing import Dict, List, Any, Optional
 
 # ==================== UKRAINIAN DICTIONARY ====================
+=======
+"""
+from typing import Dict
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 UKRAINIAN_DICT: Dict[str, str] = {
     # Main window
@@ -31,7 +36,11 @@ UKRAINIAN_DICT: Dict[str, str] = {
     # Menu buttons
     "btn_gen": "🎲 Згенерувати",
     "btn_name_gen": "👤 Генератор імен",
+<<<<<<< HEAD
     "btn_passphrase": "🔐 Парольна фраза",
+=======
+    "btn_passphrase": "🔐 Парольна фраза",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "btn_copy": "📋 Копіювати пароль",
     "btn_save": "💾 Зберегти у файл",
     "btn_open": "📂 Відкрити файл",
@@ -49,7 +58,11 @@ UKRAINIAN_DICT: Dict[str, str] = {
     # Tooltips
     "tt_gen": "🎲 Створити новий випадковий пароль (F5)",
     "tt_name_gen": "👤 Генерація імен для будь-яких цілей",
+<<<<<<< HEAD
     "tt_passphrase": "🔐 Генерація парольної фрази (Diceware)\nКожне слово додає ~13 біт ентропії",
+=======
+    "tt_passphrase": "🔐 Генерація парольної фрази (Diceware)\nКожне слово додає ~13 біт ентропії",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "tt_copy": "📋 Копіювати в буфер (очищення через {0} сек)",
     "tt_save": "💾 Зберегти поточний пароль у файл (Ctrl+S)",
     "tt_open": "📂 Відкрити пароль з файлу (Ctrl+O)",
@@ -149,7 +162,10 @@ UKRAINIAN_DICT: Dict[str, str] = {
     "tab_design": "🎨 Дизайн",
     "tab_security": "🔒 Безпека",
     "tab_general": "⚙️ Загальні",
+<<<<<<< HEAD
     "tab_cloud": "☁ Хмара",
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     
     # RGB Settings
     "rgb_label": "🌈 RGB-підсвітка",
@@ -224,7 +240,11 @@ UKRAINIAN_DICT: Dict[str, str] = {
     # Database window
     "db_title": "🗄️ База паролів",
     "db_search": "🔍 Пошук",
+<<<<<<< HEAD
     "db_search_placeholder": "🔍 Пошук за міткою, паролем, URL, логіном, email...",
+=======
+    "db_search_placeholder": "🔍 Пошук за міткою, паролем, URL, логіном, email...",  # UPDATED
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "db_save_current": "💾 Зберегти поточний пароль",
     "db_save_current_btn": "💾 Зберегти поточний пароль",
     "db_saved": "✅ Пароль збережено!",
@@ -236,6 +256,7 @@ UKRAINIAN_DICT: Dict[str, str] = {
     "db_edit_title": "✏️ Редагувати запис",
     "db_edit_label": "📝 Мітка",
     "db_edit_pass": "🔑 Пароль",
+<<<<<<< HEAD
     "db_edit_url": "🔗 URL / Сайт",
     "db_edit_username": "👤 Логін",
     "db_edit_email": "📧 Email",
@@ -243,6 +264,15 @@ UKRAINIAN_DICT: Dict[str, str] = {
     "db_edit_favorite": "⭐ Обране",
     "db_category_filter": "📁 Категорія",
     "db_favorites_only": "⭐ Тільки обрані",
+=======
+    "db_edit_url": "🔗 URL / Сайт",  # NEW
+    "db_edit_username": "👤 Логін",  # NEW
+    "db_edit_email": "📧 Email",  # NEW
+    "db_edit_category": "📁 Категорія",  # NEW
+    "db_edit_favorite": "⭐ Обране",  # NEW
+    "db_category_filter": "📁 Категорія",  # NEW
+    "db_favorites_only": "⭐ Тільки обрані",  # NEW
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     "db_copy": "Копіювати",
     "db_edit": "Редагувати",
     "db_delete": "Видалити",
@@ -589,6 +619,7 @@ UKRAINIAN_DICT: Dict[str, str] = {
     "export_fields_btn": "Вибрати поля",
     "export_encoding_short": "Кодування:",
     "sync_hint": "ℹ Зашифрована база даних безпечна для будь-якого хмари",
+<<<<<<< HEAD
 
     # --- New features ---
     "trash_btn": "🗑 Кошик",
@@ -670,3 +701,9 @@ UKRAINIAN_DICT: Dict[str, str] = {
 __all__: List[str] = [
     'UKRAINIAN_DICT',
 ]
+=======
+}
+
+# Export dictionary
+UKRAINIAN_DICT = UKRAINIAN_DICT
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387

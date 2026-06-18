@@ -106,6 +106,10 @@ def is_vm_detected() -> bool:
 
     # MAC address detection (all platforms)
     try:
+<<<<<<< HEAD
+=======
+        import uuid
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         mac = uuid.getnode()
         mac_str = format(mac, '012x')
         vm_macs = ['000569', '000c29', '001c42', '005056', '080027', '525400', '00ffaa']
@@ -131,7 +135,11 @@ def is_vm_detected() -> bool:
                         logger.warning(f"VM detected via DMI: {indicator} / VM обнаружена через DMI: {indicator} / VM виявлено через DMI: {indicator}")
                         _vm_detected = True
                         return True
+<<<<<<< HEAD
         except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as _:
+=======
+        except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
 
     # CPU count check
@@ -180,7 +188,11 @@ def is_vm_detected() -> bool:
                 logger.warning(f"VM detected via file: {vm_file} / VM обнаружена по файлу: {vm_file} / VM виявлено за файлом: {vm_file}")
                 _vm_detected = True
                 return True
+<<<<<<< HEAD
         except (OSError, IOError, PermissionError) as _:
+=======
+        except (OSError, IOError, PermissionError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
 
     return False
@@ -205,17 +217,29 @@ def is_vm_detected_silent() -> bool:
                 for indicator in vm_indicators:
                     if indicator in bios:
                         return True
+<<<<<<< HEAD
     except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as _:
         pass
 
     try:
+=======
+    except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as e:
+        pass
+
+    try:
+        import uuid
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         mac = uuid.getnode()
         mac_str = format(mac, '012x')
         vm_macs = ['000569', '000c29', '001c42', '005056', '080027']
         for vm_mac in vm_macs:
             if mac_str.startswith(vm_mac):
                 return True
+<<<<<<< HEAD
     except (ValueError, TypeError, AttributeError, OSError) as _:
+=======
+    except (ValueError, TypeError, AttributeError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         pass
 
     return False
@@ -271,7 +295,11 @@ def check_timing_anomalies() -> bool:
                     counter = PerformanceCounter()
                     kernel32.QueryPerformanceCounter(ctypes.byref(counter))
                     return (counter.high << 32) | counter.low
+<<<<<<< HEAD
                 except (AttributeError, OSError, TypeError) as _:
+=======
+                except (AttributeError, OSError, TypeError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
                     pass
             return int(time.time() * 1000000)
 
@@ -395,14 +423,22 @@ def is_sandboxed_silent() -> bool:
         total, used, free = shutil.disk_usage("/")
         if total < 50 * 1024 * 1024 * 1024:
             indicators += 1
+<<<<<<< HEAD
     except (OSError, ValueError, AttributeError) as _:
+=======
+    except (OSError, ValueError, AttributeError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         pass
 
     try:
         cpu_count = os.cpu_count() or 0
         if cpu_count <= 2:
             indicators += 1
+<<<<<<< HEAD
     except (ValueError, TypeError) as _:
+=======
+    except (ValueError, TypeError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         pass
 
     return indicators >= 2
@@ -467,7 +503,11 @@ def is_vmware() -> bool:
                 bios = result.stdout.lower()
                 if "vmware" in bios:
                     return True
+<<<<<<< HEAD
         except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as _:
+=======
+        except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
     elif _IS_LINUX:
         try:
@@ -479,7 +519,11 @@ def is_vmware() -> bool:
                 manufacturer = result.stdout.lower()
                 if "vmware" in manufacturer:
                     return True
+<<<<<<< HEAD
         except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as _:
+=======
+        except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
     return False
 
@@ -496,7 +540,11 @@ def is_virtualbox() -> bool:
                 bios = result.stdout.lower()
                 if "vbox" in bios or "virtualbox" in bios:
                     return True
+<<<<<<< HEAD
         except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as _:
+=======
+        except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
     elif _IS_LINUX:
         try:
@@ -508,7 +556,11 @@ def is_virtualbox() -> bool:
                 virt = result.stdout.lower()
                 if "oracle" in virt or "vbox" in virt:
                     return True
+<<<<<<< HEAD
         except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as _:
+=======
+        except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
     return False
 
@@ -526,7 +578,11 @@ def is_hyperv() -> bool:
         output = result.stdout.lower() if result.returncode == 0 else ""
         if "hyper-v" in output or "hypervisor" in output:
             return True
+<<<<<<< HEAD
     except (subprocess.SubprocessError, TimeoutError, OSError) as _:
+=======
+    except (subprocess.SubprocessError, TimeoutError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         pass
     return False
 
@@ -543,7 +599,11 @@ def is_qemu() -> bool:
                 virt = result.stdout.lower()
                 if "qemu" in virt:
                     return True
+<<<<<<< HEAD
         except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as _:
+=======
+        except (subprocess.SubprocessError, FileNotFoundError, TimeoutError, OSError) as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             pass
     return False
 

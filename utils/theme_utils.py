@@ -17,7 +17,10 @@ import os
 import sys
 import json
 import platform
+<<<<<<< HEAD
 import tkinter
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 from typing import Optional, Tuple
 from pathlib import Path
 

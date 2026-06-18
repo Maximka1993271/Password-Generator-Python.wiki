@@ -2,24 +2,33 @@
 Language manager for Secure Pass Pro v4.0
 Менеджер языков для Secure Pass Pro v4.0
 Менеджер мов для Secure Pass Pro v4.0
+<<<<<<< HEAD
 
 FIXED: Added full type hints for all methods
 """
 
 from typing import Dict, Any, Optional, List, Tuple, Union, Callable, TypeVar, cast
+=======
+"""
+from typing import Dict, Optional
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 from .lang_ru import RUSSIAN_DICT
 from .lang_en import ENGLISH_DICT
 from .lang_ua import UKRAINIAN_DICT
 
+<<<<<<< HEAD
 # ==================== CONSTANTS ====================
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 LANGUAGES: Dict[str, Dict[str, str]] = {
     "RU": RUSSIAN_DICT,
     "EN": ENGLISH_DICT,
     "UA": UKRAINIAN_DICT,
 }
 
+<<<<<<< HEAD
 DEFAULT_LANGUAGE: str = "RU"
 SUPPORTED_LANGUAGES: List[str] = ["RU", "EN", "UA"]
 
@@ -34,6 +43,20 @@ class LanguageManager:
     _fallback_lang: str = DEFAULT_LANGUAGE
 
     def __new__(cls) -> 'LanguageManager':
+=======
+DEFAULT_LANGUAGE = "RU"
+SUPPORTED_LANGUAGES = ["RU", "EN", "UA"]
+
+
+class LanguageManager:
+    """🌐 Language manager with fallback and missing key recovery"""
+
+    _instance = None
+    _current_lang: str = DEFAULT_LANGUAGE
+    _fallback_lang: str = DEFAULT_LANGUAGE
+
+    def __new__(cls):
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if cls._instance is None:
             cls._instance = super().__new__(cls)
         return cls._instance
@@ -74,17 +97,29 @@ class LanguageManager:
     def get(cls, key: str, default: Optional[str] = None, log_missing: bool = True) -> str:
         """🔍 Get translation by key with smart search"""
         # 1️⃣ Try primary language
+<<<<<<< HEAD
         current_dict: Dict[str, str] = LANGUAGES.get(cls._current_lang, {})
+=======
+        current_dict = LANGUAGES.get(cls._current_lang, {})
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if key in current_dict and current_dict[key]:
             return current_dict[key]
 
         # 2️⃣ Try fallback language
+<<<<<<< HEAD
         fallback_dict: Dict[str, str] = LANGUAGES.get(cls._fallback_lang, {})
+=======
+        fallback_dict = LANGUAGES.get(cls._fallback_lang, {})
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if key in fallback_dict and fallback_dict[key]:
             return fallback_dict[key]
 
         # 3️⃣ Try English as world standard
+<<<<<<< HEAD
         en_dict: Dict[str, str] = LANGUAGES.get("EN", {})
+=======
+        en_dict = LANGUAGES.get("EN", {})
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if key in en_dict and en_dict[key]:
             return en_dict[key]
 
@@ -94,8 +129,11 @@ class LanguageManager:
         return key
 
 
+<<<<<<< HEAD
 # ==================== CONVENIENCE FUNCTIONS ====================
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 def get_text(key: str, default: Optional[str] = None) -> str:
     """🔍 Get text by key"""
     return LanguageManager.get(key, default)
@@ -121,9 +159,13 @@ def get_fallback_language() -> str:
     return LanguageManager.get_fallback_lang()
 
 
+<<<<<<< HEAD
 # ==================== EXPORTS ====================
 
 __all__: List[str] = [
+=======
+__all__ = [
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     'LANGUAGES',
     'DEFAULT_LANGUAGE',
     'SUPPORTED_LANGUAGES',

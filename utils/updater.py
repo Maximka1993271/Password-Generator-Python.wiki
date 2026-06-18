@@ -32,8 +32,15 @@ import platform
 import shutil
 import ssl
 import hmac
+<<<<<<< HEAD
 import re
 from typing import Optional, Dict, Any, Tuple, Callable
+=======
+import time
+import re
+import binascii
+from typing import Optional, Dict, Any, Tuple, Callable, List
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 from dataclasses import dataclass
 from enum import Enum
 from urllib.request import urlopen, Request
@@ -46,7 +53,11 @@ except ImportError:
     certifi = None
 
 from utils.logger import get_logger
+<<<<<<< HEAD
 from utils.paths import get_base_dir
+=======
+from utils.paths import get_base_dir, get_temp_dir
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 logger = get_logger("updater")
 

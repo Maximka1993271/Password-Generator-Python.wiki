@@ -1,9 +1,12 @@
 """
 Database queries module for SecurePassPro - CRUD operations with extended fields
 Поддержка новых полей: url, username, email, favorite, category, sort_order
+<<<<<<< HEAD
 
 Модуль запросов к базе данных для SecurePassPro - CRUD операции с расширенными полями
 Підтримка нових полів: url, username, email, favorite, category, sort_order
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 """
 
 import os
@@ -11,7 +14,11 @@ import sys
 import sqlite3
 import datetime
 import threading
+<<<<<<< HEAD
 from typing import List, Dict, Any, Optional
+=======
+from typing import List, Dict, Any, Optional, Tuple
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 try:
     from utils.logger import get_logger
@@ -23,6 +30,7 @@ except ImportError:
 
 logger = get_logger("database_queries")
 
+<<<<<<< HEAD
 # ==================== IMPORT FROM DATABASE_BASE ====================
 # Use the SAME functions from database_base to avoid duplication
 from storage.database_base import (
@@ -35,16 +43,96 @@ from storage.database_base import (
     decrypt_record
 )
 
+=======
+# ==================== PORTABLE PATHS LOGIC ====================
+
+def _get_base_dir() -> str:
+    if getattr(sys, 'frozen', False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def _get_db_path() -> str:
+    base_dir = _get_base_dir()
+    securepass_dir = os.path.join(base_dir, ".securepass")
+    data_dir = os.path.join(securepass_dir, "data")
+    os.makedirs(data_dir, exist_ok=True)
+    return os.path.join(data_dir, "passwords.db")
+
+def get_db_path() -> str:
+    return _get_db_path()
+
+_db_lock = threading.RLock()
+
+def _get_connection() -> sqlite3.Connection:
+    db_path = _get_db_path()
+    db_dir = os.path.dirname(db_path)
+    os.makedirs(db_dir, exist_ok=True)
+    conn = sqlite3.connect(db_path, timeout=20.0)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+# ==================== ENCRYPTION HELPERS ====================
+
+def _is_encrypted_value(value: str) -> bool:
+    return isinstance(value, str) and value.startswith(("enc1:", "enc2:", "enc3:"))
+
+def _encrypt_value_for_storage(value: str, field_name: str) -> str:
+    if value is None:
+        return ""
+    if _is_encrypted_value(value):
+        return value
+    try:
+        from security.encryption import encrypt
+        return encrypt(str(value))
+    except (ValueError, TypeError, MemoryError, RuntimeError, OSError) as e:
+        logger.error(f"{field_name} encryption failed: {e}")
+        raise
+
+def _decrypt_value_from_storage(value: str, field_name: str) -> str:
+    if value is None:
+        return ""
+    try:
+        from security.encryption import decrypt
+        return decrypt(str(value))
+    except (ValueError, TypeError, UnicodeDecodeError, RuntimeError, OSError) as e:
+        logger.error(f"{field_name} decryption failed: {e}")
+        return "[decryption failed]"
+
+def _encrypt_password_for_storage(password: str) -> str:
+    return _encrypt_value_for_storage(password, "Password")
+
+def _decrypt_password_from_storage(password: str) -> str:
+    return _decrypt_value_from_storage(password, "Password")
+
+def _decrypt_record(row: sqlite3.Row) -> Dict[str, Any]:
+    record = dict(row)
+    record["label"] = _decrypt_value_from_storage(record.get("label", ""), "Label")
+    record["password"] = _decrypt_password_from_storage(record.get("password", ""))
+    record["notes"] = _decrypt_value_from_storage(record.get("notes", ""), "Notes")
+    record["url"] = record.get("url", "") or ""
+    record["username"] = record.get("username", "") or ""
+    record["email"] = record.get("email", "") or ""
+    record["favorite"] = record.get("favorite", 0) or 0
+    record["category"] = record.get("category", "") or ""
+    record["sort_order"] = record.get("sort_order", 0) or 0
+    return record
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 # ==================== CRUD OPERATIONS WITH NEW FIELDS ====================
 
 def _save_password(label: str, password: str, notes: str = "", 
                    url: str = "", username: str = "", email: str = "",
                    category: str = "", favorite: int = 0,
+<<<<<<< HEAD
                    lang: str = None, custom_fields: str = "[]",
                    tags: str = "[]") -> int:
     with _db_lock:
         conn = get_connection()
+=======
+                   lang: str = None) -> int:
+    with _db_lock:
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -71,6 +159,7 @@ def _save_password(label: str, password: str, notes: str = "",
             if category and len(category) > 100:
                 category = category[:100]
 
+<<<<<<< HEAD
             encrypted_label = encrypt_value_for_storage(label, "Label")
             encrypted_password = encrypt_value_for_storage(password, "Password")
             encrypted_notes = encrypt_value_for_storage(notes, "Notes") if notes else ""
@@ -86,6 +175,19 @@ def _save_password(label: str, password: str, notes: str = "",
                 custom_fields or "[]",
                 now,
                 tags or "[]"
+=======
+            encrypted_label = _encrypt_value_for_storage(label, "Label")
+            encrypted_password = _encrypt_password_for_storage(password)
+            encrypted_notes = _encrypt_value_for_storage(notes, "Notes") if notes else ""
+
+            cursor.execute("""
+                INSERT INTO passwords 
+                (label, password, created, updated, notes, url, username, email, category, favorite, sort_order) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                encrypted_label, encrypted_password, now, now, encrypted_notes,
+                url, username, email, category, favorite, 0
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             ))
             conn.commit()
             record_id = cursor.lastrowid
@@ -102,17 +204,29 @@ def _save_password(label: str, password: str, notes: str = "",
 
 def _get_all_passwords() -> List[Dict[str, Any]]:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("""
                 SELECT id, label, password, created, updated, notes, 
+<<<<<<< HEAD
                        url, username, email, favorite, category, sort_order,
                        custom_fields, password_changed_at, deleted_at, tags
                 FROM passwords WHERE deleted_at IS NULL ORDER BY favorite DESC, sort_order ASC, id DESC
             """)
             rows = cursor.fetchall()
             return [decrypt_record(row) for row in rows]
+=======
+                       url, username, email, favorite, category, sort_order 
+                FROM passwords ORDER BY favorite DESC, sort_order ASC, id DESC
+            """)
+            rows = cursor.fetchall()
+            return [_decrypt_record(row) for row in rows]
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         except (sqlite3.Error, ValueError, TypeError, OSError) as e:
             logger.error(f"Failed to get passwords: {e}")
             return []
@@ -121,11 +235,15 @@ def _get_all_passwords() -> List[Dict[str, Any]]:
 
 
 def _search_passwords(query: str) -> List[Dict[str, Any]]:
+<<<<<<< HEAD
     """Search passwords with memory-efficient SQL pre-filtering."""
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     query_text = (query or "").casefold()
     if not query_text:
         return _get_all_passwords()
 
+<<<<<<< HEAD
     sql_like = f"%{query}%"
     with _db_lock:
         conn = get_connection()
@@ -183,6 +301,13 @@ def _search_passwords(query: str) -> List[Dict[str, Any]]:
             pass
 
         haystack = " ".join(haystack_parts).casefold()
+=======
+    results = []
+    for record in _get_all_passwords():
+        haystack = " ".join(str(record.get(field, "")) for field in 
+                           ("label", "password", "created", "updated", "notes", 
+                            "url", "username", "email", "category")).casefold()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         if query_text in haystack:
             results.append(record)
     return results
@@ -190,17 +315,29 @@ def _search_passwords(query: str) -> List[Dict[str, Any]]:
 
 def _get_password_by_id(record_id: int) -> Optional[Dict[str, Any]]:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("""
                 SELECT id, label, password, created, updated, notes,
+<<<<<<< HEAD
                        url, username, email, favorite, category, sort_order,
                        custom_fields, password_changed_at, deleted_at, tags
                 FROM passwords WHERE id = ?
             """, (record_id,))
             row = cursor.fetchone()
             return decrypt_record(row) if row else None
+=======
+                       url, username, email, favorite, category, sort_order
+                FROM passwords WHERE id = ?
+            """, (record_id,))
+            row = cursor.fetchone()
+            return _decrypt_record(row) if row else None
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         except (sqlite3.Error, ValueError, TypeError, OSError) as e:
             logger.error(f"Failed to get password by ID: {e}")
             return None
@@ -212,10 +349,16 @@ def _update_password(record_id: int, label: str, password: Optional[str] = None,
                      notes: Optional[str] = None, url: Optional[str] = None,
                      username: Optional[str] = None, email: Optional[str] = None,
                      category: Optional[str] = None, favorite: Optional[int] = None,
+<<<<<<< HEAD
                      lang: str = None, custom_fields: Optional[str] = None,
                      tags: Optional[str] = None) -> bool:
     with _db_lock:
         conn = get_connection()
+=======
+                     lang: str = None) -> bool:
+    with _db_lock:
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -231,14 +374,21 @@ def _update_password(record_id: int, label: str, password: Optional[str] = None,
                     label = "No label"
             label = str(label)[:200]
 
+<<<<<<< HEAD
             encrypted_label = encrypt_value_for_storage(label, "Label")
             encrypted_password = encrypt_value_for_storage(password, "Password") if password is not None else None
             encrypted_notes = encrypt_value_for_storage(notes, "Notes") if notes is not None else None
+=======
+            encrypted_label = _encrypt_value_for_storage(label, "Label")
+            encrypted_password = _encrypt_password_for_storage(password) if password is not None else None
+            encrypted_notes = _encrypt_value_for_storage(notes, "Notes") if notes is not None else None
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
             updates = ["label = ?", "updated = ?"]
             params = [encrypted_label, now]
 
             if encrypted_password is not None:
+<<<<<<< HEAD
                 # Save current password to history before updating
                 try:
                     cursor.execute(
@@ -258,6 +408,10 @@ def _update_password(record_id: int, label: str, password: Optional[str] = None,
                 params.append(encrypted_password)
                 updates.append("password_changed_at = ?")
                 params.append(now)
+=======
+                updates.append("password = ?")
+                params.append(encrypted_password)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             if encrypted_notes is not None:
                 updates.append("notes = ?")
                 params.append(encrypted_notes)
@@ -276,12 +430,15 @@ def _update_password(record_id: int, label: str, password: Optional[str] = None,
             if favorite is not None:
                 updates.append("favorite = ?")
                 params.append(1 if favorite else 0)
+<<<<<<< HEAD
             if custom_fields is not None:
                 updates.append("custom_fields = ?")
                 params.append(custom_fields)
             if tags is not None:
                 updates.append("tags = ?")
                 params.append(tags)
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
             params.append(record_id)
 
@@ -301,7 +458,11 @@ def _update_password(record_id: int, label: str, password: Optional[str] = None,
 
 def _delete_password(record_id: int) -> bool:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("DELETE FROM passwords WHERE id = ?", (record_id,))
@@ -318,7 +479,11 @@ def _delete_password(record_id: int) -> bool:
 
 def _count_passwords() -> int:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("SELECT COUNT(*) FROM passwords")
@@ -332,7 +497,11 @@ def _count_passwords() -> int:
 
 def _clear_all_passwords() -> bool:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("DELETE FROM passwords")
@@ -348,6 +517,7 @@ def _clear_all_passwords() -> bool:
             conn.close()
 
 
+<<<<<<< HEAD
 def _soft_delete_password(record_id: int) -> bool:
     """Move record to trash (set deleted_at timestamp)."""
     with _db_lock:
@@ -512,6 +682,11 @@ def _get_vault_stats() -> dict:
 def _toggle_favorite(record_id: int) -> bool:
     with _db_lock:
         conn = get_connection()
+=======
+def _toggle_favorite(record_id: int) -> bool:
+    with _db_lock:
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("SELECT favorite FROM passwords WHERE id = ?", (record_id,))
@@ -534,17 +709,29 @@ def _toggle_favorite(record_id: int) -> bool:
 
 def _get_by_category(category: str) -> List[Dict[str, Any]]:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("""
                 SELECT id, label, password, created, updated, notes,
+<<<<<<< HEAD
                        url, username, email, favorite, category, sort_order,
                        custom_fields, password_changed_at, deleted_at, tags
                 FROM passwords WHERE category = ? AND deleted_at IS NULL ORDER BY favorite DESC, sort_order ASC
             """, (category,))
             rows = cursor.fetchall()
             return [decrypt_record(row) for row in rows]
+=======
+                       url, username, email, favorite, category, sort_order
+                FROM passwords WHERE category = ? ORDER BY favorite DESC, sort_order ASC
+            """, (category,))
+            rows = cursor.fetchall()
+            return [_decrypt_record(row) for row in rows]
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         except (sqlite3.Error, ValueError, TypeError, OSError) as e:
             logger.error(f"Failed to get passwords by category: {e}")
             return []
@@ -554,7 +741,11 @@ def _get_by_category(category: str) -> List[Dict[str, Any]]:
 
 def _get_categories() -> List[str]:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("SELECT DISTINCT category FROM passwords WHERE category != '' ORDER BY category")
@@ -569,17 +760,29 @@ def _get_categories() -> List[str]:
 
 def _get_favorites() -> List[Dict[str, Any]]:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             cursor.execute("""
                 SELECT id, label, password, created, updated, notes,
+<<<<<<< HEAD
                        url, username, email, favorite, category, sort_order,
                        custom_fields, password_changed_at, deleted_at, tags
                 FROM passwords WHERE favorite = 1 AND deleted_at IS NULL ORDER BY sort_order ASC, id DESC
             """)
             rows = cursor.fetchall()
             return [decrypt_record(row) for row in rows]
+=======
+                       url, username, email, favorite, category, sort_order
+                FROM passwords WHERE favorite = 1 ORDER BY sort_order ASC, id DESC
+            """)
+            rows = cursor.fetchall()
+            return [_decrypt_record(row) for row in rows]
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         except (sqlite3.Error, ValueError, TypeError, OSError) as e:
             logger.error(f"Failed to get favorites: {e}")
             return []
@@ -594,11 +797,16 @@ def _get_sort_options() -> List[str]:
 
 def _get_passwords_sorted(sort_by: str = "favorite_desc") -> List[Dict[str, Any]]:
     with _db_lock:
+<<<<<<< HEAD
         conn = get_connection()
+=======
+        conn = _get_connection()
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         try:
             cursor = conn.cursor()
             
             sort_map = {
+<<<<<<< HEAD
                 "favorite_desc":   "ORDER BY favorite DESC, sort_order ASC, id DESC",
                 "date_desc":       "ORDER BY created DESC",
                 "date_asc":        "ORDER BY created ASC",
@@ -608,18 +816,34 @@ def _get_passwords_sorted(sort_by: str = "favorite_desc") -> List[Dict[str, Any]
                 "fav_alpha":       "ORDER BY favorite DESC, label ASC",
                 "updated_desc":    "ORDER BY updated DESC",
                 "pwd_age_asc":     "ORDER BY password_changed_at ASC",
+=======
+                "favorite_desc": "ORDER BY favorite DESC, sort_order ASC, id DESC",
+                "date_desc": "ORDER BY created DESC",
+                "date_asc": "ORDER BY created ASC",
+                "label_asc": "ORDER BY label ASC",
+                "label_desc": "ORDER BY label DESC",
+                "category_asc": "ORDER BY category ASC, label ASC",
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             }
             
             order_by = sort_map.get(sort_by, "ORDER BY favorite DESC, sort_order ASC, id DESC")
             
             cursor.execute(f"""
                 SELECT id, label, password, created, updated, notes,
+<<<<<<< HEAD
                        url, username, email, favorite, category, sort_order,
                        custom_fields, password_changed_at, deleted_at, tags
                 FROM passwords WHERE deleted_at IS NULL {order_by}
             """)
             rows = cursor.fetchall()
             return [decrypt_record(row) for row in rows]
+=======
+                       url, username, email, favorite, category, sort_order
+                FROM passwords {order_by}
+            """)
+            rows = cursor.fetchall()
+            return [_decrypt_record(row) for row in rows]
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         except (sqlite3.Error, ValueError, TypeError, OSError) as e:
             logger.error(f"Failed to get sorted passwords: {e}")
             return []
@@ -635,9 +859,14 @@ class DatabaseQueries:
     @staticmethod
     def save(label: str, password: str, notes: str = "",
              url: str = "", username: str = "", email: str = "",
+<<<<<<< HEAD
              category: str = "", favorite: int = 0, lang: str = None,
              custom_fields: str = "[]", tags: str = "[]") -> int:
         return _save_password(label, password, notes, url, username, email, category, favorite, lang, custom_fields, tags)
+=======
+             category: str = "", favorite: int = 0, lang: str = None) -> int:
+        return _save_password(label, password, notes, url, username, email, category, favorite, lang)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     @staticmethod
     def get_all() -> List[Dict[str, Any]]:
@@ -656,6 +885,7 @@ class DatabaseQueries:
                notes: Optional[str] = None, url: Optional[str] = None,
                username: Optional[str] = None, email: Optional[str] = None,
                category: Optional[str] = None, favorite: Optional[int] = None,
+<<<<<<< HEAD
                lang: str = None, custom_fields: Optional[str] = None,
                tags: Optional[str] = None) -> bool:
         return _update_password(record_id, label, password, notes, url, username, email, category, favorite, lang, custom_fields, tags)
@@ -679,6 +909,10 @@ class DatabaseQueries:
     @staticmethod
     def get_stats() -> dict:
         return _get_vault_stats()
+=======
+               lang: str = None) -> bool:
+        return _update_password(record_id, label, password, notes, url, username, email, category, favorite, lang)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     @staticmethod
     def delete(record_id: int) -> bool:

@@ -35,7 +35,11 @@ try:
     from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
     from cryptography.exceptions import InvalidTag
     _CRYPTO_OK = True
+<<<<<<< HEAD
 except ImportError as _:
+=======
+except ImportError as e:
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     _CRYPTO_OK = False
     InvalidTag = Exception
 
@@ -536,6 +540,7 @@ def _add_metadata(data: bytes, version: int = _ENC_VERSION, flags: int = 0) -> b
         raise EncryptionError(f"Metadata addition failed / Ошибка добавления метаданных / Помилка додавання метаданих: {e}")
 
 
+<<<<<<< HEAD
 def _extract_metadata(data: bytes, expected_version: Optional[int] = None, expected_flags: Optional[int] = None) -> Tuple[bytes, int, int]:
     """Extract tamper-evident metadata from encrypted data / Извлекает метаданные с защитой от вмешательства из зашифрованных данных / Виймає метадані із захистом від втручання із зашифрованих даних
 
@@ -555,16 +560,25 @@ def _extract_metadata(data: bytes, expected_version: Optional[int] = None, expec
     обмежене 4-байтовим заголовком, який знаходиться поза областю,
     захищеною AEAD-автентифікацією, і інакше залишилося б непоміченим.
     """
+=======
+def _extract_metadata(data: bytes) -> Tuple[bytes, int, int]:
+    """Extract tamper-evident metadata from encrypted data / Извлекает метаданные с защитой от вмешательства из зашифрованных данных / Виймає метадані із захистом від втручання із зашифрованих даних"""
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     if len(data) < _ENC_METADATA_SIZE:
         raise EncryptionVersionError("Data too short for metadata header / Данные слишком короткие для заголовка метаданных / Дані занадто короткі для заголовка метаданих")
 
     try:
         version = struct.unpack('>H', data[0:2])[0]
         flags = struct.unpack('>H', data[2:4])[0]
+<<<<<<< HEAD
+=======
+        return data[4:], version, flags
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     except (struct.error, TypeError, ValueError, IndexError) as e:
         logger.error(f"Failed to extract metadata / Ошибка извлечения метаданных / Помилка виймання метаданих: {e}")
         raise EncryptionVersionError(f"Metadata extraction failed / Ошибка извлечения метаданных / Помилка виймання метаданих: {e}")
 
+<<<<<<< HEAD
     if expected_version is not None and version != expected_version:
         raise EncryptionVersionError(
             f"Unexpected metadata version (got {version}, expected {expected_version}) - "
@@ -585,6 +599,8 @@ def _extract_metadata(data: bytes, expected_version: Optional[int] = None, expec
 
     return data[4:], version, flags
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
 def _xor_stream(data: bytes, key: bytes, nonce: bytes) -> bytes:
     """XOR encryption for fallback / XOR шифрование для fallback / XOR шифрування для fallback"""
@@ -652,7 +668,11 @@ def _decrypt_hardware(value: str) -> str:
     try:
         if value.startswith(_DPAPI_PREFIX):
             raw = base64.b64decode(value[len(_DPAPI_PREFIX):])
+<<<<<<< HEAD
             encrypted, version, flags = _extract_metadata(raw, expected_version=2, expected_flags=1)
+=======
+            encrypted, version, flags = _extract_metadata(raw)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             decrypted = _dpapi_decrypt(encrypted)
             if decrypted:
                 return decrypted.decode('utf-8')
@@ -676,7 +696,11 @@ def _decrypt_fallback(value: str, key: bytes) -> str:
 
     try:
         raw = base64.b64decode(value[len(_FALLBACK_PREFIX):], validate=True)
+<<<<<<< HEAD
         encrypted, version, flags = _extract_metadata(raw, expected_version=1, expected_flags=0)
+=======
+        encrypted, version, flags = _extract_metadata(raw)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         if len(encrypted) < 48:
             raise ValueError("Invalid encrypted value length / Неверная длина зашифрованного значения / Невірна довжина зашифрованого значення")
@@ -774,7 +798,11 @@ def decrypt(value: str) -> str:
         raw_b64 = value[len(_ENC_PREFIX):]
         data = base64.b64decode(raw_b64)
 
+<<<<<<< HEAD
         encrypted, version, flags = _extract_metadata(data, expected_version=3, expected_flags=0)
+=======
+        encrypted, version, flags = _extract_metadata(data)
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
         if len(encrypted) < 12:
             raise ValueError("Invalid encrypted data length / Неверная длина зашифрованных данных / Невірна довжина зашифрованих даних")

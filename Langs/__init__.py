@@ -2,12 +2,16 @@
 Localization module - language support
 Модуль локализации - поддержка языков
 Модуль локалізації - підтримка мов
+<<<<<<< HEAD
 
 FIXED: Added full type hints for all exports
 """
 
 from typing import List, Dict, Any, Optional, Tuple, Union, Callable, TypeVar, cast
 
+=======
+"""
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 from .lang_manager import (
     LANGUAGES,
     DEFAULT_LANGUAGE,
@@ -20,9 +24,13 @@ from .lang_manager import (
     get_fallback_language,
 )
 
+<<<<<<< HEAD
 # ==================== EXPORTS ====================
 
 __all__: List[str] = [
+=======
+__all__ = [
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     'LANGUAGES',
     'DEFAULT_LANGUAGE',
     'SUPPORTED_LANGUAGES',

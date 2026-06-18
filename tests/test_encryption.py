@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+=======
+<<<<<<< Updated upstream
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -9,17 +12,12 @@ Unit tests for security/encryption.py
 ALL EXCEPTION HANDLING FIXED - No 'except Exception' remains
 ВСЕ ОБРАБОТКИ ИСКЛЮЧЕНИЙ ИСПРАВЛЕНЫ - Не осталось 'except Exception'
 ВСІ ОБРОБКИ ВИНЯТКІВ ВИПРАВЛЕНІ - Не залишилось 'except Exception'
-
-FIXED: Added comprehensive tests for all encryption functions
-FIXED: test_decrypt_invalid_version now correctly handles EncryptionVersionError
 """
 
 import pytest
 import os
 import binascii
-import tempfile
 from typing import Dict, Any
-from unittest.mock import patch
 
 from utils.logger import get_logger
 logger = get_logger("test_encryption")
@@ -30,15 +28,6 @@ from security.encryption import (
     EncryptionError,
     TamperDetectedError,
     EncryptionVersionError,
-    set_key_from_master,
-    clear_master_key,
-    has_active_master_key,
-    reencrypt_all,
-    rotate_key,
-    get_key_version,
-    get_encryption_version,
-    verify_encryption,
-    get_crypto_self_test_results,
 )
 
 
@@ -55,6 +44,140 @@ class TestEncryption:
         decrypted = decrypt(encrypted)
         assert decrypted == test_data
 
+    def test_encrypt_empty_string(self):
+        """Test encryption of empty string"""
+        result = encrypt("")
+        assert result == ""
+        decrypted = decrypt("")
+        assert decrypted == ""
+
+    # ==================== ERROR HANDLING TESTS ====================
+
+    def test_decrypt_invalid_data(self):
+        """Test decryption with invalid data should raise appropriate exception"""
+        invalid_inputs = [
+            "invalid_base64!!!",
+            "enc1:invalid!!!",
+            "enc2:invalid_base64!!!",
+            "enc3:invalid!!!",
+            "enc1:not_valid_base64",
+        ]
+
+        for invalid_input in invalid_inputs:
+            with pytest.raises((EncryptionError, ValueError, binascii.Error, UnicodeDecodeError)):
+                decrypt(invalid_input)
+
+    def test_decrypt_tampered_data(self):
+        """Test decryption with tampered data should raise TamperDetectedError"""
+        original = "test_secret_data"
+        encrypted = encrypt(original)
+
+        if len(encrypted) > 10:
+            tampered = encrypted[:5] + "X" * 5 + encrypted[10:]
+        else:
+            tampered = encrypted + "X"
+
+        with pytest.raises((TamperDetectedError, EncryptionError, ValueError, UnicodeDecodeError)):
+            decrypt(tampered)
+
+    # ==================== ENCRYPTION VERIFICATION ====================
+
+    def test_verify_encryption(self):
+        """Test encryption verification function"""
+        from security.encryption import verify_encryption
+        result = verify_encryption()
+        assert isinstance(result, bool)
+
+    # ==================== SAFE HELPER (no broad Exception) ====================
+
+    def _safe_encrypt_operation(self, data: str) -> str:
+        """
+        Helper for safe encryption operations with specific exception handling.
+
+        Вспомогательный метод для безопасных операций шифрования.
+        Допоміжний метод для безпечних операцій шифрування.
+        """
+        try:
+            return encrypt(data)
+        except (EncryptionError, ValueError, TypeError, AttributeError) as e:
+            logger.error(f"Encryption error: {e}")
+            raise
+        except (OSError, IOError, PermissionError) as e:
+            logger.error(f"File system error during encryption: {e}")
+            raise
+
+
+if __name__ == "__main__":
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Unit tests for security/encryption.py
+
+Модульные тесты для security/encryption.py
+Модульні тести для security/encryption.py
+
+ALL EXCEPTION HANDLING FIXED - No 'except Exception' remains
+ВСЕ ОБРАБОТКИ ИСКЛЮЧЕНИЙ ИСПРАВЛЕНЫ - Не осталось 'except Exception'
+ВСІ ОБРОБКИ ВИНЯТКІВ ВИПРАВЛЕНІ - Не залишилось 'except Exception'
+<<<<<<< HEAD
+
+FIXED: Added comprehensive tests for all encryption functions
+FIXED: test_decrypt_invalid_version now correctly handles EncryptionVersionError
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
+"""
+
+import pytest
+import os
+import binascii
+<<<<<<< HEAD
+import tempfile
+from typing import Dict, Any
+from unittest.mock import patch
+=======
+from typing import Dict, Any
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
+
+from utils.logger import get_logger
+logger = get_logger("test_encryption")
+
+from security.encryption import (
+    encrypt,
+    decrypt,
+    EncryptionError,
+    TamperDetectedError,
+    EncryptionVersionError,
+<<<<<<< HEAD
+    set_key_from_master,
+    clear_master_key,
+    has_active_master_key,
+    reencrypt_all,
+    rotate_key,
+    get_key_version,
+    get_encryption_version,
+    verify_encryption,
+    get_crypto_self_test_results,
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
+)
+
+
+class TestEncryption:
+    """Tests for encryption module / Тесты для модуля шифрования / Тести для модуля шифрування"""
+
+    # ==================== BASIC ENCRYPTION TESTS ====================
+
+    def test_encrypt_decrypt_basic(self):
+        """Test basic encryption and decryption"""
+        test_data = "test_password_123"
+        encrypted = encrypt(test_data)
+        assert encrypted != test_data
+        decrypted = decrypt(encrypted)
+        assert decrypted == test_data
+
+<<<<<<< HEAD
     def test_encrypt_decrypt_with_special_chars(self):
         """Test encryption with special characters"""
         test_data = "P@ssw0rd!№;%:?*()_+="
@@ -76,6 +199,8 @@ class TestEncryption:
         decrypted = decrypt(encrypted)
         assert decrypted == test_data
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     def test_encrypt_empty_string(self):
         """Test encryption of empty string"""
         result = encrypt("")
@@ -83,6 +208,7 @@ class TestEncryption:
         decrypted = decrypt("")
         assert decrypted == ""
 
+<<<<<<< HEAD
     def test_encrypt_long_string(self):
         """Test encryption of long string"""
         test_data = "a" * 10000
@@ -105,16 +231,25 @@ class TestEncryption:
         assert decrypt(encrypted1) == test_data
         assert decrypt(encrypted2) == test_data
 
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     # ==================== ERROR HANDLING TESTS ====================
 
     def test_decrypt_invalid_data(self):
         """Test decryption with invalid data should raise appropriate exception"""
         invalid_inputs = [
+<<<<<<< HEAD
+=======
+            "invalid_base64!!!",
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
             "enc1:invalid!!!",
             "enc2:invalid_base64!!!",
             "enc3:invalid!!!",
             "enc1:not_valid_base64",
+<<<<<<< HEAD
             "enc1:####",
+=======
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
         ]
 
         for invalid_input in invalid_inputs:
@@ -134,6 +269,7 @@ class TestEncryption:
         with pytest.raises((TamperDetectedError, EncryptionError, ValueError, UnicodeDecodeError)):
             decrypt(tampered)
 
+<<<<<<< HEAD
     def test_decrypt_invalid_version(self):
         """Test decryption with invalid version"""
         import base64
@@ -271,6 +407,17 @@ class TestEncryption:
         pytest.skip("Requires database setup - skipped in CI")
 
     # ==================== SAFE HELPER ====================
+=======
+    # ==================== ENCRYPTION VERIFICATION ====================
+
+    def test_verify_encryption(self):
+        """Test encryption verification function"""
+        from security.encryption import verify_encryption
+        result = verify_encryption()
+        assert isinstance(result, bool)
+
+    # ==================== SAFE HELPER (no broad Exception) ====================
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 
     def _safe_encrypt_operation(self, data: str) -> str:
         """
@@ -290,4 +437,8 @@ class TestEncryption:
 
 
 if __name__ == "__main__":
+<<<<<<< HEAD
+=======
+>>>>>>> Stashed changes
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
     pytest.main([__file__, "-v"])

@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> 031effd487fe51e6b8833ca24ab6496648ad2387
 <div align="center">
 
 <h1 align="center">Secure Pass Pro v4.0</h1>
